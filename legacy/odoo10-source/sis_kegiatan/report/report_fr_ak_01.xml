@@ -1,0 +1,171 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+	<template id="report_fr_ak_01">
+		<t t-call="report.html_container">
+			<t t-foreach="docs" t-as="o">
+				<div class="header">
+					<table style="width: 100%;">
+						<tr>
+							<td width="30%">
+								<img src="/sis_kegiatan/static/src/img/logo.png" width="200" />
+							</td>
+							<td width="40%" style="font-size: 14px; text-align: center;"><strong>FORMULIR FR.AK.01<br />  PERSETUJUAN ASESMEN DAN KERAHASIAAN</strong></td>
+							<td width="30%" style="font-size: 10px;">
+								<table style="width: 100%; padding: 10px;">
+									<tr>
+										<td style="width: 40%;">Kode Dokumen</td>
+										<td style="width: 10%;">:</td>
+										<td style="width: 50%;">FR.AK.01</td>
+									</tr>
+									<tr>
+										<td>Versi</td>
+										<td>:</td>
+										<td><span t-esc="data['rev']"/></td>
+									</tr>
+									<tr>
+										<td>Berlaku Sejak</td>
+										<td>:</td>
+										<td>1 September 2020</td>
+									</tr>
+								</table>
+							</td>
+						</tr>
+					</table>
+					<div class="text-center" style="border-top: 1px solid black;" />
+				</div>
+
+				<div class="page">
+					<style type="text/css">
+						.pagebreak { page-break-before: always; }
+						.table-header-right td {padding: 5px;}
+						.blue-bg {color: #fff; background-color: #191970;}
+
+						.table-border {
+							border: 1px solid black;
+							border-collapse: collapse;
+						}
+						.table-border tr td {
+							border: 1px solid black;
+							padding: 8px;
+						}
+
+						.table-border-outside {
+							border: 1px solid black;
+							border-collapse: collapse;
+						}
+						.table-border-outside tr td {
+							padding: 8px;
+						}
+
+						.table-border-top {
+							border-top: 1px solid black;
+							border-collapse: collapse;
+						}
+					</style>
+					<table style="width: 100%;" class="table-border">
+						<tr>
+							<td colspan="6" style="color: #fff; background-color: #191970;"><strong>FR.AK.01 - PERSETUJUAN ASESMEN DAN KERAHASIAAN</strong></td>
+						</tr>
+						<tr>
+							<td colspan="6">Persetujuan Asesmen ini untuk menjamin bahwa Peserta Uji telah diberi arahan secara rinci tentang perencanaan dan proses asesmen</td>
+						</tr>
+						<tr>
+							<td rowspan="2" width="25%">Skema Sertifikasi</td>
+							<td width="14%">Judul</td>
+							<td width="1%">:</td>
+							<td colspan="2" width="60%"><strong>Audit Intern Bank Level Auditor – Kualifikasi IV KKNI</strong></td>
+						</tr>
+						<tr>
+							<td width="14%">Nomor</td>
+							<td width="1%">:</td>
+							<td colspan="2" width="60%"><strong>SS002.01- REV4</strong></td>
+						</tr>
+						<tr>
+							<td colspan="2">Nama Peserta Uji Kompetensi</td>
+							<td>:</td>
+							<td colspan="2"></td>
+						</tr>
+						<tr>
+							<td colspan="2">Nama Asesor</td>
+							<td>:</td>
+							<td></td>
+						</tr>
+						<tr>
+							<td colspan="2" rowspan="2">Bukti yang akan dikumpulkan</td>
+							<td>:</td>
+							<td colspan="2">✓ TL : Verifikasi Portofolio</td>
+						</tr>
+						<tr>
+							<td>:</td>
+							<td colspan="2">✓ T : Hasil  Tes Tertulis /e-test</td>
+						</tr>
+						<tr>
+							<td colspan="2" rowspan="3">Pelaksanaan asesmen disepakati pada</td>
+							<td rowspan="3">:</td>
+							<td width="15%">Hari/ Tanggal</td>
+							<td width="45%"></td>
+						</tr>
+						<tr>
+							<td width="15%">Waktu</td>
+							<td width="45%"></td>
+						</tr>
+						<tr>
+							<td width="15%">TUK</td>
+							<td width="45%"></td>
+						</tr>
+						<tr>
+							<td colspan="5">
+								<strong>Asesor:</strong><br/>
+								Menyatakan bahwa tidak akan membuka hasil pekerjaan yang saya peroleh karena penugasan saya sebagai Asesor dalam pekerjaan asesmen ini kepada siapapun atau organisasi apapun selain kepada pihak yang berwenang sehubungan dengan kewajiban saya sebagai Asesor yang ditugaskan oleh LSPP.
+							</td>
+						</tr>
+						<tr>
+							<td colspan="5">
+								<strong>Peserta Uji Kompetensi:</strong><br/>
+								Menyatakan bahwa <br/>
+								<ol>
+									<li>
+    									Saya setuju mengikuti asesmen dengan pemahaman bahwa informasi yang dikumpulkan hanya digunakan untuk pengembangan profesional dan hanya dapat diakses oleh pihak tertentu saja.
+									</li>
+									<li>
+										Saya menyatakan dengan sungguh-sungguh bahwa saya akan merahasiakan semua dokumen dan/atau informasi dalam bentuk apapun sehubungan asesmen ini, oleh karenanya saya tidak akan dan/atau memerintahkan pihak lain untuk melakukan tindakan-tindakan antara lain meminta bantuan, merekam dengan alat/media apapun dan dengan cara apapun sehubungan dengan asesmen ini.
+    								</li>
+									<li>
+										Atas pelanggaran pernyataan saya di atas, maka saya bersedia untuk diberikan dan tunduk kepada sanksi apapun sesuai ketetapan Lembaga Sertifikasi Profesi Perbankan.
+									</li>
+									<li>
+										Dengan menandatangani FR.APL .01 formulir permohonan asesmen, maka saya setuju dengan pernyataan sesuai yang dimaksud pada poin 1,2  dan 3 pernyataan ini.
+									</li>
+								</ol>
+							</td>
+						</tr>
+						<tr>
+							<td>Jakarta, xxx</td>
+							<td colspan="4"></td>
+						</tr>
+					</table>
+					<br /><br />
+					<span>
+						Asesor: <br />
+						MET: <br />
+					</span>
+					<br />
+					<span style="color: blue; font-size: 14px;">
+						<strong><i>Dokumen ini dicetak secara elektronik pada tanggal <t t-esc="data['today']"/>, sesuai manajemen data pada Sistem Informasi Sertifikasi Lembaga Sertifikasi Profesi Perbankan (SIS LSPP).</i></strong>
+					</span>
+				</div>
+
+				<div class="footer">
+					<table style="width: 100%; border-top: 1px solid black; border-collapse: collapse;">
+						<tr>
+							<td width="90%" style="font-size: 10px; text-align: center;">
+								FORMULIR FR.AK.01 <br /> LEMBAGA SERTIFIKASI PROFESI PERBANKAN 2021
+							</td>
+							<td width="10%" style="background-color: brown; text-align: center;"><strong><span class="page" /></strong></td>
+						</tr>
+					</table>
+				</div>
+			</t>
+		</t>
+	</template>
+</odoo>

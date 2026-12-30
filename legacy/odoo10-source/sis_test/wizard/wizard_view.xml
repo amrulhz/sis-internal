@@ -1,0 +1,83 @@
+<odoo>
+  <data>
+  	
+  	<!-- Membuat form wizard dari button Action -->
+	<record model="ir.ui.view" id="wizard_form_view">
+		<field name="name">sis.test.hasil_uji.wizard.form</field>
+		<field name="model">sis.test.hasil_uji.wizard</field>
+		<field name="arch" type="xml">
+			<form string="Update Status Hasil Uji">
+				<footer>
+					<button name="approve_hasil_uji" type="object" string="Disetujui" class="oe_highlight"/>
+					<button name="reject_hasil_uji" type="object" string="Ditolak"/>
+					<button special="cancel" string="Batalkan Update Status"/>
+				</footer>
+			</form>
+		</field>
+	</record>
+	
+	<!-- Membuat action baru -->
+	<act_window id="update_status_hasil_uji"
+				name="Update Status Hasil Uji"
+				src_model="sis.test.hasil_uji"
+				res_model="sis.test.hasil_uji.wizard"
+				view_mode="form"
+				target="new"
+				multi="True"
+				key2="client_action_multi"/>
+
+	<record id="sis_test_sertifikat_generate_qr" model="ir.ui.view">
+        <field name="name">sis.test.sertifikat.generate.qr.wizard.form</field>
+        <field name="model">sis.test.sertifikat.generate.qr.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Generate QR Code">
+                <div>
+                    Melanjutakan Proses Generate QR Code?<br></br>
+                </div>
+                <footer>
+                    <button string="Apply" class="btn-primary" type="object" name="button_apply"/>
+                    <button string="Cancel" class="btn-secondary" special="cancel" />
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <act_window id="action_sis_test_sertifikat_generate_qr"
+                name="Generate QR Code"
+                src_model="sis.test.sertifikat"
+                res_model="sis.test.sertifikat.generate.qr.wizard"
+                view_type="form" view_mode="tree,form"
+                target="new"
+                key2="client_action_multi"
+                view_id="sis_test_sertifikat_generate_qr"
+    />
+
+	<record id="sis_test_sertifikat_hash" model="ir.ui.view">
+        <field name="name">sis.test.sertifikat.generate.hash.wizard.form</field>
+        <field name="model">sis.test.sertifikat.generate.hash.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Generate Hash">
+                <div>
+                    Melanjutakan Proses Generate Hash?<br></br>
+                </div>
+                <footer>
+                    <button string="Apply" class="btn-primary" type="object" name="button_apply"/>
+                    <button string="Cancel" class="btn-secondary" special="cancel" />
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <act_window id="action_sis_test_sertifikat_hash"
+                name="Generate Hash"
+                src_model="sis.test.sertifikat"
+                res_model="sis.test.sertifikat.generate.hash.wizard"
+                view_type="form" view_mode="tree,form"
+                target="new"
+                key2="client_action_multi"
+                view_id="sis_test_sertifikat_hash"
+    />
+  </data>
+</odoo>
+
+

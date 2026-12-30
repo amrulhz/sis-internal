@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="email_notif_asesor_template" model="mail.template">
+          <field name="name">Konfirmasi Asesor</field>
+          <field name="email_from">Lembaga Sertifikasi Profesi Perbankan &lt;noreply@lspp.or.id&gt;</field>
+          <field name="subject">[Konfirmasi Asesor] Uji Kompetensi/Refreshment ${ctx['email']} atas nama ${ctx['email']}</field>
+          <field name="email_to">${ctx['asesor_email']}</field>
+          <field name="lang">${object.lang}</field>
+          <field name="model_id" ref="sis_asesmen.model_sis_asesmen"/>
+          <field name="auto_delete" eval="True"/>
+	  <field name="body_html">
+          <![CDATA[
+          <div style="margin: auto;background: #fff;">
+            <table style="width: 100%;">
+                <tr>
+                    <td><img src="https://sis.lspp.or.id/assets/img/logo.png" width="250" alt=""></td>
+                    <td>
+                        <div style="float:right; font-size: 12px;line-height: 15px;color: #00336B;text-align: right;">
+                            Menara IBI <br>
+                            Jl. Fatmawati Raya No. 2-4, <br>
+                            Gandaria Selatan, Cilandak <br>
+                            Jakarta Selatan,12430 <br>
+                            Tel: +6221 75901547 | Email: sekretariat@lspp.or.id
+                        </div>
+                    </td>
+                </tr>
+                <tr>
+                    <td colspan="2">
+                        <div style="background: #00336B; height: 3px; margin: 10px 0;"></div>
+                    </td>
+                </tr>
+            </table>
+            <div style="margin-top: 30px;">
+                Kepada Yth, <br />
+                Bapak/Ibu ${ctx['asesor_name']}
+
+                <br /><br /><br />
+                Sehubungan dengan surel (email) terlampir, dapat kami informasikan bahwa bapak/ibu akan menjadi Asesor pada:
+                - Tanggal: ${ctx['tanggal_uji']}
+                - Pukul: ${ctx['waktu_uji']} WIB
+                <br /><br />
+
+                dengan detail asesmen sebagai berikut: <br />
+                - Tujuan Asesmen: Sertifikasi/Sertifikasi Ulang <br />
+                - Sektor Perbankan: Konvensional/Syariah <br />
+                - Bidang Uji: ${ctx['bidang_uji']} <br />
+                - Skema Sertifikasi: ${ctx['skema_sertifikasi']} <br />
+                - Nama Asesi: ${ctx['asesi_name']} <br />
+                - Institusi: ${ctx['institution']} <br />
+                 <br /> <br />
+
+                Demikian pemberitahuan ini kami sampaikan, atas perhatian dan kerja samanya, kami ucapkan terima kasih.
+                 <br /> <br /> <br />
+
+                Salam, <br />
+                Tim Sertfikasi <br />
+                Lembaga Sertifikasi Profesi Perbankan
+            </div>
+          </div>
+	      ]]>
+	  </field>
+       </record>
+    </data>
+</odoo>

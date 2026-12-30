@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <report
+            id="print_sk_komite"
+            string="Print SK Komite"
+            model="sis.test.hasil_uji"
+            report_type="qweb-pdf"
+            file="sis_test.laporan_sk_komite"
+            name="sis_test.laporan_sk_komite"
+        />
+    </data>
+</odoo>

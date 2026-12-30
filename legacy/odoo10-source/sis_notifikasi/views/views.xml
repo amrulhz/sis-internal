@@ -1,0 +1,57 @@
+<odoo>
+  <data>
+
+	<!-- ### Membuat Tampilan Tree/List notifikasi ### -->
+	<record model="ir.ui.view" id="notifikasi_tree_view">
+	    <field name="name">sis.notifikasi.tree</field>
+	    <field name="model">sis.notifikasi</field>
+	    <field name="arch" type="xml">
+	        <tree string="List Notifikasi">
+	            <field name="name"/>
+	            <field name="type"/>
+	            <field name="user"/>
+	            <field name="pic"/>
+	            <field name="description"/>
+				<field name="tanggal"/>
+				<field name="is_read"/>
+	        </tree>
+	    </field>
+	</record>
+
+	<!-- ### Membuat Tampilan Form notifikasi ### -->
+	<record model="ir.ui.view" id="notifikasi_form_view">
+	    <field name="name">sis.notifikasi.form</field>
+	    <field name="model">sis.notifikasi</field>
+	    <field name="arch" type="xml">
+	        <form string="Form Notifikasi">
+	            <sheet>
+	                <group>
+						<field name="name"/>
+						<field name="type"/>
+						<field name="user"/>
+						<field name="pic"/>
+						<field name="description"/>
+						<field name="tanggal"/>
+						<field name="is_read"/>
+	                </group>
+	            </sheet>
+	        </form>
+	    </field>
+	</record>
+
+	<!-- ### Membuat Action/Event Object notifikasi ### -->
+	<record model="ir.actions.act_window" id="notifikasi_list_action">
+	    <field name="name">Notifikasi</field>
+	    <field name="res_model">sis.notifikasi</field>
+	    <field name="view_type">form</field>
+	    <field name="view_mode">tree,form</field>
+	    <field name="help" type="html">
+	        <p class="oe_view_nocontent_create">Create Notifikasi</p>
+	    </field>
+	</record>
+
+  	<menuitem id="main_notifikasi_sis_menu" name="Notifikasi" web_icon="sis_notifikasi,static/description/icon.png"/>
+	<menuitem id="title_notifikasi_menu" name="Notifikasi" parent="main_notifikasi_sis_menu" action="notifikasi_list_action"/>
+
+  </data>
+</odoo>

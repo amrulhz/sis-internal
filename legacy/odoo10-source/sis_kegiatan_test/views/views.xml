@@ -1,0 +1,16 @@
+<odoo>
+  <data>
+    <record model="ir.ui.view" id="sis_kegiatan_hasil_uji_form">
+      <field name="name">sis.kegiatan.hasil_uji.form</field>
+      <field name="model">sis.kegiatan</field>
+      <field name="inherit_id" ref="sis_kegiatan.kegiatan_form_view"/>
+      <field name="arch" type="xml">
+          <button name="peserta_hadir_view" position="after">
+            <button class="oe_stat_button" name="hasil_uji_view" type="object" icon="fa-check-square-o">
+							<field string="Hasil Uji" name="hasil_uji_count" widget="statinfo"/>
+						</button>	
+          </button>
+      </field>
+    </record>
+  </data>
+</odoo>

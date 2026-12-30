@@ -1,0 +1,693 @@
+<odoo>
+  <data>
+    <!-- Membuat tampilan halaman institusi -->
+    <record model="ir.ui.view" id="sis_kontak_institusi_list_view">
+      <field name="name">sis.kontak.institusi.list</field>
+      <field name="model">sis.kontak.institusi</field>
+      <field name="arch" type="xml">
+        <tree>
+          <field name="code"/>
+          <field name="name"/>
+          <field name="alias"/>
+          <field name="category"/>
+          <field name="tipe_institusi"/>
+          <field name="city" string="Kota"/>
+          <field name="state" string="Provinsi"/>
+          <field name="phone" string="No. Telp"/>
+          <field name="fax" string="No. Faks"/>
+        </tree>
+      </field>
+    </record>
+    <!-- Membuat tampilan search institusi -->
+    <record model="ir.ui.view" id="sis_kontak_institusi_search_view">
+      <field name="name">sis.kontak.institusi.search</field>
+      <field name="model">sis.kontak.institusi</field>
+      <field name="arch" type="xml">
+        <search>
+          <field name="alias"/>
+          <field name="name"/>
+          <field name="code"/>
+          <filter name="is_active" string="Aktif" domain="[('active','=',True)]"/>
+          <group string="Dikelompokkan:">
+            <filter name="by_tipe_institusi" string="Tipe Institusi" context="{'group_by':'tipe_institusi'}"/>
+            <filter name="by_category" string="Kategori" context="{'group_by':'category'}"/>
+          </group>
+        </search>
+      </field>
+    </record>
+    <!-- Membuat tampilan halaman partner -->
+    <record model="ir.ui.view" id="sis_kontak_partner_list_view">
+      <field name="name">sis.kontak.partner.list</field>
+      <field name="model">sis.kontak.partner</field>
+      <field name="arch" type="xml">
+        <tree>
+          <field name="nia"/>
+          <field name="no_met"/>
+          <field name="name"/>
+          <field name="nik"/>
+          <field name="gender"/>
+          <field name="institusi"/>
+          <field name="no_id_partner"/>
+          <field name="email"/>
+          <field name="personal_mobile"/>
+        </tree>
+      </field>
+    </record>
+    <!-- Membuat tampilan search partner -->
+    <record model="ir.ui.view" id="sis_kontak_partner_search_view">
+      <field name="name">sis.kontak.partner.search</field>
+      <field name="model">sis.kontak.partner</field>
+      <field name="arch" type="xml">
+        <search>
+          <field name="name"/>
+          <field name="nia"/>
+          <field name="passport"/>
+          <field name="no_met"/>
+          <field name="email"/>
+          <field name="nik"/>
+          <filter name="is_asesi" string="Asesi" domain="[('category','=','asesi')]"/>
+          <filter name="is_asesor" string="Asesor" domain="[('category','=','asesor')]"/>
+          <filter name="is_expert" string="Tenaga Ahli" domain="[('category','=','expert')]"/>
+          <separator/>
+          <filter name="is_active" string="Aktif" domain="[('active','=',True)]"/>
+          <group string="Dikelompokkan:">
+            <filter name="by_institusi" string="Institusi" context="{'group_by':'institusi'}"/>
+            <filter name="by_tipe_asesi" string="Tipe Asesi" context="{'group_by':'tipe_asesi'}"/>
+          </group>
+        </search>
+      </field>
+    </record>
+    <!-- Membuat tampilan halaman pic_institusi -->
+    <record model="ir.ui.view" id="sis_kontak_pic_institusi_list_view">
+      <field name="name">sis.kontak.pic_institusi.list</field>
+      <field name="model">sis.kontak.pic_institusi</field>
+      <field name="arch" type="xml">
+        <tree>
+          <field name="name"/>
+          <field name="bidang_uji"/>
+          <field name="email"/>
+          <field name="institusi"/>
+          <field name="phone"/>
+          <field name="mobile"/>
+        </tree>
+      </field>
+    </record>
+    <!-- Membuat tampilan search pic_institusi -->
+    <record model="ir.ui.view" id="sis_kontak_pic_institusi_search_view">
+      <field name="name">sis.kontak.pic_institusi.search</field>
+      <field name="model">sis.kontak.pic_institusi</field>
+      <field name="arch" type="xml">
+        <search>
+          <field name="name"/>
+          <field name="email"/>
+          <field name="mobile"/>
+          <field name="institusi"/>
+          <filter name="is_active" string="Aktif" domain="[('active','=',True)]"/>
+          <group string="Dikelompokkan:">
+            <filter name="by_institusi" string="Institusi" context="{'group_by':'institusi'}"/>
+            <filter name="by_bidang_uji" string="Bidang Uji" context="{'group_by':'bidang_uji'}"/>
+          </group>
+        </search>
+      </field>
+    </record>
+    <!-- Membuat tampilan halaman strata pendidikan -->
+    <record model="ir.ui.view" id="sis_kontak_strata_pendidikan_list_view">
+      <field name="name">sis.kontak.strata_pendidikan.list</field>
+      <field name="model">sis.kontak.strata_pendidikan</field>
+      <field name="arch" type="xml">
+        <tree>
+          <field name="code"/>
+          <field name="name"/>
+          <field name="active"/>
+        </tree>
+      </field>
+    </record>
+    <!-- Membuat tampilan halaman klasifikasi pekerjaan -->
+    <record model="ir.ui.view" id="sis_kontak_klasifikasi_pekerjaan_list_view">
+      <field name="name">sis.kontak.klasifikasi_pekerjaan.list</field>
+      <field name="model">sis.kontak.klasifikasi_pekerjaan</field>
+      <field name="arch" type="xml">
+        <tree>
+          <field name="code"/>
+          <field name="name"/>
+          <field name="active"/>
+        </tree>
+      </field>
+    </record>    
+    <!-- Membuat tampilan halaman klasifikasi asesor -->
+    <record model="ir.ui.view" id="sis_kontak_klasifikasi_list_view">
+      <field name="name">sis.kontak.klasifikasi.list</field>
+      <field name="model">sis.kontak.klasifikasi</field>
+      <field name="arch" type="xml">
+        <tree>
+          <field name="partner"/>
+          <field name="skema_sertifikasi"/>
+          <field name="active"/>
+        </tree>
+      </field>
+    </record>
+    <!-- Membuat tampilan search klasifikasi asesor -->
+    <record model="ir.ui.view" id="sis_kontak_klasifikasi_search_view">
+      <field name="name">sis.kontak.klasifikasi.search</field>
+      <field name="model">sis.kontak.klasifikasi</field>
+      <field name="arch" type="xml">
+        <search>
+          <field name="partner"/>
+          <field name="skema_sertifikasi"/>
+          <filter name="is_active" string="Aktif" domain="[('active','=',True)]"/>
+          <group string="Dikelompokkan:">
+            <filter name="by_skema_sertifikasi" string="Skema Sertifikasi" context="{'group_by':'skema_sertifikasi'}"/>
+            <filter name="by_partner" string="Asesor" context="{'group_by':'partner'}"/>
+          </group>
+        </search>
+      </field>
+    </record>     
+    <!-- Membuat tampilan halaman dokumen -->
+    <record model="ir.ui.view" id="sis_kontak_dokumen_list_view">
+      <field name="name">sis.kontak.dokumen.list</field>
+      <field name="model">sis.kontak.dokumen</field>
+      <field name="arch" type="xml">
+        <tree>
+          <field name="partner"/>
+          <field name="name"/>
+          <field name="create_date"/>
+          <field name="active"/>
+        </tree>
+      </field>
+    </record>
+    <!-- Membuat tampilan search dokumen -->
+    <record model="ir.ui.view" id="sis_kontak_dokumen_search_view">
+      <field name="name">sis.kontak.dokumen.search</field>
+      <field name="model">sis.kontak.dokumen</field>
+      <field name="arch" type="xml">
+        <search>
+          <field name="name"/>
+          <filter name="is_active" string="Aktif" domain="[('active','=',True)]"/>
+          <group string="Dikelompokkan:">
+            <filter name="by_partner" string="Pengguna" context="{'group_by':'partner'}"/>
+          </group>
+        </search>
+      </field>
+    </record>                
+
+    <!-- Membuat tampilan form institusi -->
+    <record model="ir.ui.view" id="sis_kontak_institusi_form_view">
+      <field name="name">sis.kontak.institusi.form</field>
+      <field name="model">sis.kontak.institusi</field>
+      <field name="arch" type="xml">
+        <form string="Company">
+          <sheet>
+            <div class="oe_button_box" name="button_box">
+              <button name="pic_view" type="object" class="oe_stat_button" icon="fa-bullhorn">
+                <field string="PIC" name="pic_count" widget="statinfo"/>
+              </button>
+              <button name="asesi_view" type="object" class="oe_stat_button" icon="fa-users">
+                <field string="Peserta Uji" name="asesi_count" widget="statinfo"/>
+              </button>
+              <button name="toggle_active" type="object" class="oe_stat_button" icon="fa-archive">
+                <field name="active" widget="boolean_button" options='{"terminology": "archive"}'/>
+              </button>
+            </div>
+            <field name="image" widget="image"  class="oe_avatar"/>
+            <div class="oe_title">
+                <label for="name" class="oe_edit_only"/>
+                <h1>
+                    <field name="name" class="oe_inline"/>
+                </h1>
+                <label for="alias" class="oe_edit_only"/>
+                <h3>
+                    <field name="alias" placeholder="contoh: BCA, MANDIRI, DANAMON"/>
+                </h3>
+            </div>
+            <notebook colspan="4">
+              <page string="Informasi Umum">
+                <group>
+                  <group>
+                    <field name="code"/>
+                    <field name="tipe_institusi"/>
+                    <label for="street" string="Alamat"/>
+                    <div class="o_address_format">
+                      <field name="street" placeholder="Jalan..." class="o_address_street"/>
+                      <field name="street2" placeholder="Jalan 2..." class="o_address_street"/>
+                      <field name="city" placeholder="Kota" class="o_address_city"/>
+                      <field name="state" class="o_address_state" placeholder="Provinsi" options='{"no_open": True}'/>
+                      <field name="zip" placeholder="Kode Pos" class="o_address_zip"/>
+                      <field name="country" placeholder="Negara" class="o_address_country" options='{"no_open": True, "no_create": True}'/>
+                    </div>
+                    <field name="id_institusi"/>
+                  </group>
+                  <group>
+                    <field name="code_kbli"/>
+                    <field name="category"/>
+                    <field name="phone" string="Telepon"/>
+                    <field name="fax" string="Faksimili"/>
+                    <field name="total_asset"/>
+                    <label for="nama_bank_va" string="Detail akun Virtual Account (VA)"/>
+                    <div class="o_address_format">
+                      <field name="nama_bank_va" placeholder="Nama Bank" class="o_address_street"/>
+                      <field name="cabang_bank_va" placeholder="Cabang Bank" class="o_address_street"/>
+                      <field name="norek_bank_va" placeholder="No Rekening Bank"/>
+                      <field name="akun_bank_va" placeholder="Nama Akun Bank"/>
+                    </div>                    
+                  </group>
+                </group>
+              </page>
+              <page string="Data Penanggung Jawab (PIC)">
+                <field name="pic_institusi">
+                  <tree>
+                    <field name="name" string="Nama"/>
+                    <field name="bidang_uji"/>
+                    <field name="email"/>
+                    <field name="phone" string="Telepon Kantor"/>
+                    <field name="mobile" string="Nomor HP"/>
+                    <field name="active" string="Aktif?"/>
+                  </tree>
+                  <form>
+                    <group>
+                      <group>
+                        <field name="name" string="Nama"/>
+                        <field name="bidang_uji" widget="many2many_tags"/>
+                        <field name="email"/>
+                        <label for="street_invoice" string="Alamat Penagihan"/>
+                        <div class="o_address_format">
+                            <field name="street_invoice" placeholder="Jalan..." class="o_address_street"/>
+                            <field name="street2_invoice" placeholder="Jalan..." class="o_address_street"/>
+                            <field name="city_invoice" placeholder="Kota" class="o_address_city"/>
+                            <field name="state_invoice" class="o_address_state" placeholder="Provinsi" options='{"no_open": True}'/>
+                            <field name="zip_invoice" placeholder="Kode Pos" class="o_address_zip"/>
+                            <field name="country_invoice" placeholder="Negara" class="o_address_country" options='{"no_open": True, "no_create": True}'/>
+                        </div>                        
+                        <field name="active" string="Aktif?"/>                        
+                      </group>
+                      <group>
+                        <field name="phone" string="Telepon Kantor"/>
+                        <field name="mobile" string="Nomor HP"/>
+                        <field name="password" password="True"/>
+                        <label for="street_affirmation" string="Alamat Penegasan"/>
+                        <div class="o_address_format">
+                            <field name="street_affirmation" placeholder="Jalan..." class="o_address_street"/>
+                            <field name="street2_affirmation" placeholder="Jalan..." class="o_address_street"/>
+                            <field name="city_affirmation" placeholder="Kota" class="o_address_city"/>
+                            <field name="state_affirmation" class="o_address_state" placeholder="Provinsi" options='{"no_open": True}'/>
+                            <field name="zip_affirmation" placeholder="Kode Pos" class="o_address_zip"/>
+                            <field name="country_affirmation" placeholder="Negara" class="o_address_country" options='{"no_open": True, "no_create": True}'/>
+                        </div>
+                      </group>
+                    </group>
+                  </form>
+                </field>
+              </page>
+              <page string="Data Peserta Uji (Asesi)">
+                <field name="peserta_uji">
+                  <tree>
+                    <field name="name" string="Nama Lengkap"/>
+                    <field name="nia"/>
+                    <field name="nik"/>
+                    <field name="email"/>
+                    <field name="personal_mobile" string="Nomor HP"/>
+                    <field name="active" string="Aktif?"/>
+                  </tree>
+                </field>
+              </page>
+            </notebook>
+          </sheet>
+          <div class="oe_chatter">
+            <field name="message_follower_ids" widget="mail_followers" groups="base.group_user"/>
+            <field name="message_ids" widget="mail_thread"/>
+          </div>
+        </form>
+      </field>
+    </record>     
+    <!-- Membuat tampilan form pic_institusi -->
+    <record model="ir.ui.view" id="sis_kontak_pic_institusi_form_view">
+      <field name="name">sis.kontak.pic_institusi.form</field>
+      <field name="model">sis.kontak.pic_institusi</field>
+      <field name="arch" type="xml">
+        <form string="Penanggung Jawab (PIC)">
+          <group>
+            <group>
+              <field name="name" string="Nama"/>
+              <field name="bidang_uji" widget="many2many_tags"/>
+              <field name="email"/>
+              <field name="passport"/>
+              <field name="nik"/>
+              <label for="street" string="Alamat Penagihan"/>
+              <div class="o_address_format">
+                  <field name="street_invoice" placeholder="Jalan..." class="o_address_street"/>
+                  <field name="street2_invoice" placeholder="Jalan..." class="o_address_street"/>
+                  <field name="city_invoice" placeholder="Kota" class="o_address_city"/>
+                  <field name="state_invoice" class="o_address_state" placeholder="Provinsi" options='{"no_open": True}'/>
+                  <field name="zip_invoice" placeholder="Kode Pos" class="o_address_zip"/>
+                  <field name="country_invoice" placeholder="Negara" class="o_address_country" options='{"no_open": True, "no_create": True}'/>
+              </div>
+              <field name="active" string="Aktif?"/>  
+            </group>
+            <group>
+              <field name="institusi"/>
+              <field name="phone" string="Telepon Kantor"/>
+              <field name="mobile" string="Nomor HP"/>
+              <field name="password" password="True"/>
+              <label for="street" string="Alamat Penegasan"/>
+              <div class="o_address_format">
+                  <field name="street_affirmation" placeholder="Jalan..." class="o_address_street"/>
+                  <field name="street2_affirmation" placeholder="Jalan..." class="o_address_street"/>
+                  <field name="city_affirmation" placeholder="Kota" class="o_address_city"/>
+                  <field name="state_affirmation" class="o_address_state" placeholder="Provinsi" options='{"no_open": True}'/>
+                  <field name="zip_affirmation" placeholder="Kode Pos" class="o_address_zip"/>
+                  <field name="country_affirmation" placeholder="Negara" class="o_address_country" options='{"no_open": True, "no_create": True}'/>
+              </div>
+            </group>
+          </group>
+          <div class="oe_chatter">
+            <field name="message_follower_ids" widget="mail_followers" groups="base.group_user"/>
+            <field name="message_ids" widget="mail_thread"/>
+          </div>
+        </form>
+      </field>
+    </record>
+    <!-- Membuat tampilan form partner -->
+    <record model="ir.ui.view" id="sis_kontak_partner_form_view">
+      <field name="name">sis.kontak.partner.form</field>
+      <field name="model">sis.kontak.partner</field>
+      <field name="arch" type="xml">
+        <form string="Partner">    
+          <sheet>
+            <div class="oe_button_box" name="button_box">              
+              <button class="oe_stat_button" name="document_view" type="object" icon="fa-file-text">
+                  <field string="Dokumen" name="document_count" widget="statinfo"/>
+              </button>
+              <button name="toggle_active" type="object" class="oe_stat_button" icon="fa-archive">
+                <field name="active" widget="boolean_button" options='{"terminology": "archive"}'/>
+              </button>
+            </div>
+            <field name="image" widget="image" class="oe_avatar"/>
+            <div class="oe_title">
+                <label for="name" class="oe_edit_only"/>
+                <h1>
+                    <field name="name" class="oe_inline"/>
+                </h1>
+                <label for="institusi" class="oe_edit_only"/>
+                <h4>
+                    <field name="institusi" string="Institusi"/>
+                </h4>
+            </div>
+            <notebook colspan="4">
+              <page string="Data Pribadi">
+                <group>
+                  <group>
+                    <field name="nia" attrs="{'readonly': True}"/>
+                    <field name="passport"/>
+                    <field name="no_id_partner"/>
+                    <field name="category" widget="radio" options="{'horizontal': true}"/>
+                    <field name="tipe_asesi" attrs="{'required':[('category','=','asesi')],'invisible':[('category','in',['asesor', 'expert'])]}"/>
+                    <field name="gender" widget="radio" options="{'horizontal': true}"/>
+                    <field name="last_education"/>
+                    <field name="registered_by"/>
+                    <field name="registered_by_pic"/>                     
+                    <label for="street" string="Alamat Rumah"/>
+                    <div class="o_address_format">
+                        <field name="street" placeholder="Jalan..." class="o_address_street"/>
+                        <field name="street2" placeholder="Jalan..." class="o_address_street"/>
+                        <field name="city" placeholder="Kota" class="o_address_city"/>
+                        <field name="state" class="o_address_state" placeholder="Provinsi" options='{"no_open": True}'/>
+                        <field name="zip" placeholder="Kode Pos" class="o_address_zip"/>
+                        <field name="country" placeholder="Negara" class="o_address_country" options='{"no_open": True, "no_create": True}'/>
+                    </div>
+                    <field name="path_signature_draw"/>
+                    <field name="path_signature_upload"/>
+                    <field name="default_signature"/>
+                  </group>
+                  <group>
+                    <field name="nik"/>
+                    <field name="npwp"/>
+                    <field name="mother_name"/>
+                    <field name="no_met" attrs="{'required':[('category','=','asesor')],'invisible':[('category','in',['asesi', 'expert'])]}"/>/>
+                    <field name="nationality"/>
+                    <field name="dob"/>
+                    <field name="pob"/>
+                    <field name="current_work_classification"/>
+                    <field name="payment" widget="radio" options="{'horizontal': true}"/>
+                    <field name="personal_phone" widget="phone" string="Telepon Rumah"/>
+                    <field name="personal_mobile" widget="phone" string="Nomor HP"/>
+                    <field name="email" widget="email"/>
+                    <field name="password" password="True"/>
+                  </group>
+                </group>
+              </page>
+              <page string="Klasifikasi Asesor" attrs="{'invisible':[('category','=','asesi')]}">
+                <field name="klasifikasi">
+                  <tree editable="top">
+                    <field name="skema_sertifikasi"/>
+                    <field name="active"/>
+                  </tree>
+                </field>
+              </page>
+              <page string="Data Pekerjaan">
+                <field name="pekerjaan">
+                  <tree editable="top">
+                    <field name="institusi"/>
+                    <field name="klasifikasi_pekerjaan"/>
+                    <field name="jabatan"/>
+                    <field name="posisi"/>
+                    <field name="year_in"/>
+                    <field name="year_out"/>
+                    <field name="is_current"/>
+                    <field name="is_magang"/>
+                    <field name="no_sk_magang"/>
+                    <field name="is_one_level_below_director"/>
+                  </tree>
+                </field>
+              </page>
+              <page string="Data Pendidikan">
+                <field name="pendidikan">
+                  <tree editable="top">
+                    <field name="institusi" domain="[('category','=','universitas')]"/>
+                    <field name="kompetensi"/>
+                    <field name="strata_pendidikan"/>
+                    <field name="year_in"/>
+                    <field name="year_out"/>
+                    <field name="is_current"/>
+                  </tree>
+                </field>
+              </page>
+              <page string="Riwayat Proses Sertifikasi" name="tab_riwayat_sertifikasi"/>
+              <page string="Riwayat Login">
+                <field name="login_history">
+                  <tree create="0">
+                    <field name="partner"/>
+                    <field name="ip_address"/>
+                    <field name="category"/>
+                    <field name="access_time"/>
+                  </tree>
+                </field>                
+              </page>
+            </notebook>
+          </sheet>
+          <div class="oe_chatter">
+            <field name="message_follower_ids" widget="mail_followers" groups="base.group_user"/>
+            <field name="message_ids" widget="mail_thread"/>
+          </div>
+        </form>
+      </field>
+    </record>
+    <!-- Membuat tampilan form strata pendidikan -->
+    <record model="ir.ui.view" id="sis_strata_pendidikan_form_view">
+      <field name="name">sis.kontak.strata_pendidikan.form</field>
+      <field name="model">sis.kontak.strata_pendidikan</field>
+      <field name="arch" type="xml">
+        <form string="Strata Pendidikan">
+          <sheet>
+            <group>
+              <group>
+                <field name="code"/>
+              </group>
+              <group>
+                <field name="name"/>
+                <field name="active"/>
+              </group>
+            </group>
+          </sheet>
+          <div class="oe_chatter">
+            <field name="message_follower_ids" widget="mail_followers" groups="base.group_user"/>
+            <field name="message_ids" widget="mail_thread"/>
+          </div>
+        </form>        
+      </field>
+    </record>
+    <!-- Membuat tampilan form klasifikasi pekerjaan -->
+    <record model="ir.ui.view" id="sis_klasifikasi_pekerjaan_form_view">
+      <field name="name">sis.kontak.klasifikasi_pekerjaan.form</field>
+      <field name="model">sis.kontak.klasifikasi_pekerjaan</field>
+      <field name="arch" type="xml">
+        <form string="Klasifikasi Pekerjaan">
+          <sheet>
+            <group>
+              <group>
+                <field name="code"/>
+              </group>
+              <group>
+                <field name="name"/>
+                <field name="active"/>
+              </group>
+            </group>
+          </sheet>
+          <div class="oe_chatter">
+            <field name="message_follower_ids" widget="mail_followers" groups="base.group_user"/>
+            <field name="message_ids" widget="mail_thread"/>
+          </div>
+        </form>        
+      </field>
+    </record>
+    <!-- Membuat tampilan form dokumen -->
+    <record model="ir.ui.view" id="sis_dokumen_form_view">
+      <field name="name">sis.kontak.dokumen.form</field>
+      <field name="model">sis.kontak.dokumen</field>
+      <field name="arch" type="xml">
+        <form string="Dokumen">
+          <sheet>
+            <group>
+              <group>
+                <field name="partner"/>
+                <field name="url" widget="url"/>
+                <field name="description"/>
+              </group>
+              <group>
+                <field name="name"/>
+                <field name="active"/>
+              </group>
+            </group>
+          </sheet>
+          <div class="oe_chatter">
+            <field name="message_follower_ids" widget="mail_followers" groups="base.group_user"/>
+            <field name="message_ids" widget="mail_thread"/>
+          </div>
+        </form>        
+      </field>
+    </record>      
+
+    <!-- Membuat action/event obyek institusi -->
+    <record model="ir.actions.act_window" id="sis_kontak_institusi_act">
+      <field name="name">Institusi</field>
+      <field name="res_model">sis.kontak.institusi</field>
+      <field name="view_type">form</field>
+      <field name="view_mode">tree,form</field>
+      <field name="context">{"search_default_is_active":True}</field>
+      <field name="search_view_id" ref="sis_kontak_institusi_search_view"/>  
+      <field name="help" type="html">
+        <p class="oe_view_nocontent_create">Buatlah institusi...</p>
+      </field>
+    </record>
+    <!-- Membuat action/event obyek pic -->
+    <record model="ir.actions.act_window" id="sis_kontak_pic_institusi_act">
+      <field name="name">Penanggung Jawab</field>
+      <field name="res_model">sis.kontak.pic_institusi</field>
+      <field name="view_type">form</field>
+      <field name="view_mode">tree,form</field>
+      <field name="context">{"search_default_is_active":True}</field>
+      <field name="search_view_id" ref="sis_kontak_pic_institusi_search_view"/>  
+      <field name="help" type="html">
+        <p class="oe_view_nocontent_create">Buatlah penanggung jawab (PIC) institusi...</p>
+      </field>
+    </record>    
+    <!-- Membuat action/event obyek asesi -->
+    <record model="ir.actions.act_window" id="sis_kontak_asesi_act">
+      <field name="name">Peserta Uji</field>
+      <field name="res_model">sis.kontak.partner</field>
+      <field name="view_type">form</field>
+      <field name="view_mode">tree,form</field>
+      <field name="context">{"search_default_is_asesi":'asesi',"search_default_is_active":True,"assessment_count_invisible":True}</field>
+      <field name="search_view_id" ref="sis_kontak_partner_search_view"/>       
+      <field name="help" type="html">
+        <p class="oe_view_nocontent_create">Buatlah asesi (peserta uji)...</p>
+      </field>
+    </record>
+    <!-- Membuat action/event obyek asesor -->
+    <record model="ir.actions.act_window" id="sis_kontak_asesor_act">
+      <field name="name">Asesor</field>
+      <field name="res_model">sis.kontak.partner</field>
+      <field name="view_type">form</field>
+      <field name="view_mode">tree,form</field>
+      <field name="context">{"search_default_is_asesor":'asesor',"search_default_is_active":True,"assessment_count_invisible":False}</field>
+      <field name="search_view_id" ref="sis_kontak_partner_search_view"/> 
+      <field name="help" type="html">
+        <p class="oe_view_nocontent_create">Buatlah asesor...</p>
+      </field>
+    </record>
+    <!-- Membuat action/event obyek expert -->
+    <record model="ir.actions.act_window" id="sis_kontak_expert_act">
+      <field name="name">Tenaga Ahli</field>
+      <field name="res_model">sis.kontak.partner</field>
+      <field name="view_type">form</field>
+      <field name="view_mode">tree,form</field>
+      <field name="context">{"search_default_is_expert":'expert',"search_default_is_active":True,"assessment_count_invisible":False}</field>
+      <field name="search_view_id" ref="sis_kontak_partner_search_view"/>
+      <field name="help" type="html">
+        <p class="oe_view_nocontent_create">Buatlah tenaga ahli...</p>
+      </field>
+    </record>
+    <!-- Membuat action/event obyek strata pendidikan -->
+    <record model="ir.actions.act_window" id="sis_kontak_strata_pendidikan_act">
+      <field name="name">Strata Pendidikan</field>
+      <field name="res_model">sis.kontak.strata_pendidikan</field>
+      <field name="view_type">form</field>
+      <field name="view_mode">tree,form</field>
+      <field name="help" type="html">
+        <p class="oe_view_nocontent_create">Buatlah strata pendidikan...</p>
+      </field>
+    </record>
+    <!-- Membuat action/event obyek klasifikasi jabatan -->
+    <record model="ir.actions.act_window" id="sis_kontak_klasifikasi_pekerjaan_act">
+      <field name="name">Klasifikasi Pekerjaan</field>
+      <field name="res_model">sis.kontak.klasifikasi_pekerjaan</field>
+      <field name="view_type">form</field>
+      <field name="view_mode">tree,form</field>
+      <field name="help" type="html">
+        <p class="oe_view_nocontent_create">Buatlah klasifikasi pekerjaan...</p>
+      </field>
+    </record>                      
+    <!-- Membuat action/event obyek dokumen -->
+    <record model="ir.actions.act_window" id="sis_kontak_dokumen_act">
+      <field name="name">Dokumen</field>
+      <field name="res_model">sis.kontak.dokumen</field>
+      <field name="view_type">form</field>
+      <field name="view_mode">tree,form</field>
+      <field name="context">{"search_default_is_active":True}</field>
+      <field name="search_view_id" ref="sis_kontak_dokumen_search_view"/> 
+      <field name="help" type="html">
+        <p class="oe_view_nocontent_create">Buatlah dokumen...</p>
+      </field>
+    </record>
+    <!-- Membuat action/event obyek klasifikasi asesor -->
+    <record model="ir.actions.act_window" id="sis_kontak_klasifikasi_act">
+      <field name="name">Klasifikasi Asesor</field>
+      <field name="res_model">sis.kontak.klasifikasi</field>
+      <field name="view_type">form</field>
+      <field name="view_mode">tree,form</field>
+      <field name="context">{"search_default_is_active":True}</field>
+      <field name="search_view_id" ref="sis_kontak_klasifikasi_search_view"/> 
+      <field name="help" type="html">
+        <p class="oe_view_nocontent_create">Buatlah klasifikasi asesor...</p>
+      </field>
+    </record>          
+
+    <!-- Membuat menu bar -->
+    <menuitem id="main_sis_kontak_menu" name="Kontak" web_icon="sis_kontak,static/description/icon.png"/>
+
+    <!-- Membuat menu title -->
+    <menuitem id="institusi_sis_kontak_menu" name="Institusi" parent="main_sis_kontak_menu" action="sis_kontak_institusi_act" sequence="1"/>
+    <menuitem id="pic_sis_kontak_menu" name="Penanggung Jawab" parent="main_sis_kontak_menu" action="sis_kontak_pic_institusi_act" sequence="2"/>
+    <menuitem id="asesi_sis_kontak_menu" name="Peserta Uji" parent="main_sis_kontak_menu" action="sis_kontak_asesi_act" sequence="3"/>
+    <menuitem id="asesor_sis_kontak_menu" name="Asesor" parent="main_sis_kontak_menu" action="sis_kontak_asesor_act" sequence="4"/>
+    <menuitem id="expert_sis_kontak_menu" name="Tenaga Ahli" parent="main_sis_kontak_menu" action="sis_kontak_expert_act" sequence="4"/>
+    <menuitem id="konfigurasi_sis_kontak_menu" name="Konfigurasi" parent="main_sis_kontak_menu" sequence="10"/>
+
+    <!-- Membuat sub-menu -->
+    <menuitem id="asesor_sub_sis_menu" name="Asesor" parent="asesor_sis_kontak_menu" action="sis_kontak_asesor_act" sequence="1"/>
+    <menuitem id="asesor_sub_klasifikasi_sis_menu" name="Klasifikasi Asesor" parent="asesor_sis_kontak_menu" action="sis_kontak_klasifikasi_act" sequence="2"/>
+        
+    <menuitem id="dokumen_sis_menu" name="Dokumen" parent="konfigurasi_sis_kontak_menu" action="sis_kontak_dokumen_act" sequence="1"/>
+    <menuitem id="strata_pendidikan_sis_menu" name="Strata Pendidikan" parent="konfigurasi_sis_kontak_menu" action="sis_kontak_strata_pendidikan_act" sequence="2"/>
+    <menuitem id="klasifikasi_pekerjaan_sis_menu" name="Klasifikasi Pekerjaan" parent="konfigurasi_sis_kontak_menu" action="sis_kontak_klasifikasi_pekerjaan_act" sequence="3"/>
+
+  </data>
+</odoo>

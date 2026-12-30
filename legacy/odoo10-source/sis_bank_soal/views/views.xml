@@ -1,0 +1,545 @@
+<odoo>
+  <data>
+    <!--<function model="ir.module.module" name="update_list"/>-->
+    <!-- Membuat tampilan halaman daftar skema uji -->
+    <record model="ir.ui.view" id="sis_skema_uji_list_view">
+      <field name="name">sis.bs.skema_uji.list</field>
+      <field name="model">sis.bs.skema_uji</field>
+      <field name="arch" type="xml">
+        <tree>
+          <field name="skema_sertifikasi"/>
+          <field name="code"/>
+          <field name="duration" widget="float_time"/>
+          <field name="is_random_questions"/>
+          <field name="is_random_answers"/>
+          <field name="total_questions_displayed"/>
+          <field name="total_questions"/>
+          <field name="language"/>
+          <field name="active"/>
+        </tree>
+      </field>
+    </record> 
+    <!-- Membuat tampilan search daftar skema uji -->
+    <record model="ir.ui.view" id="sis_skema_uji_search_view">
+      <field name="name">sis.bs.skema_uji.search</field>
+      <field name="model">sis.bs.skema_uji</field>
+      <field name="arch" type="xml">
+        <search>
+          <field name="code"/>
+          <field name="pertanyaan"/>
+          <filter name="is_active" string="Aktif" domain="[('active','=',True)]"/>
+          <group string="Dikelompokkan:">
+            <filter name="by_skema_sertifikasi" string="Skema Sertifikasi" context="{'group_by':'skema_sertifikasi'}"/>
+          </group>
+        </search>
+      </field>
+    </record>   
+
+    <!-- Membuat tampilan halaman daftar pertanyaan -->
+    <record model="ir.ui.view" id="sis_pertanyaan_list_view">
+      <field name="name">sis.bs.pertanyaan.list</field>
+      <field name="model">sis.bs.pertanyaan</field>
+      <field name="arch" type="xml">
+        <tree>
+          <field name="skema_uji"/>
+          <field name="code"/>
+          <field name="question"/>
+          <field name="type"/>
+          <field name="total_options"/>
+          <field name="correct"/>
+          <field name="unit_kompetensi"/>
+          <field name="jenis_soal"/>
+          <field name="active"/>
+        </tree>
+      </field>
+    </record>
+    <!-- Membuat tampilan search daftar pertanyaan -->
+    <record model="ir.ui.view" id="sis_pertanyaan_search_view">
+      <field name="name">sis.bs.pertanyaan.search</field>
+      <field name="model">sis.bs.pertanyaan</field>
+      <field name="arch" type="xml">
+        <search>
+          <field name="code"/>
+          <field name="question"/>
+          <filter name="is_active" string="Aktif" domain="[('active','=',True)]"/>
+          <group string="Dikelompokkan:">
+            <filter name="by_skema_uji" string="Skema Uji" context="{'group_by':'skema_uji'}"/>
+          </group>
+          <group string="Dikelompokkan:">
+            <filter name="jenis_soal" string="Jenis Soal" context="{'group_by':'jenis_soal'}"/>
+          </group>
+        </search>
+      </field>
+    </record>   
+
+    <!-- Membuat tampilan halaman daftar opsi jawaban -->
+    <record model="ir.ui.view" id="sis_opsi_jawaban_list_view">
+      <field name="name">sis.bs.opsi_jawaban.list</field>
+      <field name="model">sis.bs.opsi_jawaban</field>
+      <field name="arch" type="xml">
+        <tree>
+          <field name="pertanyaan"/>
+          <field name="answer"/>
+          <field name="is_correct"/>
+          <field name="active"/>
+        </tree>
+      </field>
+    </record>
+    <!-- Membuat tampilan search daftar opsi jawaban -->
+    <record model="ir.ui.view" id="sis_opsi_jawaban_search_view">
+      <field name="name">sis.bs.opsi_jawaban.search</field>
+      <field name="model">sis.bs.opsi_jawaban</field>
+      <field name="arch" type="xml">
+        <search>
+          <field name="answer"/>
+          <field name="pertanyaan"/>
+          <filter name="is_active" string="Aktif" domain="[('active','=',True)]"/>
+          <group string="Dikelompokkan:">
+            <filter name="by_pertanyaan" string="Pertanyaan" context="{'group_by':'pertanyaan'}"/>
+          </group>
+        </search>
+      </field>
+    </record>
+
+    <!-- Membuat tampilan form daftar pertanyaan -->
+    <record model="ir.ui.view" id="sis_pertanyaan_form_view">
+      <field name="name">sis.bs.pertanyaan.form</field>
+      <field name="model">sis.bs.pertanyaan</field>
+      <field name="arch" type="xml">
+        <form string="Pertanyaan">
+          <sheet>
+            <div class="oe_button_box" name="button_box">
+              <button name="toggle_active" type="object" class="oe_stat_button" icon="fa-archive">
+                <field name="active" widget="boolean_button" options='{"terminology": "archive"}'/>
+              </button>
+            </div>
+            <group>
+              <group colspan="2">
+                <field name="question"/>
+              </group>
+              <group>
+                <field name="image" widget="image" class="oe_avatar"/>
+                <field name="code"/>
+                <field name="type"/>
+                <field name="unit_kompetensi"/>
+                <field name="jenis_soal"/>
+              </group>
+              <group>
+                <field name="skema_uji"/>
+                <field name="total_options"/>
+                <field name="correct"/>
+              </group>
+            </group>
+            <notebook>
+              <page string="Opsi Jawaban">
+                <field name="opsi_jawaban">
+                  <tree>
+                    <field name="answer"/>
+                    <field name="is_correct"/>
+                    <field name="active"/>
+                  </tree>
+                  <form>
+                    <group>
+                      <group colspan="2">
+                        <field name="answer"/>
+                      </group>
+                      <group>
+                        <field name="is_correct"/>
+                      </group>
+                      <group>
+                        <field name="active"/>
+                      </group>
+                    </group>
+                  </form>
+                </field>
+              </page>
+            </notebook>            
+          </sheet>
+          <div class="oe_chatter">
+            <field name="message_follower_ids" widget="mail_followers" groups="base.group_user"/>
+            <field name="message_ids" widget="mail_thread"/>
+          </div>
+        </form>
+      </field>
+    </record>
+
+    <!-- Membuat tampilan form daftar skema uji -->
+    <record model="ir.ui.view" id="sis_skema_uji_form_view">
+      <field name="name">sis.bs.skema_uji.form</field>
+      <field name="model">sis.bs.skema_uji</field>
+      <field name="arch" type="xml">
+        <form string="Skema Uji">
+          <header>
+              <button name="action_confirmed" type="object" string="Confirm" states="draft" class="btn-primary" groups="sis_bank_soal.group_lead_operational,sis_bank_soal.group_super_admin"/>
+              <button name="action_approved" type="object" string="Approve" states="confirmed" groups="sis_bank_soal.group_admin_pic,sis_bank_soal.group_super_admin"/>
+              <button name="action_draft" type="object" string="Set as Draft" states="confirmed,approved" groups="sis_bank_soal.group_direksi,sis_bank_soal.group_lead_operational,sis_bank_soal.group_super_admin"/>
+              <field name="state" widget="statusbar" statusbar_visible="draft,confirmed,approved"/>
+          </header>
+          <sheet>
+            <div class="oe_button_box" name="button_box">
+              <button name="toggle_active" type="object" class="oe_stat_button" icon="fa-archive">
+                <field name="active" widget="boolean_button" options='{"terminology": "archive"}'/>
+              </button>
+            </div>
+            <group>
+              <group>
+                <field name="code"/>
+                <field name="duration" widget="float_time"/>
+                <field name="total_questions_displayed"/>
+                <field name="total_questions"/>
+                <field name="language" options="{'no_create': True}"/>
+              </group>
+              <group>
+                <field name="skema_sertifikasi"/>
+                <field name="is_random_questions"/>
+                <field name="is_random_answers"/>
+                <field name="standard_score"/>
+                <field name="sector"/>
+              </group>
+              <group colspan='2'>
+                <field name="ketentuan"/>
+              </group>
+            </group>
+            <notebook>
+              <page string="Daftar Pertanyaan">
+                <field name="pertanyaan" nolabel="1"/>
+              </page>
+              <page string="Komposisi Soal Aktif">
+                <field name="komposisi_aktif" nolabel="1" >
+                  <tree editable="bottom" create="false" default_order="unit_kompetensi">
+                    <field name="unit_kompetensi"/>
+                    <field name="jenis_soal"/>
+                    <field name="write_uid" string="Approver"/>
+                    <field name="write_date" string="Tanggal Approve"/>
+                    <field name="jumlah_soal"/>
+                  </tree>
+                </field>
+              </page>
+            <!--</group>--> 
+            </notebook>         
+          </sheet>
+          <div class="oe_chatter">
+            <field name="message_follower_ids" widget="mail_followers" groups="base.group_user"/>
+            <field name="message_ids" widget="mail_thread"/>
+          </div>
+        </form>
+      </field>
+    </record>
+
+    <!-- Membuat tampilan form daftar opsi jawaban -->
+    <record model="ir.ui.view" id="sis_opsi_jawaban_form_view">
+      <field name="name">sis.bs.opsi_jawaban.form</field>
+      <field name="model">sis.bs.opsi_jawaban</field>
+      <field name="arch" type="xml">
+        <form string="Opsi Jawaban">
+          <sheet>
+            <group>
+              <group>
+                <field name="pertanyaan"/>
+                <field name="answer"/>
+              </group>
+              <group>
+                <field name="is_correct"/>
+                <field name="active"/>
+              </group>
+            </group>       
+          </sheet>
+          <div class="oe_chatter">
+            <field name="message_follower_ids" widget="mail_followers" groups="base.group_user"/>
+            <field name="message_ids" widget="mail_thread"/>
+          </div>
+        </form>
+      </field>
+    </record>
+
+    <!-- Membuat tampilan search daftar Jenis Soal -->
+    <record model="ir.ui.view" id="sis_jenis_soal_search_view">
+      <field name="name">sis.bs.jenis_soal.search</field>
+      <field name="model">sis.bs.jenis_soal</field>
+      <field name="arch" type="xml">
+        <search>
+          <field name="code"/>
+          <field name="name"/>
+          <filter name="is_active" string="Aktif" domain="[('active','=',True)]"/>
+          <group string="Dikelompokkan:">
+            <filter name="by_pertanyaan" string="Code" context="{'group_by':'code'}"/>
+          </group>
+          <group string="Dikelompokkan:">
+            <filter name="by_name" string="Nama" context="{'group_by':'name'}"/>
+          </group>
+        </search>
+      </field>
+    </record>
+
+    <record model="ir.ui.view" id="sis_jenis_soal_list_view">
+      <field name="name">sis.bs.jenis_soal.list</field>
+      <field name="model">sis.bs.jenis_soal</field>
+      <field name="arch" type="xml">
+        <tree>
+          <field name="code"/>
+          <field name="name"/>
+          <field name="active"/>
+        </tree>
+      </field>
+    </record>
+
+    <!-- Membuat tampilan form daftar Jenis Soal -->
+    <record model="ir.ui.view" id="sis_jenis_soal_form_view">
+      <field name="name">sis.bs.jenis_soal.form</field>
+      <field name="model">sis.bs.jenis_soal</field>
+      <field name="arch" type="xml">
+        <form string="Jenis Soal">
+          <sheet>
+            <group>
+              <group>
+                <field name="code"/>
+              </group>
+              <group>
+                <field name="name"/>
+              </group>
+            </group>
+          </sheet>
+          <div class="oe_chatter">
+            <field name="message_follower_ids" widget="mail_followers" groups="base.group_user"/>
+            <field name="message_ids" widget="mail_thread"/>
+          </div>
+        </form>
+      </field>
+    </record>
+
+    <!-- Membuat tampilan search Komposisi Soal -->
+    <record model="ir.ui.view" id="sis_komposisi_search_view">
+      <field name="name">sis.bs.komposisi.search</field>
+      <field name="model">sis.bs.komposisi</field>
+      <field name="arch" type="xml">
+        <search>
+          <field name="skema_uji"/>
+          <field name="state"/>
+          <group string="Dikelompokkan:">
+            <filter name="by_skema_uji" string="Skema Uji" context="{'group_by':'skema_uji'}"/>
+          </group>
+          <group string="Dikelompokkan:">
+            <filter name="by_status" string="Status" context="{'group_by':'state'}"/>
+          </group>
+        </search>
+      </field>
+    </record>
+
+    <record model="ir.ui.view" id="sis_komposisi_list_view">
+      <field name="name">sis.bs.komposisi.list</field>
+      <field name="model">sis.bs.komposisi</field>
+      <field name="arch" type="xml">
+        <tree>
+          <field name="skema_uji"/>
+          <field name="language"/>
+          <field name="state"/>
+          <field name="tanggal_approve"/>
+        </tree>
+      </field>
+    </record>
+
+    <!-- Membuat tampilan form daftar Komposisi Soal -->
+    <record model="ir.ui.view" id="sis_komposisi_form_view">
+      <field name="name">sis.bs.komposisi.form</field>
+      <field name="model">sis.bs.komposisi</field>
+      <field name="arch" type="xml">
+        <form string="Komposisi">
+          <header>
+              <button name="action_confirmed" type="object" string="Confirm" states="draft" class="btn-primary" groups="sis_bank_soal.group_lead_operational,sis_bank_soal.group_super_admin"/>
+              <button name="action_approved" type="object" string="Approve" states="confirmed" class="btn-primary" groups="sis_bank_soal.group_direksi,sis_bank_soal.group_super_admin"/>
+              <button name="action_draft" type="object" string="Set as Draft" states="confirmed,approved" groups="sis_bank_soal.group_direksi,sis_bank_soal.group_lead_operational,sis_bank_soal.group_super_admin"/>
+              <field name="state" widget="statusbar" statusbar_visible="draft,confirmed,approved"/>
+          </header>
+          <sheet>
+            <group>
+              <group>
+                <field name="skema_uji" attrs="{'readonly':[('state','!=','draft')]}"/>
+              </group>
+              <group>
+                <field name="language"/>
+                <field name="tanggal_confirm"/>
+                <field name="tanggal_approve"/>
+              </group>
+            </group>
+            <notebook>
+              <page string="Detail Komposisi Soal">
+                <field name="komposisi_line" attrs="{'readonly':[('state','!=','draft')]}" context="{'default_komposisi':active_id}">
+                  <tree editable="bottom">
+                    <field name="komposisi" invisible="True"/>
+                    <field name="skema_sertifikasi" invisible="True"/>
+                    <field name="unit_kompetensi" options="{'no_create': True}"/>
+                    <field name="jenis_soal"/>
+                    <field name="jumlah_soal"/>
+                  </tree>
+                </field>
+              </page>
+            </notebook>
+          </sheet>
+          <div class="oe_chatter">
+            <field name="message_follower_ids" widget="mail_followers" groups="base.group_user"/>
+            <field name="message_ids" widget="mail_thread"/>
+          </div>
+        </form>
+      </field>
+    </record>
+
+    <!-- Membuat tampilan search Score -->
+    <record model="ir.ui.view" id="sis_score_search_view">
+      <field name="name">sis.bs.score.search</field>
+      <field name="model">sis.bs.score</field>
+      <field name="arch" type="xml">
+        <search>
+          <field name="skema_uji"/>
+          <field name="state"/>
+          <group string="Dikelompokkan:">
+            <filter name="by_skema_uji" string="Skema Uji" context="{'group_by':'skema_uji'}"/>
+          </group>
+          <group string="Dikelompokkan:">
+            <filter name="by_status" string="Status" context="{'group_by':'state'}"/>
+          </group>
+        </search>
+      </field>
+    </record>
+
+    <record model="ir.ui.view" id="sis_score_list_view">
+      <field name="name">sis.bs.score.list</field>
+      <field name="model">sis.bs.score</field>
+      <field name="arch" type="xml">
+        <tree>
+          <field name="institusi"/>
+          <field name="skema_uji"/>
+          <field name="skema_sertifikasi"/>
+          <field name="standard_score"/>
+          <field name="state"/>
+          <field name="tanggal_mulai"/>
+          <field name="tanggal_berakhir"/>
+        </tree>
+      </field>
+    </record>
+
+    <!-- Membuat tampilan form daftar Score Soal -->
+    <record model="ir.ui.view" id="sis_score_form_view">
+      <field name="name">sis.bs.score.form</field>
+      <field name="model">sis.bs.score</field>
+      <field name="arch" type="xml">
+        <form string="Score">
+          <header>
+              <button name="action_confirmed" type="object" string="Confirm" states="draft" class="btn-primary" groups="sis_bank_soal.group_staff_sertifikasi,sis_bank_soal.group_super_admin"/>
+              <button name="action_approved" type="object" string="Approve" states="confirmed" class="btn-primary" groups="sis_bank_soal.group_direksi, sis_bank_soal.group_lead_sertifikasi,sis_bank_soal.group_super_admin"/>
+              <button name="action_draft" type="object" string="Set as Draft" states="confirmed,approved" groups="sis_bank_soal.group_direksi,sis_bank_soal.group_lead_sertifikasi,sis_bank_soal.group_super_admin"/>
+              <field name="state" widget="statusbar" statusbar_visible="draft,confirmed,approved"/>
+          </header>
+          <sheet>
+            <group>
+              <group>
+                <field name="institusi" attrs="{'readonly':[('state','!=','draft')]}" options='{"no_create": True, "no_open": True}'/>
+                <field name="skema_uji" attrs="{'readonly':[('state','!=','draft')]}" options='{"no_create": True, "no_open": True}'/>
+                <field name="skema_sertifikasi"/>
+                <field name="standard_score" attrs="{'readonly':[('state','!=','draft')]}"/>
+                <field name="is_show" attrs="{'readonly':[('state','!=','draft')]}"/>
+              </group>
+              <group>
+                <field name="tanggal_mulai" attrs="{'readonly':[('state','!=','draft')]}"/>
+                <field name="tanggal_berakhir" attrs="{'readonly':[('state','!=','draft')]}"/>
+                <field name="tanggal_confirm"/>
+                <field name="tanggal_approve"/>
+              </group>
+            </group>
+          </sheet>
+          <div class="oe_chatter">
+            <field name="message_follower_ids" widget="mail_followers" groups="base.group_user"/>
+            <field name="message_ids" widget="mail_thread"/>
+          </div>
+        </form>
+      </field>
+    </record>
+
+    <!-- Membuat action/event obyek Skema Uji -->
+    <record model="ir.actions.act_window" id="sis_bs_skema_uji_act">
+      <field name="name">Skema Uji</field>
+      <field name="res_model">sis.bs.skema_uji</field>
+      <field name="view_type">form</field>
+      <field name="view_mode">tree,form</field>
+      <field name="context">{"search_default_is_active":True}</field>
+      <field name="search_view_id" ref="sis_skema_uji_search_view"/>  
+      <field name="help" type="html">
+        <p class="oe_view_nocontent_create">Buatlah skema uji...</p>
+      </field>
+    </record>
+
+    <!-- Membuat action/event obyek Pertanyaan -->
+    <record model="ir.actions.act_window" id="sis_bs_pertanyaan_act">
+      <field name="name">Pertanyaan</field>
+      <field name="res_model">sis.bs.pertanyaan</field>
+      <field name="view_type">form</field>
+      <field name="view_mode">tree,form</field>
+      <field name="context">{"search_default_is_active":True}</field>
+      <field name="search_view_id" ref="sis_pertanyaan_search_view"/>  
+      <field name="help" type="html">
+        <p class="oe_view_nocontent_create">Buatlah daftar pertanyaan...</p>
+      </field>
+    </record>
+
+    <!-- Membuat action/event obyek Opsi Jawaban -->
+    <record model="ir.actions.act_window" id="sis_bs_opsi_jawaban_act">
+      <field name="name">Opsi Jawaban</field>
+      <field name="res_model">sis.bs.opsi_jawaban</field>
+      <field name="view_type">form</field>
+      <field name="view_mode">tree,form</field>
+      <field name="context">{"search_default_is_active":True}</field>
+      <field name="search_view_id" ref="sis_opsi_jawaban_search_view"/>  
+      <field name="help" type="html">
+        <p class="oe_view_nocontent_create">Buatlah daftar opsi jawaban...</p>
+      </field>
+    </record>
+
+    <!-- Membuat action/event obyek Jenis Soal -->
+    <record model="ir.actions.act_window" id="sis_bs_jenis_soal_act">
+      <field name="name">Master Jenis Soal</field>
+      <field name="res_model">sis.bs.jenis_soal</field>
+      <field name="view_type">form</field>
+      <field name="view_mode">tree,form</field>
+      <field name="context">{"search_default_is_active":True}</field>
+      <field name="search_view_id" ref="sis_jenis_soal_search_view"/>
+      <field name="help" type="html">
+        <p class="oe_view_nocontent_create">Buatlah jenis soal...</p>
+      </field>
+    </record>
+
+    <!-- Membuat action/event Komposisi Soal -->
+    <record model="ir.actions.act_window" id="sis_bs_komposisi_act">
+      <field name="name">Komposisi Soal</field>
+      <field name="res_model">sis.bs.komposisi</field>
+      <field name="view_type">form</field>
+      <field name="view_mode">tree,form</field>
+      <field name="search_view_id" ref="sis_komposisi_search_view"/>
+      <field name="help" type="html">
+        <p class="oe_view_nocontent_create">Buatlah Komposisi Soal...</p>
+      </field>
+    </record>
+
+    <!-- Membuat action/event Score -->
+    <record model="ir.actions.act_window" id="sis_bs_score_act">
+      <field name="name">Standard Nilai</field>
+      <field name="res_model">sis.bs.score</field>
+      <field name="view_type">form</field>
+      <field name="view_mode">tree,form</field>
+      <field name="search_view_id" ref="sis_score_search_view"/>
+      <field name="help" type="html">
+        <p class="oe_view_nocontent_create">Buatlah Standard Nilai...</p>
+      </field>
+    </record>
+
+    <!-- Membuat menu bar -->
+    <menuitem id="main_sis_bank_soal_menu" name="Bank Soal" web_icon="sis_bank_soal,static/description/icon.png"/>
+
+    <!-- Membuat menu title -->
+    <menuitem id="skema_uji_sis_menu" name="Skema Uji" parent="main_sis_bank_soal_menu" action="sis_bs_skema_uji_act" groups="group_super_admin,group_admin_it,group_admin_pic,group_lead_finance,group_staff_finance,group_lead_operational,group_staff_operational,group_direksi,group_asesi,group_public"/>
+    <menuitem id="pertanyaan_sis_menu" name="Pertanyaan" parent="main_sis_bank_soal_menu" action="sis_bs_pertanyaan_act" groups="group_super_admin,group_admin_it,group_admin_pic,group_lead_finance,group_staff_finance,group_lead_operational,group_staff_operational,group_direksi,group_asesi,group_public"/>
+    <menuitem id="opsi_jawaban_sis_menu" name="Opsi Jawaban" parent="main_sis_bank_soal_menu" action="sis_bs_opsi_jawaban_act" groups="group_super_admin,group_admin_it,group_admin_pic,group_lead_finance,group_staff_finance,group_lead_operational,group_staff_operational,group_direksi,group_asesi,group_public"/>
+    <menuitem id="bank_soal_konfigurasi_menu" name="Konfigurasi" parent="main_sis_bank_soal_menu"/>
+    <menuitem id="komposisi_soal_menu" name="Komposisi Soal" parent="bank_soal_konfigurasi_menu" action="sis_bs_komposisi_act"/>
+    <menuitem id="jenis_soal_sis_menu" name="Master Jenis Soal" parent="bank_soal_konfigurasi_menu" action="sis_bs_jenis_soal_act"/>
+    <menuitem id="score_soal_menu" name="Standard Nilai" parent="bank_soal_konfigurasi_menu" action="sis_bs_score_act"/>
+  </data>
+</odoo>

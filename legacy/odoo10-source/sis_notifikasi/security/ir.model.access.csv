@@ -1,0 +1,11 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+notifikasi_superadmin,notifikasi.superadmin,model_sis_notifikasi,sis_notifikasi.group_super_admin,1,1,1,1
+notifikasi_adminit,notifikasi.adminit,model_sis_notifikasi,sis_notifikasi.group_admin_it,1,1,1,0
+notifikasi_adminpic,notifikasi.adminpic,model_sis_notifikasi,sis_notifikasi.group_admin_pic,1,0,0,0
+notifikasi_leadfinance,notifikasi.leadfinance,model_sis_notifikasi,sis_notifikasi.group_lead_finance,1,0,0,0
+notifikasi_stafffinance,notifikasi.stafffinance,model_sis_notifikasi,sis_notifikasi.group_staff_finance,1,0,0,0
+notifikasi_leadoperational,notifikasi.leadoperational,model_sis_notifikasi,sis_notifikasi.group_lead_operational,1,0,0,0
+notifikasi_staffoperational,notifikasi.staffoperational,model_sis_notifikasi,sis_notifikasi.group_staff_operational,1,0,0,0
+notifikasi_direksi,notifikasi.direksi,model_sis_notifikasi,sis_notifikasi.group_direksi,1,0,0,0
+notifikasi_asesi,notifikasi.asesi,model_sis_notifikasi,sis_notifikasi.group_asesi,1,0,0,0
+notifikasi_public,notifikasi.public,model_sis_notifikasi,sis_notifikasi.group_public,1,0,0,0

@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+	<template id="report_surat_pernyataan">
+		<t t-call="report.html_container">
+			<t t-foreach="docs" t-as="o">
+				<div class="header">
+					<table style="width: 100%;">
+						<tr>
+							<td width="30%">
+								<img src="/sis_kegiatan/static/src/img/logo.png" width="200" />
+							</td>
+							<td width="70%" style="font-size: 14px; text-align: center;"><strong>FORMULIR PA.01 <br /> PERNYATAAN PEMEGANG SERTIFIKAT KOMPETENSI LSPP</strong></td>
+						</tr>
+					</table>
+					<div class="text-center" style="border-top: 1px solid black;" />
+				</div>
+
+				<div class="page">
+					<style type="text/css">
+						.pagebreak { page-break-before: always; }
+						.table-header-right td {padding: 5px;}
+						.blue-bg {color: #fff; background-color: #191970;}
+
+						.table-border {
+							border: 1px solid black;
+							border-collapse: collapse;
+						}
+						.table-border tr td {
+							border: 1px solid black;
+							padding: 8px;
+						}
+
+						.table-border-outside {
+							border: 1px solid black;
+							border-collapse: collapse;
+						}
+						.table-border-outside tr td {
+							padding: 8px;
+						}
+
+						.table-border-top {
+							border-top: 1px solid black;
+							border-collapse: collapse;
+						}
+
+						.table-no-border {
+							border: 0px;
+						}
+						.table-no-border tr td {
+							padding: 8px;
+						}
+						li {
+							padding: 10px;
+						}
+					</style>
+					<table style="width: 100%;" class="table-no-border">
+						<tr>
+							<td colspan="3">Saya yang bertandatangan di bawah ini :</td>
+						</tr>
+						<tr>
+							<td width="15%">Nama</td>
+							<td width="1%">:</td>
+							<td width="86%" colspan="3"><t t-esc="data['asesi']"/></td>
+						</tr>
+						<tr>
+							<td width="15%">NIK</td>
+							<td width="1%">:</td>
+							<td width="86%" colspan="3"><t t-esc="data['nik']"/></td>
+						</tr>
+						<tr>
+							<td width="15%">Tanggal Uji</td>
+							<td width="1%">:</td>
+							<td width="86%" colspan="3"><t t-esc="data['end_time']"/></td>
+						</tr>
+					</table>
+
+					<br />
+					<table width="100%" class="table-no-border">
+						<tr>
+							<td>Sebagai pemegang sertifikat kompetensi yang diterbitkan oleh Lembaga Sertifikasi Profesi Perbankan (LSPP) dengan ini saya menyatakan hal-hal sebagai berikut :</td>
+						</tr>
+						<tr>
+							<td>
+								1. Akan mematuhi ketentuan yang relevan dalam Skema Sertifikasi LSPP terkait Sertifikat Kompetensi yang saya pegang<br />
+								2. Akan menggunakan sertifikasi sesuai ruang lingkup sertifikasi yang tercantum dalam Sertifikat Kompetensi yang diterbitkan oleh LSPP<br />
+								3. Tidak menggunakan sertifikasi yang dapat mencemarkan LSPP, dan tidak memberikan pernyataan terkait sertifikasi yang oleh LSPP dianggap dapat menyesatkan atau tidak dapat dipertanggungjawabkan<br />
+								4. Akan menghentikan penggunaan atau pengakuan sertifikat setelah Sertifikat Kompetensi yang saya pegang dibekukan atau dicabut oleh LSPP<br />
+								5. Akan mengembalikan Sertifikat Kompetensi kepada LSPP apabila Sertifikat Kompetensi yang saya pegang dikenakan sanksi pembekuan dan pencabutan oleh LSPP<br />
+								6. Tidak melakukan pelanggaran kode etik profesi (Kode Etik Bankir Indonesia/IBI)<br />
+								7. Tidak melakukan pelanggaran kode etik bank tempat saya bekerja<br />
+								8. Tidak melakukan pelanggaran kode etik profesi spesialis<br />
+								9. Tidak melakukan pelanggaran hukum sesuai peraturan perundang-undangan yang berlaku
+							</td>
+						</tr>
+					</table>
+					<br /><br />
+					Demikian pernyataan ini saya buat dengan sesungguhnya dan jika dikemudian hari ditemukan bahwa saya melakukan pelanggaran atas sebagian atau keseluruhan dari pernyataan ini, maka saya akan tunduk, patuh serta menerima konsekuensi yang ditetapkan oleh  LSPP.
+				</div>
+
+				<div class="footer">
+					<table style="width: 100%; border-top: 1px solid black; border-collapse: collapse;">
+						<tr>
+							<td width="90%" style="font-size: 10px; text-align: center;">
+								FORMULIR SURAT PERNYATAAN <br /> LEMBAGA SERTIFIKASI PROFESI PERBANKAN 2021
+							</td>
+							<td width="10%" style="background-color: brown; text-align: center;"><strong><span class="page" /></strong></td>
+						</tr>
+					</table>
+				</div>
+			</t>
+		</t>
+	</template>
+</odoo>

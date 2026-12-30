@@ -1,0 +1,503 @@
+<odoo>
+  <data>
+
+	<!-- ### Membuat Tampilan Tree/List invoice ### -->
+	<record model="ir.ui.view" id="invoice_tree_view">
+	    <field name="name">sis.invoice.tree</field>
+	    <field name="model">sis.invoice</field>
+	    <field name="arch" type="xml">
+	        <tree string="List Invoice" default_order="tanggal_tagihan desc">
+	            <field name="nomor_invoice"/>
+	            <field name="institusi"/>
+	            <field name="pic"/>
+	            <field name="customer"/>
+	            <field name="tanggal_tagihan"/>
+	            <field name="tanggal_jatuh_tempo"/>
+				<field name="currency_id" invisible="1"/>
+				<field name="total_setelah_pajak" widget="monetary" options="{'currency_field': 'currency_id'}"/>
+	        </tree>
+	    </field>
+	</record>
+    <!-- ### Membuat Tampilan Search invoice ### -->
+    <record model="ir.ui.view" id="invoice_search_view">
+      <field name="name">sis.invoice.search</field>
+      <field name="model">sis.invoice</field>
+      <field name="arch" type="xml">
+        <search>
+          <field name="nomor_invoice"/>
+          <field name="institusi"/>
+          <field name="pic"/>
+          <field name="customer"/>
+		  <filter name="month" string="Jatuh tempo bulan ini" domain="[('tanggal_jatuh_tempo', '&gt;=', datetime.datetime.now().strftime('%Y-%m-01'))]" />
+		  <separator/>
+          <filter name="is_company" string="Perusahaan" domain="[('tipe_pembayaran','=','perusahaan')]"/>
+          <filter name="is_private" string="Pribadi" domain="[('tipe_pembayaran','=','pribadi')]"/>
+		  <separator/>
+          <filter name="is_draft" string="Draf" domain="[('state','=','draft')]"/>
+          <filter name="is_open" string="Tagihan terkirim" domain="[('state','=','open')]"/>
+          <filter name="is_paid" string="Lunas" domain="[('state','=','paid')]"/>
+          <filter name="is_cancelled" string="Batal" domain="[('state','=','cancelled')]"/>
+          <group string="Dikelompokkan:">
+            <filter name="by_institusi" string="Institusi" context="{'group_by':'institusi'}"/>
+            <filter name="by_pic" string="Penanggung Jawab" context="{'group_by':'pic'}"/>
+            <filter name="by_customer" string="Peserta Uji" context="{'group_by':'customer'}"/>
+            <filter name="by_kegiatan" string="Kegiatan" context="{'group_by':'kegiatan'}"/>
+            <filter name="by_skema" string="Skema Sertifikasi" context="{'group_by':'skema_sertifikasi'}"/>
+          </group>
+        </search>
+      </field>
+    </record>   
+
+	<!-- ### Membuat Tampilan Form invoice ### -->
+	<record model="ir.ui.view" id="invoice_form_view">
+	    <field name="name">sis.invoice.form</field>
+	    <field name="model">sis.invoice</field>
+	    <field name="arch" type="xml">
+	        <form string="Form Invoice">
+				<header>
+					<button name="action_open" type="object" string="Tagihan Terkirim" states="draft" class="btn-primary"/>
+					<button name="action_paid" type="object" string="Lunas" states="open" class="btn-primary"/>
+					<button name="action_cancelled" type="object" string="Batalkan Tagihan" states="open"/>
+					<button name="action_send_invoice" type="object" string="Kirim Tagihan" states="draft,open" class="btn-primary"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,open,paid,cancelled"/>
+                </header>
+	            <sheet>
+					<div class="oe_button_box" name="button_box">
+						<button class="oe_stat_button" name="konfirmasi_pembayaran_view" type="object" icon="fa-money">
+							<div class="o_form_field o_stat_info">
+								<field name="konfirmasi_pembayaran_count" widget="monetary" class="o_stat_value"/>
+								<span class="o_stat_text">Konfirmasi</span>
+							</div>
+						</button>
+					</div>
+					<group>
+						<group>
+							<field name="nomor_invoice"/>
+<!--							<field name="kegiatan" options="{'no_create': True}" attrs="{'required':[('category','=','pendaftaran')],'invisible':[('category','=','cus')]}"/>-->
+							<field name="kegiatan" options="{'no_create': True}"/>
+							<field name="sesi" options="{'no_create': True}" attrs="{'invisible':[('category','=','cus')]}"/>
+							<field name="ditagihkan_berdasarkan"/>
+							<field name="kota" attrs="{'invisible':[('category','=','cus')]}"/>
+							<field name="tuk" attrs="{'invisible':[('category','=','cus')]}"/>
+							<field name="tanggal_uji" attrs="{'invisible':[('category','=','cus')]}"/>
+							<field name="tipe_pembayaran"/>
+							<field name="terbilang"/><field name="institusi" options="{'no_create': True}" attrs="{'required':[('tipe_pembayaran','=','perusahaan')]}"/>
+							<field name="customer" options="{'no_create': True}"/>
+							<field name="pic" options="{'no_create': True}" attrs="{'invisible':[('tipe_pembayaran','=','pribadi')]}"/>
+							<field name="dasar_pengenaan_pajak" invisible="0"/>
+							<field name="total_nominal_diterima" invisible="0"/>
+						</group>
+						<group>
+							<field name="category"/>
+							<field name="tanggal_tagihan"/>
+							<field name="tanggal_jatuh_tempo"/>
+							<field name="currency_id" invisible="1"/>
+							<field name="bidang_uji" options="{'no_create': True}"/>
+							<field name="skema_sertifikasi" options="{'no_create': True}" attrs="{'required':[('ditagihkan_berdasarkan','=','skema')],'invisible':[('ditagihkan_berdasarkan','=','bidang')]}"/>
+							<field name="total_sebelum_pajak" widget="monetary" options="{'currency_field': 'currency_id'}"/>
+							<field name="diskon" widget="monetary" options="{'currency_field': 'currency_id'}"/>
+							<field name="biaya_admin" widget="monetary" options="{'currency_field': 'currency_id'}"/>
+							<field name="total_pajak" widget="monetary" options="{'currency_field': 'currency_id'}"/>
+							<field name="total_setelah_pajak" widget="monetary" options="{'currency_field': 'currency_id'}"/>
+							<field name="pph" widget="monetary" options="{'currency_field': 'currency_id'}"/>
+							<field name="skema_pajak"/>
+							<field name="reason" attrs="{'required':[('category','=','cus')],'invisible':[('category','=','pendaftaran')]}"/>
+							<field name="jumlah_peserta"/>
+						</group>
+	                </group>
+					<notebook>
+	                    <page string="Rincian Invoice">
+							<field name="rincian_invoices" context="{'invoice_id':active_id}">
+								<tree string="Rincian Invoice">
+									<field name="currency_id" invisible="1"/>
+									<field name="skema_sertifikasi"/>
+									<field name="keterangan"/>
+									<field name="jumlah_pesanan"/>
+									<field name="harga_satuan" widget="monetary" options="{'currency_field': 'currency_id'}"/>
+									<field name="subtotal" widget="monetary" options="{'currency_field': 'currency_id'}"/>
+									<field name="pajak" widget="monetary" options="{'currency_field': 'currency_id'}"/>
+								</tree>
+								<form>
+									<group string="Informasi">
+										<field name="skema_sertifikasi" options="{'no_create': True}"/>
+										<field name="biaya_per_batch"/>
+										<field name="jumlah_pesanan"/>
+										<field name="keterangan"/>
+										<field name="currency_id" invisible="1"/>
+										<field name="harga_satuan" widget="monetary" options="{'currency_field': 'currency_id'}"/>
+										<field name="subtotal" widget="monetary" options="{'currency_field': 'currency_id'}"/>
+										<field name="pajak" widget="monetary" options="{'currency_field': 'currency_id'}"/>
+									</group>
+								</form>
+							</field>
+						</page>
+						<page string="Rincian Peserta Uji">
+							<field name="peserta_invoices" context="{'invoice_id':active_id}">
+								<tree string="Daftar Peserta">
+									<field name="nama"/>
+									<field name="nik"/>
+									<field name="nia"/>
+									<field name="jabatan"/>
+									<field name="lokasi_uji"/>
+									<field name="tanggal_uji"/>
+									<field name="skema_sertifikasi"/>
+									<field name="biaya"/>
+								</tree>
+								<form>
+									<group string="Informasi">
+										<field name="peserta"/>
+										<field name="nama"/>
+										<field name="nik"/>
+										<field name="nia"/>
+										<field name="jabatan"/>
+										<field name="lokasi_uji"/>
+										<field name="tanggal_uji"/>										
+										<field name="skema_sertifikasi" readonly="1"/>
+										<field name="biaya" readonly="1"/>
+									</group>
+								</form>
+							</field>
+						</page>
+						<page string="Pembayaran Invoice">
+							<field name="pembayaran_invoices" context="{'invoice_id':active_id}">
+								<tree string="Daftar Pembayaran">
+									<field name="currency_id" invisible="1"/>
+									<field name="tanggal_pembayaran"/>
+									<field name="total_pembayaran" widget="monetary" options="{'currency_field': 'currency_id'}"/>
+									<field name="status"/>
+									<field name="metode_pembayaran"/>
+									<field name="transaction_id"/>
+									<field name="status_midtrans"/>
+									<field name="cc"/>
+									<field name="acquiring_bank"/>
+									<field name="bank_response"/>
+									<field name="approval_code"/>
+									<field name="link_midtrans"/>
+									<field name="keterangan"/>
+								</tree>
+								<form>
+									<group string="Informasi">
+										<field name="currency_id" invisible="1"/>
+										<field name="tanggal_pembayaran"/>
+										<field name="total_pembayaran" widget="monetary" options="{'currency_field': 'currency_id'}"/>
+										<field name="status"/>
+										<field name="metode_pembayaran"/>
+										<field name="transaction_id"/>
+										<field name="status_midtrans"/>
+										<field name="cc"/>
+										<field name="acquiring_bank"/>
+										<field name="bank_response"/>
+										<field name="approval_code"/>
+										<field name="link_midtrans" widget="url"/>
+										<field name="keterangan"/>
+									</group>
+								</form>
+							</field>
+						</page>
+					</notebook>
+	            </sheet>
+				<div class="oe_chatter">
+					<field name="message_follower_ids" widget="mail_followers" groups="base.group_user"/>
+					<field name="message_ids" widget="mail_thread"/>
+				</div>				
+	        </form>
+	    </field>
+	</record>
+
+	<!-- ### Membuat Action/Event Object invoice ### -->
+	<record model="ir.actions.act_window" id="invoice_list_action">
+	    <field name="name">Tagihan</field>
+	    <field name="res_model">sis.invoice</field>
+	    <field name="view_type">form</field>
+	    <field name="view_mode">tree,form</field>
+	    <field name="help" type="html">
+	        <p class="oe_view_nocontent_create">Buatlah tagihan...</p>
+	    </field>
+	</record>
+
+	<!-- ### Membuat Tampilan Tree/List Konfirmasi Pembayaran ### -->
+	<record model="ir.ui.view" id="konfirmasi_pembayaran_tree_view">
+	    <field name="name">sis.invoice.konfirmasi.tree</field>
+	    <field name="model">sis.invoice.konfirmasi</field>
+	    <field name="arch" type="xml">
+	        <tree string="Konfirmasi Pembayaran" default_order="create_date desc">
+				<field name="invoice"/>
+				<field name="tanggal_pembayaran"/>
+				<field name="nama_bank"/>
+				<field name="cabang_bank"/>
+				<field name="nama_pemilik_bank"/>
+				<field name="norek_bank"/>
+				<field name="no_referensi"/>
+				<field name="jumlah_pembayaran"/>
+				<field name="state"/>
+	        </tree>
+	    </field>
+	</record>
+
+	<!-- ### Membuat Tampilan Form Konfirmasi Pembayaran ### -->
+	<record model="ir.ui.view" id="konfirmasi_pembayaran_form_view">
+		<field name="name">sis.invoice.konfirmasi.form</field>
+		<field name="model">sis.invoice.konfirmasi</field>
+		<field name="arch" type="xml">
+			<form string="Konfirmasi Pembayaran">
+				<header>
+					<button name="action_accepted" type="object" string="Terima" states="uploaded" class="btn-primary"/>
+					<button name="action_cancelled" type="object" string="Tolak" states="uploaded"/>
+					<field name="state" widget="statusbar" statusbar_visible="uploaded,accepted,cancelled"/>
+                </header>
+				<sheet>
+					<group>
+						<group>
+							<field name="invoice"/>                     
+							<label for="nama_bank" string="Detil Pengirim"/>
+                        	<div class="o_address_format">
+								<field name="nama_bank" class="o_address_street"/>
+								<field name="cabang_bank" class="o_address_street"/>
+								<field name="nama_pemilik_bank" class="o_address_street"/>
+								<field name="norek_bank" class="o_address_street"/>
+							</div>
+							<field name="jumlah_pembayaran"/>
+							<field name="no_referensi"/>
+							<field name="bukti_pembayaran" widget="url"/>
+						</group>
+						<group>
+							<field name="tanggal_pembayaran"/>
+							<label for="nama_bank_tujuan" string="Detil Penerima"/>
+                        	<div class="o_address_format">
+								<field name="nama_bank_tujuan" class="o_address_street"/>
+								<field name="cabang_bank_tujuan" class="o_address_street"/>
+								<field name="nama_pemilik_bank_tujuan" class="o_address_street"/>
+								<field name="norek_bank_tujuan" class="o_address_street"/>
+							</div>	
+							<field name="is_pph"/>
+							<field name="jumlah_pph"/>						   
+							<field name="bukti_potong" widget="url"/>
+						</group>
+					</group>
+				</sheet>
+				<div class="oe_chatter">
+					<field name="message_follower_ids" widget="mail_followers" groups="base.group_user"/>
+					<field name="message_ids" widget="mail_thread"/>
+				</div>				
+			</form>
+		</field>
+	</record>
+
+	<!-- ### Membuat Action/Event Object Konfirmasi Pembayaran ### -->
+	<record model="ir.actions.act_window" id="konfirmasi_pembayaran_list_action">
+		<field name="name">Konfirmasi Pembayaran</field>
+		<field name="res_model">sis.invoice.konfirmasi</field>
+		<field name="view_type">form</field>
+		<field name="view_mode">tree,form</field>
+		<field name="help" type="html">
+			<p class="oe_view_nocontent_create">Buatlah Konfirmasi Pembayaran...</p>
+		</field>
+	</record>
+
+
+
+	<!-- ### Membuat Tampilan Tree/List Pajak ### -->
+	<record model="ir.ui.view" id="pajak_invoice_tree_view">
+	    <field name="name">sis.invoice.pajak.tree</field>
+	    <field name="model">sis.invoice.pajak</field>
+	    <field name="arch" type="xml">
+	        <tree string="Pajak">
+				<field name="name"/>
+				<field name="persen_pajak"/>
+				<field name="active"/>
+	        </tree>
+	    </field>
+	</record>
+
+	<!-- ### Membuat Tampilan Form Pajak ### -->
+	<record model="ir.ui.view" id="pajak_invoice_form_view">
+		<field name="name">sis.invoice.pajak.form</field>
+		<field name="model">sis.invoice.pajak</field>
+		<field name="arch" type="xml">
+			<form string="Pajak">
+				<sheet>
+					<group string="Informasi">
+						<field name="name"/>
+						<field name="persen_pajak"/>
+						<field name="active"/>
+					</group>
+				</sheet>
+			</form>
+		</field>
+	</record>
+
+	<!-- ### Membuat Tampilan Tree/List Skema Pajak ### -->
+	<record model="ir.ui.view" id="skema_pajak_invoice_tree_view">
+	    <field name="name">sis.invoice.skema_pajak.tree</field>
+	    <field name="model">sis.invoice.skema_pajak</field>
+	    <field name="arch" type="xml">
+	        <tree string="Skema Pajak">
+				<field name="code"/>
+				<field name="name"/>
+				<field name="active"/>
+	        </tree>
+	    </field>
+	</record>	
+
+	<!-- ### Membuat Tampilan Form Skema Pajak ### -->
+	<record model="ir.ui.view" id="skema_pajak_invoice_form_view">
+		<field name="name">sis.invoice.skema_pajak.form</field>
+		<field name="model">sis.invoice.skema_pajak</field>
+		<field name="arch" type="xml">
+			<form string="Skema Pajak">
+				<sheet>
+					<div class="oe_button_box" name="button_box">						
+					  	<button name="toggle_active" type="object" class="oe_stat_button" icon="fa-archive">
+							<field name="active" widget="boolean_button" options='{"terminology": "archive"}'/>
+					  	</button>
+					</div>
+					<group string="Skema Pajak">
+						<field name="code"/>
+						<field name="name"/>
+					</group>
+					<notebook>
+	                    <page string="Detail Pajak">
+							<field name="detail">
+								<tree editable="bottom">
+									<field name="code"/>
+									<field name="name"/>
+									<field name="value"/>
+									<field name="active"/>
+								</tree>
+							</field>
+						</page>
+					</notebook>
+				</sheet>
+			</form>
+		</field>
+	</record>
+
+    <!-- ### Membuat Tampilan Tree/List sequence invoice ### -->
+	<record model="ir.ui.view" id="sequence_invoice_tree_view">
+	    <field name="name">sis.invoice.sequence.tree</field>
+	    <field name="model">sis.invoice.sequence</field>
+	    <field name="arch" type="xml">
+	        <tree string="Sequence">
+				<field name="name"/>
+				<field name="tahun"/>
+				<field name="no_urut"/>
+	        </tree>
+	    </field>
+	</record>
+
+	<!-- ### Membuat Tampilan Form sequence invoice ### -->
+	<record model="ir.ui.view" id="sequence_invoice_form_view">
+		<field name="name">sis.invoice.sequence.form</field>
+		<field name="model">sis.invoice.sequence</field>
+		<field name="arch" type="xml">
+			<form string="Sequence">
+				<sheet>
+					<group string="Informasi">
+						<field name="name"/>
+						<field name="tahun"/>
+						<field name="no_urut"/>
+					</group>
+				</sheet>
+				<div class="oe_chatter">
+					<field name="message_follower_ids" widget="mail_followers" groups="base.group_user"/>
+					<field name="message_ids" widget="mail_thread"/>
+				</div>
+			</form>
+		</field>
+	</record>
+
+	<!-- ### Membuat Tampilan Tree/List config invoice ### -->
+	<record model="ir.ui.view" id="config_invoice_tree_view">
+	    <field name="name">sis.invoice.config.tree</field>
+	    <field name="model">sis.invoice.config</field>
+	    <field name="arch" type="xml">
+	        <tree string="Config">
+				<field name="name"/>
+				<field name="name1"/>
+				<field name="role1"/>
+				<field name="name2"/>
+				<field name="role2"/>
+				<field name="limit1"/>
+	        </tree>
+	    </field>
+	</record>
+
+	<!-- ### Membuat Tampilan Form config invoice ### -->
+	<record model="ir.ui.view" id="config_invoice_form_view">
+		<field name="name">sis.invoice.config.form</field>
+		<field name="model">sis.invoice.config</field>
+		<field name="arch" type="xml">
+			<form string="Config">
+				<sheet>
+					<group string="Informasi">
+						<field name="name"/>
+						<field name="name1"/>
+						<field name="role1"/>
+						<field name="name2"/>
+						<field name="role2"/>
+						<field name="limit1"/>
+					</group>
+				</sheet>
+				<div class="oe_chatter">
+					<field name="message_follower_ids" widget="mail_followers" groups="base.group_user"/>
+					<field name="message_ids" widget="mail_thread"/>
+				</div>
+			</form>
+		</field>
+	</record>
+
+
+	<!-- ### Membuat Action/Event Object Pajak ### -->
+	<record model="ir.actions.act_window" id="pajak_invoice_list_action">
+		<field name="name">Pajak</field>
+		<field name="res_model">sis.invoice.pajak</field>
+		<field name="view_type">form</field>
+		<field name="view_mode">tree,form</field>
+		<field name="help" type="html">
+			<p class="oe_view_nocontent_create">Create Pajak</p>
+		</field>
+	</record>
+
+	<!-- ### Membuat Action/Event Object Skema Pajak ### -->
+	<record model="ir.actions.act_window" id="skema_pajak_invoice_list_action">
+		<field name="name">Skema Pajak</field>
+		<field name="res_model">sis.invoice.skema_pajak</field>
+		<field name="view_type">form</field>
+		<field name="view_mode">tree,form</field>
+		<field name="help" type="html">
+			<p class="oe_view_nocontent_create">Buatlah skema pajak...</p>
+		</field>
+	</record>
+
+	<!-- ### Membuat Action/Event Object sequence invoice ### -->
+	<record model="ir.actions.act_window" id="sequence_invoice_list_action">
+		<field name="name">Sequence</field>
+		<field name="res_model">sis.invoice.sequence</field>
+		<field name="view_type">form</field>
+		<field name="view_mode">tree,form</field>
+		<field name="help" type="html">
+			<p class="oe_view_nocontent_create">Create Sequence</p>
+		</field>
+	</record>
+
+	<!-- ### Membuat Action/Event Object config invoice ### -->
+	<record model="ir.actions.act_window" id="config_invoice_list_action">
+		<field name="name">Config</field>
+		<field name="res_model">sis.invoice.config</field>
+		<field name="view_type">form</field>
+		<field name="view_mode">tree,form</field>
+		<field name="help" type="html">
+			<p class="oe_view_nocontent_create">Create Config</p>
+		</field>
+	</record>
+
+  	<menuitem id="main_invoice_sis_menu" name="Tagihan" web_icon="sis_invoice,static/description/icon.png"/>
+	<menuitem id="title_invoice_menu" name="Tagihan" parent="main_invoice_sis_menu" action="invoice_list_action" sequence="1"/>
+	<menuitem id="title_konfirmasi_menu" name="Konfirmasi Pembayaran" parent="main_invoice_sis_menu" action="konfirmasi_pembayaran_list_action" sequence="2"/>
+	<menuitem id="title_skema_pajak_menu" name="Skema Pajak" parent="main_invoice_sis_menu" action="skema_pajak_invoice_list_action" sequence="3"/>
+	<menuitem id="title_pajak_menu" name="Pajak" parent="main_invoice_sis_menu" action="pajak_invoice_list_action" sequence="4"/>
+	<menuitem id="title_sequence_menu" name="Sequence" parent="main_invoice_sis_menu" action="sequence_invoice_list_action" sequence="5"/>
+	<menuitem id="title_config_menu" name="Config" parent="main_invoice_sis_menu" action="config_invoice_list_action" sequence="6"/>
+
+  </data>
+</odoo>

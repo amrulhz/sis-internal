@@ -1,0 +1,2 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_sis_kegiatan_test_sis_kegiatan_test,sis_kegiatan_test.sis_kegiatan_test,model_sis_kegiatan_test_sis_kegiatan_test,,1,0,0,0

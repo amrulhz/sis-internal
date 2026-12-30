@@ -1,0 +1,1541 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+	<template id="report_paket_01">
+		<t t-call="report.html_container">
+			<t t-foreach="docs" t-as="o">
+				<t t-foreach="data" t-as="d">
+					<!-- APL 01 -->
+					<div class="header">
+						<table style="width: 100%;">
+							<tr>
+								<td width="30%">
+									<img src="/sis_kegiatan/static/src/img/logo.png" width="200" />
+								</td>
+								<td width="40%" style="font-size: 14px; text-align: center;"><strong>FORMULIR FR.APL.01 <br /> PERMOHONAN SERTIFIKASI</strong></td>
+								<td width="30%" style="font-size: 10px;">
+									<table style="width: 100%; padding: 10px;">
+										<tr>
+											<td style="width: 40%;">Kode Dokumen</td>
+											<td style="width: 10%;">:</td>
+											<td style="width: 50%;">FR.APL.01</td>
+										</tr>
+										<tr>
+											<td>Versi</td>
+											<td>:</td>
+											<td>01</td>
+										</tr>
+										<tr>
+											<td>Berlaku Sejak</td>
+											<td>:</td>
+											<td>1 September 2020</td>
+										</tr>
+									</table>
+								</td>
+							</tr>
+						</table>
+						<div class="text-center" style="border-top: 1px solid black;" />
+					</div>
+
+					<div class="page">
+						<style type="text/css">
+							.pagebreak { page-break-before: always; }
+							.table-header-right td {padding: 5px;}
+							.blue-bg {color: #fff; background-color: #191970;}
+
+							.table-border {
+								border: 1px solid black;
+								border-collapse: collapse;
+							}
+							.table-border tr td {
+								border: 1px solid black;
+								padding: 8px;
+							}
+
+							.table-border-outside {
+								border: 1px solid black;
+								border-collapse: collapse;
+							}
+							.table-border-outside tr td {
+								padding: 8px;
+							}
+
+							.table-border-top {
+								border-top: 1px solid black;
+								border-collapse: collapse;
+							}
+						</style>
+						<table style="width: 100%;" class="table-border">
+							<tr>
+								<td colspan="4" style="color: #fff; background-color: #191970;"><strong>FR.APL.01 - FORMULIR PERMOHONAN SERTIFIKASI</strong></td>
+							</tr>
+							<tr>
+								<td width="24%" rowspan="2" align="center" valign="center">Skema Sertifikasi</td>
+								<td width="24%">Judul</td>
+								<td width="2%">:</td>
+								<td width="50%"><strong><t t-esc="data_apl_01['schema']"/> - <t t-esc="data_apl_01['level']"/> - <t t-esc="data_apl_01['qualification']"/> KKNI</strong></td>
+							</tr>
+							<tr>
+								<td>Nomor</td>
+								<td>:</td>
+								<td><strong><t t-esc="data_apl_01['schema_no']"/> - <t t-esc="d['data_apl_01']['schema_no']"/></strong></td>
+							</tr>
+						</table>
+						<br />
+
+						<table style="width: 100%;" class="table-border-outside">
+							<tr><td style="color: #fff; background-color: #191970;" colspan="3"><strong>1. DATA PEMOHON SERTFIKASI</strong></td></tr>
+							<tr>
+								<td colspan="3"><strong>Data Pribadi Pemohon Sertifikasi</strong></td>
+							</tr>
+							<tr>
+								<td width="30%">Nama Lengkap</td>
+								<td width="1%"> : </td>
+								<td width="69%"><t t-esc="data_apl_01['name']"/></td>
+							</tr>
+							<tr>
+								<td width="30%">Tempat / Tanggal Lahir</td>
+								<td width="1%"> : </td>
+								<td width="69%"><t t-esc="data_apl_01['birth_place']"/> / <t t-esc="data_apl_01['birth_date']"/></td>
+							</tr>
+							<tr>
+								<td width="30%">No KTP/Paspor (WNA)</td>
+								<td width="1%"> : </td>
+								<td width="69%"><t t-esc="data_apl_01['nik']"/></td>
+							</tr>
+							<tr>
+								<td width="30%">Jenis Kelamin</td>
+								<td width="1%"> : </td>
+								<td width="69%"><t t-esc="data_apl_01['gender']"/></td>
+							</tr>
+							<tr>
+								<td width="30%">Nama Ibu Kandung</td>
+								<td width="1%"> : </td>
+								<td width="69%"><t t-esc="data_apl_01['mother_name']"/></td>
+							</tr>
+							<tr>
+								<td width="30%">Kebangsaan</td>
+								<td width="1%"> : </td>
+								<td width="69%"><t t-esc="data_apl_01['nationality']"/></td>
+							</tr>
+							<tr>
+								<td width="30%">Alamat Rumah</td>
+								<td width="1%"> : </td>
+								<td width="69%"><t t-esc="data_apl_01['address']"/></td>
+							</tr>
+							<tr>
+								<td width="30%">No Telepon/HP, Email</td>
+								<td width="1%"> : </td>
+								<td width="69%"><t t-esc="data_apl_01['mobile']"/></td>
+							</tr>
+							<tr>
+								<td width="30%">Pendidikan Terakhir</td>
+								<td width="1%"> : </td>
+								<td width="69%"><t t-esc="data_apl_01['last_education']"/></td>
+							</tr>
+							<tr>
+								<td colspan=""><strong>Data Pekerjaan Pemohon Sertifikasi</strong></td>
+							</tr>
+							<tr>
+								<td width="30%">Nama Institusi</td>
+								<td width="1%"> : </td>
+								<td width="69%"><t t-esc="data_apl_01['institution']"/></td>
+							</tr>
+							<tr>
+								<td width="30%">Jabatan</td>
+								<td width="1%"> : </td>
+								<td width="69%"><t t-esc="data_apl_01['jabatan']"/></td>
+							</tr>
+							<tr>
+								<td width="30%">Alamat Kantor</td>
+								<td width="1%"> : </td>
+								<td width="69%"><t t-esc="data_apl_01['office_address']"/></td>
+							</tr>
+							<tr>
+								<td width="30%">No Telepon</td>
+								<td width="1%"> : </td>
+								<td width="69%"><t t-esc="data_apl_01['office_phone']"/></td>
+							</tr>
+						</table>
+						<br />
+
+						<table style="width: 100%;" class="table-border-outside">
+							<tr><td style="color: #fff; background-color: #191970;" colspan="3"><strong>2. DATA SERTIFIKASI</strong></td></tr>
+							<tr>
+								<td width="30%">Jenis Standar</td>
+								<td width="1%"> : </td>
+								<td width="69%"><t t-esc="data_apl_01['standard_type']"/></td>
+							</tr>
+							<tr>
+								<td width="30%">Tujuan Asesmen</td>
+								<td width="1%"> : </td>
+								<td width="69%">Sertifikasi</td>
+							</tr>
+							<tr>
+								<td colspan="3"><strong>Kode - Judul Unit Kompetensi</strong></td>
+							</tr>
+							<t t-foreach="data_apl_01['data_competency']" t-as="c">
+								<tr>
+									<td colspan="3"><t t-esc="c['code']"/> - <t t-esc="c['title']"/></td>
+								</tr>
+							</t>
+						</table>
+						<br />
+
+						<table class="table-border" width="100%">
+							<tr><td style="color: #fff; background-color: #191970;" colspan="5"><strong>3. BUKTI PERSYARATAN DASAR</strong></td></tr>
+							<tr>
+								<td rowspan="2" width="2%"><strong>No</strong></td>
+								<td rowspan="2" width="50%"><strong>Bukti Persyaratan Dasar</strong></td>
+								<td colspan="2" align="center"><strong>Ada</strong></td>
+								<td rowspan="2" align="center"><strong>Tidak Ada</strong></td>
+							</tr>
+							<tr>
+								<td><strong>Memenuhi syarat</strong></td>
+								<td><strong>Tidak Memenuhi syarat</strong></td>
+							</tr>
+							<tr>
+								<td><strong>A.</strong></td>
+								<td><strong>Dokumen Mandatory</strong></td>
+								<td></td>
+								<td></td>
+								<td></td>
+							</tr>
+							<t t-foreach="data_apl_01['data_dokumen_mandatory']" t-as="d">
+							<tr>
+								<td><t t-esc="d['no']"/>. </td>
+								<td><t t-esc="d['name']"/></td>
+								<td align="center"><t t-if="d['is_valid'] == True">✓</t></td>
+								<td align="center"><t t-if="d['is_invalid'] == True">✓</t></td>
+								<td align="center"><t t-if="d['is_empty'] == True">✓</t></td>
+							</tr>
+							</t>
+							<tr>
+								<td><strong>B.</strong></td>
+								<td><strong>Dokumen Non Mandatory</strong></td>
+								<td></td>
+								<td></td>
+								<td></td>
+							</tr>
+							<t t-foreach="data_apl_01['data_dokumen_nonmandatory']" t-as="d">
+							<tr>
+								<td><t t-esc="d['no']"/>. </td>
+								<td><t t-esc="d['name']"/></td>
+								<td align="center"><t t-if="d['is_valid'] == True">✓</t></td>
+								<td align="center"><t t-if="d['is_invalid'] == True">✓</t></td>
+								<td align="center"><t t-if="d['is_empty'] == True">✓</t></td>
+							</tr>
+							</t>
+						</table>
+						<br />
+
+						<table class="table-border" width="100%">
+							<tr><td style="color: #fff; background-color: #191970;" colspan="5"><strong>4. REKOMENDASI</strong></td></tr>
+							<tr>
+								<td rowspan="4" width="30%">
+									<strong>
+									Rekomendasi (diisi oleh LSPP):<br />
+									Diterima/ Tidak diterima<br />
+									sebagai peserta uji
+									<br /><br />
+									*) Coret yang tidak perlu
+									</strong>
+								</td>
+								<td colspan="2"><strong>Petugas Administrasi LSPP</strong></td>
+								<td colspan="2"><strong>Pemohon  Sertifikasi</strong></td>
+							</tr>
+							<tr>
+								<td width="10%"><strong>Name</strong></td>
+								<td></td>
+								<td width="10%"><strong>Name</strong></td>
+								<td><t t-esc="data_apl_01['asesi']"/></td>
+							</tr>
+							<tr>
+								<td width="10%"><strong>Tanggal</strong></td>
+								<td></td>
+								<td width="10%"><strong>Tanggal</strong></td>
+								<td><t t-esc="data_apl_01['register_date']"/></td>
+							</tr>
+							<tr>
+								<td width="10%"><strong>Tanda<br />Tangan</strong></td>
+								<td></td>
+								<td width="10%"><strong>Tanda<br />Tangan</strong></td>
+								<td></td>
+							</tr>
+						</table>
+						<br />
+						<span style="color: blue; font-size: 14px;">
+							<strong><i>Dokumen ini dicetak secara elektronik pada tanggal <t t-esc="data_apl_01['today']"/>, sesuai manajemen data pada Sistem Informasi Sertifikasi Lembaga Sertifikasi Profesi Perbankan (SIS LSPP).</i></strong>
+						</span>
+					</div>
+
+					<div class="footer">
+						<table style="width: 100%; border-top: 1px solid black; border-collapse: collapse;">
+							<tr>
+								<td width="90%" style="font-size: 10px; text-align: center;">
+									FORMULIR FR.APL.01 <br /> LEMBAGA SERTIFIKASI PROFESI PERBANKAN 2021
+								</td>
+								<td width="10%" style="background-color: brown; text-align: center;"><strong><span class="page" /></strong></td>
+							</tr>
+						</table>
+					</div>
+
+					<!-- APL 02 -->
+					<div class="header">
+						<table style="width: 100%;">
+							<tr>
+								<td width="30%">
+									<img src="/sis_kegiatan/static/src/img/logo.png" width="200" />
+								</td>
+								<td width="40%" style="font-size: 14px; text-align: center;"><strong>FORMULIR FR.APL.02<br /> ASESMEN MANDIRI</strong></td>
+								<td width="30%" style="font-size: 10px;">
+									<table style="width: 100%; padding: 10px;">
+										<tr>
+											<td style="width: 40%;">Kode Dokumen</td>
+											<td style="width: 10%;">:</td>
+											<td style="width: 50%;">FR.APL.02</td>
+										</tr>
+										<tr>
+											<td>Versi</td>
+											<td>:</td>
+											<td><span t-esc="data_apl_02['rev']"/></td>
+										</tr>
+										<tr>
+											<td>Berlaku Sejak</td>
+											<td>:</td>
+											<td>1 September 2020</td>
+										</tr>
+									</table>
+								</td>
+							</tr>
+						</table>
+						<div class="text-center" style="border-top: 1px solid black;" />
+					</div>
+
+					<div class="page">
+						<style type="text/css">
+							.pagebreak { page-break-before: always; }
+							.table-header-right td {padding: 5px;}
+							.blue-bg {color: #fff; background-color: #191970;}
+
+							.table-border {
+								border: 1px solid black;
+								border-collapse: collapse;
+							}
+							.table-border tr td {
+								border: 1px solid black;
+								padding: 8px;
+							}
+
+							.table-border-outside {
+								border: 1px solid black;
+								border-collapse: collapse;
+							}
+							.table-border-outside tr td {
+								padding: 8px;
+							}
+
+							.table-border-top {
+								border-top: 1px solid black;
+								border-collapse: collapse;
+							}
+						</style>
+						<table style="width: 100%;" class="table-border">
+							<tr>
+								<td colspan="4" style="color: #fff; background-color: #191970;"><strong>FR.APL.02 - ASESMEN MANDIRI</strong></td>
+							</tr>
+							<tr>
+								<td width="24%" rowspan="2">Skema Sertifikasi</td>
+								<td width="24%">Judul</td>
+								<td width="2%">:</td>
+								<td width="50%"><strong><t t-esc="data_apl_02['schema']"/> - <t t-esc="data_apl_02['level']"/> - <t t-esc="data_apl_02['qualification']"/> KKNI</strong></td>
+							</tr>
+							<tr>
+								<td>Nomor</td>
+								<td>:</td>
+								<td><strong><t t-esc="data_apl_02['schema_no']"/></strong></td>
+							</tr>
+						</table>
+						<br />
+
+						<table style="width: 100%;" class="table-border">
+							<tr><td style="color: #fff; background-color: #191970;" colspan="5"><strong>PANDUAN ASESMEN MANDIRI</strong></td></tr>
+							<tr>
+								<td colspan="5">
+									<strong>Instruksi:</strong>
+									<ul>
+										<li>Baca setiap pertanyaan mandiri di kolom sebelah kiri</li>
+										<li>Beri tanda centang (✓) pada kotak jika Anda yakin dapat melakukan tugas yang dijelaskan.</li>
+										<li>Isi kolom di sebelah kanan dengan bukti yang relevan yang Anda miliki untuk menunjukkan bahwa Anda melakukan tugas-tugas ini.</li>
+									</ul>
+								</td>
+							</tr>
+							<t t-foreach="data_apl_02['data_competency']" t-as="c">
+								<tr>
+									<td colspan="2">
+										<strong>Unit Kompetensi: </strong><t t-esc="c['code']"/> - <t t-esc="c['title']"/>
+									</td>
+									<td><strong>K</strong></td>
+									<td><strong>BK</strong></td>
+									<td><strong>Bukti yang relevan</strong></td>
+								</tr>
+								<t t-foreach="c['questions']" t-as="q">
+									<tr>
+										<td width="2%"><t t-esc="q['no']"/>.</td>
+										<td width="60%">
+												<t t-esc="q['question']"/><br />
+												<t t-foreach="q['elements']" t-as="e">
+													<t t-esc="q['no']"/>.<t t-esc="e['no_element']"/>. Element: <t t-esc="e['name']"/><br />
+													Kriteria: <br /><t t-raw="e['criteria']"/>
+												</t>
+										</td>
+										<td width="2%">✓</td>
+										<td width="2%"></td>
+										<td>Sesuai FR.APL01</td>
+									</tr>
+								</t>
+							</t>
+						</table>
+						<br />
+
+						<table class="table-border" width="100%">
+							<tr>
+								<td width="33%" valign="top">Nama Asesi: <t t-esc="data_apl_02['asesi']"/></td>
+								<td width="34%" valign="top">Tanggal: <t t-esc="data_apl_02['activity_date']"/></td>
+								<td width="33%" valign="top">Tanda Tangan Asesi:<br /><br /><br /><br /></td>
+							</tr>
+							<tr><td style="color: #fff; background-color: #191970;" colspan="5"><strong>DITINJAU OLEH ASESOR:</strong></td></tr>
+							<tr>
+								<td width="33%">
+									Nama Asesor: <br /><br />
+									Asesor 1: <t t-esc="data_apl_02['asesor1']"/><br /><br />
+									<t t-esc="data_apl_02['asesor1_nia']"/><br /><br /><br /><br />
+									Asesor 2: <t t-esc="data_apl_02['asesor2']"/><br /><br />
+									<t t-esc="data_apl_02['asesor2_nia']"/><br /><br />
+								</td>
+								<td width="34%" valign="top">
+									Rekomendasi: <br /><br />
+									Asesmen dapat/tidak dapat dilanjutkan
+								</td>
+								<td width="33%">
+									Tanda Tangan dan Tanggal: <br /><br />
+									Asesor 1: <t t-esc="data_apl_02['asesor1']"/><br /><br /><br /><br /><br />
+									Asesor 2: <t t-esc="data_apl_02['asesor2']"/><br /><br /><br /><br /><br />
+								</td>
+							</tr>
+						</table>
+						<br />
+						<span style="color: blue; font-size: 14px;">
+							<strong><i>Dokumen ini dicetak secara elektronik pada tanggal <t t-esc="data_apl_02['today']"/>, sesuai manajemen data pada Sistem Informasi Sertifikasi Lembaga Sertifikasi Profesi Perbankan (SIS LSPP).</i></strong>
+						</span>
+					</div>
+
+					<div class="footer">
+						<table style="width: 100%; border-top: 1px solid black; border-collapse: collapse;">
+							<tr>
+								<td width="90%" style="font-size: 10px; text-align: center;">
+									FORMULIR FR.APL.02 <br /> LEMBAGA SERTIFIKASI PROFESI PERBANKAN 2021
+								</td>
+								<td width="10%" style="background-color: brown; text-align: center;"><strong><span class="page" /></strong></td>
+							</tr>
+						</table>
+					</div>
+
+					<!-- AK 04 -->
+					<div class="header">
+						<table style="width: 100%;">
+							<tr>
+								<td width="30%">
+									<img src="/sis_kegiatan/static/src/img/logo.png" width="200" />
+								</td>
+								<td width="40%" style="font-size: 14px; text-align: center;"><strong>FORMULIR <br /> BANDING ASESMEN</strong></td>
+								<td width="30%" style="font-size: 10px;">
+									<table style="width: 100%; padding: 10px;">
+										<tr>
+											<td style="width: 40%;">Kode Dokumen</td>
+											<td style="width: 10%;">:</td>
+											<td style="width: 50%;">FR.AK.04</td>
+										</tr>
+										<tr>
+											<td>Versi</td>
+											<td>:</td>
+											<td><span t-esc="data_ak_04['rev']"/></td>
+										</tr>
+										<tr>
+											<td>Berlaku Sejak</td>
+											<td>:</td>
+											<td>1 September 2020</td>
+										</tr>
+									</table>
+								</td>
+							</tr>
+						</table>
+						<div class="text-center" style="border-top: 1px solid black;" />
+					</div>
+
+					<div class="page">
+						<style type="text/css">
+							.pagebreak { page-break-before: always; }
+							.table-header-right td {padding: 5px;}
+							.blue-bg {color: #fff; background-color: #191970;}
+
+							.table-border {
+								border: 1px solid black;
+								border-collapse: collapse;
+							}
+							.table-border tr td {
+								border: 1px solid black;
+								padding: 8px;
+							}
+
+							.table-border-outside {
+								border: 1px solid black;
+								border-collapse: collapse;
+							}
+							.table-border-outside tr td {
+								padding: 8px;
+							}
+
+							.table-border-top {
+								border-top: 1px solid black;
+								border-collapse: collapse;
+							}
+						</style>
+						<table style="width: 100%;" class="table-border">
+							<tr>
+								<td colspan="5" style="color: #fff; background-color: #191970;"><strong>FR.AK.04 - BANDING ASESMEN</strong></td>
+							</tr>
+							<tr>
+								<td width="15%">Nama Peserta Uji</td>
+								<td width="1%">:</td>
+								<td width="86%" colspan="3"><t t-esc="data_ak_04['asesi']"/></td>
+							</tr>
+							<tr>
+								<td width="15%">Nama Asesor</td>
+								<td width="1%">:</td>
+								<td width="86%" colspan="3"><t t-esc="data_ak_04['asesor1']"/></td>
+							</tr>
+							<tr>
+								<td width="15%">Tanggal Asesmen</td>
+								<td width="1%">:</td>
+								<td width="86%" colspan="3"><t t-esc="data_ak_04['activity_date']"/></td>
+							</tr>
+							<tr>
+								<td width="86%" colspan="3"><strong>Jawablah dengan Ya atau Tidak pertanyaan-pertanyaan berikut ini :</strong></td>
+								<td width="7%" style="text-align:center;"><strong>Ya</strong></td>
+								<td width="7%" style="text-align:center;"><strong>Tidak</strong></td>
+							</tr>
+							<tr>
+								<td width="86%" colspan="3">Apakah Proses Banding telah dijelaskan kepada Anda?</td>
+								<td width="7%" style="text-align:center;">✓</td>
+								<td width="7%" style="text-align:center;"></td>
+							</tr>
+							<tr>
+								<td width="86%" colspan="3">Apakah Anda telah mendiskusikan Banding dengan Asesor?</td>
+								<td width="7%" style="text-align:center;">✓</td>
+								<td width="7%" style="text-align:center;"></td>
+							</tr>
+							<tr>
+								<td width="86%" colspan="3">Apakah Anda mau melibatkan “orang lain” membantu Anda dalam Proses Banding?</td>
+								<td width="7%" style="text-align:center;">✓</td>
+								<td width="7%" style="text-align:center;"></td>
+							</tr>
+							<tr>
+								<td colspan="5">
+									Banding ini diajukan atas Keputusan Asesmen yang dibuat terhadap Skema Sertifikasi berikut :<br />
+									Skema Sertifikasi : <strong><t t-esc="data_ak_04['schema']"/> - <t t-esc="data_ak_04['qualification']"/> KKNI</strong><br />
+									No. Skema Sertifikasi : <strong><t t-esc="data_ak_04['schema_no']"/></strong><br />
+								</td>
+							</tr>
+							<tr>
+								<td colspan="5">
+									Banding ini diajukan atas alasan sebagai berikut :
+									<br /><br /><br /><br /><br />
+								</td>
+							</tr>
+							<tr>
+								<td colspan="5">
+									Anda mempunyai hak mengajukan banding jika Anda menilai proses asesmen tidak sesuai SOP dan tidak memenuhi prinsip Asesmen.
+								</td>
+							</tr>
+							<tr>
+								<td colspan="5">
+									Tanggal: <t t-esc="data_ak_04['today']"/>
+								</td>
+							</tr>
+						</table>
+						<span style="color: blue; font-size: 14px;">
+							<strong><i>Form ini cetakan komputer pada tanggal: <t t-esc="data_ak_04['today']"/>, Tidak Ada Tanda Tangan</i></strong>
+						</span>
+					</div>
+
+					<div class="footer">
+						<table style="width: 100%; border-top: 1px solid black; border-collapse: collapse;">
+							<tr>
+								<td width="90%" style="font-size: 10px; text-align: center;">
+									FORMULIR FR.AK.04 <br /> LEMBAGA SERTIFIKASI PROFESI PERBANKAN 2021
+								</td>
+								<td width="10%" style="background-color: brown; text-align: center;"><strong><span class="page" /></strong></td>
+							</tr>
+						</table>
+					</div>
+
+					<!-- AK 01 -->
+					<div class="header">
+						<table style="width: 100%;">
+							<tr>
+								<td width="30%">
+									<img src="/sis_kegiatan/static/src/img/logo.png" width="200" />
+								</td>
+								<td width="40%" style="font-size: 14px; text-align: center;"><strong>FORMULIR FR.AK.01<br />  PERSETUJUAN ASESMEN DAN KERAHASIAAN</strong></td>
+								<td width="30%" style="font-size: 10px;">
+									<table style="width: 100%; padding: 10px;">
+										<tr>
+											<td style="width: 40%;">Kode Dokumen</td>
+											<td style="width: 10%;">:</td>
+											<td style="width: 50%;">FR.AK.01</td>
+										</tr>
+										<tr>
+											<td>Versi</td>
+											<td>:</td>
+											<td><span t-esc="data_ak_01['rev']"/></td>
+										</tr>
+										<tr>
+											<td>Berlaku Sejak</td>
+											<td>:</td>
+											<td>1 September 2020</td>
+										</tr>
+									</table>
+								</td>
+							</tr>
+						</table>
+						<div class="text-center" style="border-top: 1px solid black;" />
+					</div>
+
+					<div class="page">
+						<style type="text/css">
+							.pagebreak { page-break-before: always; }
+							.table-header-right td {padding: 5px;}
+							.blue-bg {color: #fff; background-color: #191970;}
+
+							.table-border {
+								border: 1px solid black;
+								border-collapse: collapse;
+							}
+							.table-border tr td {
+								border: 1px solid black;
+								padding: 8px;
+							}
+
+							.table-border-outside {
+								border: 1px solid black;
+								border-collapse: collapse;
+							}
+							.table-border-outside tr td {
+								padding: 8px;
+							}
+
+							.table-border-top {
+								border-top: 1px solid black;
+								border-collapse: collapse;
+							}
+						</style>
+						<table style="width: 100%;" class="table-border">
+							<tr>
+								<td colspan="6" style="color: #fff; background-color: #191970;"><strong>FR.AK.01 - PERSETUJUAN ASESMEN DAN KERAHASIAAN</strong></td>
+							</tr>
+							<tr>
+								<td colspan="6">Persetujuan Asesmen ini untuk menjamin bahwa Peserta Uji telah diberi arahan secara rinci tentang perencanaan dan proses asesmen</td>
+							</tr>
+							<tr>
+								<td rowspan="2" width="25%">Skema Sertifikasi</td>
+								<td width="14%">Judul</td>
+								<td width="1%">:</td>
+								<td colspan="2" width="60%"><strong>Audit Intern Bank Level Auditor – Kualifikasi IV KKNI</strong></td>
+							</tr>
+							<tr>
+								<td width="14%">Nomor</td>
+								<td width="1%">:</td>
+								<td colspan="2" width="60%"><strong>SS002.01- REV4</strong></td>
+							</tr>
+							<tr>
+								<td colspan="2">Nama Peserta Uji Kompetensi</td>
+								<td>:</td>
+								<td colspan="2"></td>
+							</tr>
+							<tr>
+								<td colspan="2">Nama Asesor</td>
+								<td>:</td>
+								<td></td>
+							</tr>
+							<tr>
+								<td colspan="2" rowspan="2">Bukti yang akan dikumpulkan</td>
+								<td>:</td>
+								<td colspan="2">✓ TL : Verifikasi Portofolio</td>
+							</tr>
+							<tr>
+								<td>:</td>
+								<td colspan="2">✓ T : Hasil  Tes Tertulis /e-test</td>
+							</tr>
+							<tr>
+								<td colspan="2" rowspan="3">Pelaksanaan asesmen disepakati pada</td>
+								<td rowspan="3">:</td>
+								<td width="15%">Hari/ Tanggal</td>
+								<td width="45%"></td>
+							</tr>
+							<tr>
+								<td width="15%">Waktu</td>
+								<td width="45%"></td>
+							</tr>
+							<tr>
+								<td width="15%">TUK</td>
+								<td width="45%"></td>
+							</tr>
+							<tr>
+								<td colspan="5">
+									<strong>Asesor:</strong><br/>
+									Menyatakan bahwa tidak akan membuka hasil pekerjaan yang saya peroleh karena penugasan saya sebagai Asesor dalam pekerjaan asesmen ini kepada siapapun atau organisasi apapun selain kepada pihak yang berwenang sehubungan dengan kewajiban saya sebagai Asesor yang ditugaskan oleh LSPP.
+								</td>
+							</tr>
+							<tr>
+								<td colspan="5">
+									<strong>Peserta Uji Kompetensi:</strong><br/>
+									Menyatakan bahwa <br/>
+									<ol>
+										<li>
+											Saya setuju mengikuti asesmen dengan pemahaman bahwa informasi yang dikumpulkan hanya digunakan untuk pengembangan profesional dan hanya dapat diakses oleh pihak tertentu saja.
+										</li>
+										<li>
+											Saya menyatakan dengan sungguh-sungguh bahwa saya akan merahasiakan semua dokumen dan/atau informasi dalam bentuk apapun sehubungan asesmen ini, oleh karenanya saya tidak akan dan/atau memerintahkan pihak lain untuk melakukan tindakan-tindakan antara lain meminta bantuan, merekam dengan alat/media apapun dan dengan cara apapun sehubungan dengan asesmen ini.
+										</li>
+										<li>
+											Atas pelanggaran pernyataan saya di atas, maka saya bersedia untuk diberikan dan tunduk kepada sanksi apapun sesuai ketetapan Lembaga Sertifikasi Profesi Perbankan.
+										</li>
+										<li>
+											Dengan menandatangani FR.APL .01 formulir permohonan asesmen, maka saya setuju dengan pernyataan sesuai yang dimaksud pada poin 1,2  dan 3 pernyataan ini.
+										</li>
+									</ol>
+								</td>
+							</tr>
+							<tr>
+								<td>Jakarta, xxx</td>
+								<td colspan="4"></td>
+							</tr>
+						</table>
+						<br /><br />
+						<span>
+							Asesor: <br />
+							MET: <br />
+						</span>
+						<br />
+						<span style="color: blue; font-size: 14px;">
+							<strong><i>Dokumen ini dicetak secara elektronik pada tanggal <t t-esc="data_ak_01['today']"/>, sesuai manajemen data pada Sistem Informasi Sertifikasi Lembaga Sertifikasi Profesi Perbankan (SIS LSPP).</i></strong>
+						</span>
+					</div>
+
+					<div class="footer">
+						<table style="width: 100%; border-top: 1px solid black; border-collapse: collapse;">
+							<tr>
+								<td width="90%" style="font-size: 10px; text-align: center;">
+									FORMULIR FR.AK.01 <br /> LEMBAGA SERTIFIKASI PROFESI PERBANKAN 2021
+								</td>
+								<td width="10%" style="background-color: brown; text-align: center;"><strong><span class="page" /></strong></td>
+							</tr>
+						</table>
+					</div>
+
+					<!-- IA 01 -->
+					<div class="header">
+						<table style="width: 100%;">
+							<tr>
+								<td width="30%">
+									<img src="https://sis.lspp.or.id/assets/img/logo-white.png" />
+								</td>
+								<td width="40%" style="font-size: 14px; text-align: center;"><strong>FORMULIR FR.IA.01 <br /> CEKLIS OBSERVASI AKTIVITAS DI TEMPAT KERJA ATAU TEMPAT KERJA SIMULASI</strong></td>
+								<td width="30%" style="font-size: 10px;">
+									<table style="width: 100%; padding: 10px;">
+										<tr>
+											<td style="width: 40%;">Kode Dokumen</td>
+											<td style="width: 10%;">:</td>
+											<td style="width: 50%;">FR.IA.01</td>
+										</tr>
+										<tr>
+											<td>Versi / Revisi</td>
+											<td>:</td>
+											<td>01 / 02</td>
+										</tr>
+										<tr>
+											<td>Berlaku Sejak</td>
+											<td>:</td>
+											<td>1 September 2020</td>
+										</tr>
+									</table>
+								</td>
+							</tr>
+						</table>
+						<div class="text-center" style="border-top: 1px solid black;" />
+					</div>
+
+					<div class="page">
+						<style type="text/css">
+							.pagebreak { page-break-before: always; }
+							.table-header-right td {padding: 5px;}
+							.blue-bg {color: #fff; background-color: #191970;}
+
+							.table-border {
+								border: 1px solid black;
+								border-collapse: collapse;
+							}
+							.table-border tr td {
+								border: 1px solid black;
+								padding: 8px;
+							}
+
+							.table-border-outside {
+								border: 1px solid black;
+								border-collapse: collapse;
+							}
+							.table-border-outside tr td {
+								padding: 8px;
+							}
+
+							.table-border-top {
+								border-top: 1px solid black;
+								border-collapse: collapse;
+							}
+						</style>
+						<table style="width: 100%;" class="table-border">
+							<tr>
+								<td colspan="4" style="color: #fff; background-color: #191970;"><strong>FR.IA.01 - CEKLIS OBSERVASI AKTIVITAS DI TEMPAT KERJA ATAU TEMPAT KERJA SIMULASI</strong></td>
+							</tr>
+							<tr>
+								<td width="24%" rowspan="2">Skema Sertifikasi</td>
+								<td width="24%">Judul</td>
+								<td width="2%">:</td>
+								<td width="50%"><strong><t t-esc="data_ia_01['schema']"/> - <t t-esc="data_ia_01['level']"/> - <t t-esc="data_ia_01['qualification']"/> KKNI</strong></td>
+							</tr>
+							<tr>
+								<td>Nomor</td>
+								<td>:</td>
+								<td><strong><t t-esc="data_ia_01['schema_no']"/></strong></td>
+							</tr>
+							<tr>
+								<td colspan="2">TUK</td>
+								<td>:</td>
+								<td><t t-esc="data_ia_01['tuk']"/></td>
+							</tr>
+							<tr>
+								<td colspan="2">Nama Peserta Uji</td>
+								<td>:</td>
+								<td><t t-esc="data_ia_01['asesi']"/></td>
+							</tr>
+							<tr>
+								<td colspan="2">Tanggal</td>
+								<td>:</td>
+								<td><t t-esc="data_ia_01['activity_date']"/></td>
+							</tr>
+						</table>
+						<br />
+
+						<table style="width: 100%;" class="table-border-outside">
+							<tr><td style="color: #fff; background-color: #191970;"><strong>PANDUAN BAGI ASESOR</strong></td></tr>
+							<tr>
+								<td>
+									<ul>
+										<li>Lengkapi nama unit kompetensi, elemen, dan kriteria unjuk kerja sesuai kolom dalam tabel.</li>
+										<li>Istilah Acuan Pembanding  dengan SOP/spesifikasi produk dari industri/organisasi dari tempat kerja atau simulasi tempat kerja</li>
+										<li>Beri tanda centang (✓) pada kolom K jika Anda yakin asesi dapat melakukan/ mendemonstrasikan tugas sesuai KUK, atau centang (✓) pada kolom BK bila sebaliknya.</li>
+										<li>Penilaian Lanjut diisi bila hasil belum dapat disimpulkan, untuk itu gunakan metode lain sehingga keputusan dapat dibuat.</li>
+									</ul>
+								</td>
+							</tr>
+						</table>
+						<br />
+
+						<table style="width: 100%;" class="table-border">
+							<t t-foreach="data_ia_01['data_competency']" t-as="dc">
+								<tr>
+									<td rowspan="2" colspan="2">Unit Kompetensi</td>
+									<td>Kode Unit</td>
+									<td colspan="4"><strong><t t-esc="dc['code']"/></strong></td>
+								</tr>
+								<tr>
+									<td>Judul Unit</td>
+									<td colspan="4"><strong><t t-esc="dc['title']"/></strong></td>
+								</tr>
+								<tr>
+									<td rowspan="2" width="2%"><strong>No</strong></td>
+									<td rowspan="2" width="22%"><strong>Elemen</strong></td>
+									<td rowspan="2" width="16%"><strong>Kriteria Unjuk Kerja*</strong></td>
+									<td rowspan="2" width="16%"><strong>Benchmark (SOP / spesifikasi produk industri)</strong></td>
+									<td colspan="2" width="22%"><strong>Rekomendasi</strong></td>
+									<td rowspan="2" width="22%"><strong>Penilaian Lanjut</strong></td>
+								</tr>
+								<tr>
+									<td width="8%"><strong>K</strong></td>
+									<td width="8%"><strong>BK</strong></td>
+								</tr>
+								<t t-foreach="dc['questions']" t-as="q">
+									<tr>
+										<td><t t-esc="q['no']"/></td>
+										<td><t t-esc="q['question']"/></td>
+										<td>-</td>
+										<td>SOP</td>
+										<td>K</td>
+										<td></td>
+										<td>Perlu diperdalam melalui metode Uji Tertulis</td>
+									</tr>
+								</t>
+								<tr>
+									<td>2</td>
+									<td>Menyampaikan informasi untuk memenuhi kebutuhan tempat kerja</td>
+									<td>Isu dan peristiwa yang menuntut tindakan atau perhatian dilaporkan secara detail kepada atasan sesuai dengan intruksi di tempat kerja.</td>
+									<td>SOP</td>
+									<td>K</td>
+									<td></td>
+									<td>Perlu diperdalam melalui metode Uji Tertulis</td>
+								</tr>
+							</t>
+						</table>
+						<br />
+
+						<table style="width: 100%;" class="table-border">
+							<tr>
+								<td width="30%"><strong>Umpan Balik untuk Asesi:</strong></td>
+								<td width="70%">Persiapkan untuk mengikuti asesmen lebih lanjut melalui Tertulis</td>
+							</tr>
+						</table>
+						<br />
+
+						<table style="width: 100%;" class="table-border">
+							<tr>
+								<td><strong>Nama</strong></td>
+								<td><strong>Asesi</strong></td>
+								<td><strong>Asesor</strong></td>
+							</tr>
+							<tr>
+								<td>Tanda Tangan dan Tanggal</td>
+								<td></td>
+								<td><br /><br /><br /></td>
+							</tr>
+						</table>
+
+						<br /><br />
+						<span style="color: blue; font-size: 14px;">
+							<strong><i>Dokumen ini dicetak secara elektronik pada tanggal <t t-esc="data_ia_01['today']"/>, sesuai manajemen data pada Sistem Informasi Sertifikasi Lembaga Sertifikasi Profesi Perbankan (SIS LSPP).</i></strong>
+						</span>
+					</div>
+
+					<div class="footer">
+						<table style="width: 100%; border-top: 1px solid black; border-collapse: collapse;">
+							<tr>
+								<td width="90%" style="font-size: 10px; text-align: center;">
+									FORMULIR FR.IA.01 <br /> LEMBAGA SERTIFIKASI PROFESI PERBANKAN 2021
+								</td>
+								<td width="10%" style="background-color: brown; text-align: center;"><strong><span class="page" /></strong></td>
+							</tr>
+						</table>
+					</div>
+
+					<!-- IA 05 -->
+					<div class="header">
+						<table style="width: 100%;">
+							<tr>
+								<td width="30%">
+									<img src="/sis_kegiatan/static/src/img/logo.png" width="200" />
+								</td>
+								<td width="40%" style="font-size: 14px; text-align: center;"><strong>FORMULIR <br /> PERTANYAAN TERTULIS DAN LEMBAR JAWABAN</strong></td>
+								<td width="30%" style="font-size: 10px;">
+									<table style="width: 100%; padding: 10px;">
+										<tr>
+											<td style="width: 40%;">Kode Dokumen</td>
+											<td style="width: 10%;">:</td>
+											<td style="width: 50%;">FR.IA.05</td>
+										</tr>
+										<tr>
+											<td>Versi</td>
+											<td>:</td>
+											<td><span t-esc="data_ia_05['rev']"/></td>
+										</tr>
+										<tr>
+											<td>Berlaku Sejak</td>
+											<td>:</td>
+											<td>1 September 2020</td>
+										</tr>
+									</table>
+								</td>
+							</tr>
+						</table>
+						<div class="text-center" style="border-top: 1px solid black;" />
+					</div>
+
+					<div class="page">
+						<style type="text/css">
+							.pagebreak { page-break-before: always; }
+							.table-header-right td {padding: 5px;}
+							.blue-bg {color: #fff; background-color: #191970;}
+
+							.table-border {
+								border: 1px solid black;
+								border-collapse: collapse;
+							}
+							.table-border tr td {
+								border: 1px solid black;
+								padding: 8px;
+							}
+
+							.table-border-outside {
+								border: 1px solid black;
+								border-collapse: collapse;
+							}
+							.table-border-outside tr td {
+								padding: 8px;
+							}
+
+							.table-border-top {
+								border-top: 1px solid black;
+								border-collapse: collapse;
+							}
+						</style>
+						<table style="width: 100%;" class="table-border">
+							<tr>
+								<td colspan="4" style="color: #fff; background-color: #191970;"><strong>FR.IA.05 - PERTANYAAN TERTULIS DAN LEMBAR JAWABAN</strong></td>
+							</tr>
+							<tr>
+								<td width="24%" rowspan="2">Skema Sertifikasi</td>
+								<td width="24%">Judul</td>
+								<td width="2%">:</td>
+								<td width="50%"><strong><t t-esc="data_ia_05['schema']"/> - <t t-esc="data_ia_05['qualification']"/> KKNI</strong></td>
+							</tr>
+							<tr>
+								<td>Nomor</td>
+								<td>:</td>
+								<td><strong><t t-esc="data_ia_05['schema_no']"/></strong></td>
+							</tr>
+						</table>
+						<br />
+
+						<table style="width: 100%;" class="table-border">
+							<tr><td style="color: #fff; background-color: #191970;" colspan="5"><strong>PANDUAN ASESMEN MANDIRI</strong></td></tr>
+							<tr>
+								<td colspan="5">
+									<strong>Instruksi:</strong>
+									<ul>
+										<li>Baca setiap pertanyaan mandiri di kolom sebelah kiri</li>
+										<li>Beri tanda centang (✓) pada kotak jika Anda yakin dapat melakukan tugas yang dijelaskan.</li>
+										<li>Isi kolom di sebelah kanan dengan bukti yang relevan yang Anda miliki untuk menunjukkan bahwa Anda melakukan tugas-tugas ini.</li>
+									</ul>
+								</td>
+							</tr>
+
+							<tr>
+								<td colspan="2"><strong>Soal</strong></td>
+								<td><strong>K</strong></td>
+								<td><strong>BK</strong></td>
+								<td><strong>Bukti yang relevan</strong></td>
+							</tr>
+							<t t-foreach="data_ia_05['data_hasil_uji']" t-as="hu">
+								<tr>
+									<td width="2%"><t t-esc="hu['no']"/>.</td>
+									<td width="60%"><t t-esc="hu['soal']"/></td>
+									<td width="2%"><t t-if="hu['is_correct'] == True">✓</t></td>
+									<td width="2%"><t t-if="hu['is_correct'] == False">✓</t></td>
+									<td></td>
+								</tr>
+							</t>
+						</table>
+						<br />
+
+						<table class="table-border" width="100%">
+							<tr>
+								<td width="33%" valign="top">Nama Asesi: <t t-esc="data_ia_05['asesi']"/></td>
+								<td width="34%" valign="top">Tanggal: <t t-esc="data_ia_05['activity_date']"/></td>
+								<td width="33%" valign="top">Tanda Tangan Asesi:<br /><br /><br /><br /></td>
+							</tr>
+							<tr><td style="color: #fff; background-color: #191970;" colspan="5"><strong>DITINJAU OLEH ASESOR:</strong></td></tr>
+							<tr>
+								<td width="33%">
+									Nama Asesor: <br /><br />
+									Asesor 1: <t t-esc="data_ia_05['asesor1']"/><br /><br />
+									<t t-esc="data_ia_05['asesor1_nia']"/><br /><br /><br /><br />
+									Asesor 2: <t t-esc="data_ia_05['asesor2']"/><br /><br />
+									<t t-esc="data_ia_05['asesor2_nia']"/><br /><br />
+								</td>
+								<td width="34%" valign="top">
+									Rekomendasi: <br /><br />
+									Asesmen dapat/tidak dapat dilanjutkan
+								</td>
+								<td width="33%">
+									Tanda Tangan dan Tanggal: <br /><br />
+									Asesor 1: <t t-esc="data_ia_05['asesor1']"/><br /><br /><br /><br /><br />
+									Asesor 2: <t t-esc="data_ia_05['asesor2']"/><br /><br /><br /><br /><br />
+								</td>
+							</tr>
+						</table>
+						<br />
+						<span style="color: blue; font-size: 14px;">
+							<strong><i>Form ini cetakan komputer pada tanggal: <t t-esc="data_ia_05['today']"/>, Tidak Ada Tanda Tangan</i></strong>
+						</span>
+					</div>
+
+					<div class="footer">
+						<table style="width: 100%; border-top: 1px solid black; border-collapse: collapse;">
+							<tr>
+								<td width="90%" style="font-size: 10px; text-align: center;">
+									FORMULIR FR.IA.05 <br /> LEMBAGA SERTIFIKASI PROFESI PERBANKAN 2021
+								</td>
+								<td width="10%" style="background-color: brown; text-align: center;"><strong><span class="page" /></strong></td>
+							</tr>
+						</table>
+					</div>
+
+					<!-- AK 02 -->
+					<div class="header">
+						<table style="width: 100%;">
+							<tr>
+								<td width="30%">
+									<img src="/sis_kegiatan/static/src/img/logo.png" width="200" />
+								</td>
+								<td width="40%" style="font-size: 14px; text-align: center;"><strong>FORMULIR FR.AK.02<br /> REKAMAN ASESMEN KOMPETENSI</strong></td>
+								<td width="30%" style="font-size: 10px;">
+									<table style="width: 100%; padding: 10px;">
+										<tr>
+											<td style="width: 40%;">Kode Dokumen</td>
+											<td style="width: 10%;">:</td>
+											<td style="width: 50%;">FR.AK.02</td>
+										</tr>
+										<tr>
+											<td>Versi</td>
+											<td>:</td>
+											<td><span t-esc="data_ak_02['rev']"/></td>
+										</tr>
+										<tr>
+											<td>Berlaku Sejak</td>
+											<td>:</td>
+											<td>1 September 2020</td>
+										</tr>
+									</table>
+								</td>
+							</tr>
+						</table>
+						<div class="text-center" style="border-top: 1px solid black;" />
+					</div>
+
+					<div class="page">
+						<style type="text/css">
+							.pagebreak { page-break-before: always; }
+							.table-header-right td {padding: 5px;}
+							.blue-bg {color: #fff; background-color: #191970;}
+
+							.table-border {
+								border: 1px solid black;
+								border-collapse: collapse;
+							}
+							.table-border tr td {
+								border: 1px solid black;
+								padding: 8px;
+							}
+
+							.table-border-outside {
+								border: 1px solid black;
+								border-collapse: collapse;
+							}
+							.table-border-outside tr td {
+								padding: 8px;
+							}
+
+							.table-border-top {
+								border-top: 1px solid black;
+								border-collapse: collapse;
+							}
+						</style>
+						<table style="width: 100%;" class="table-border">
+							<tr>
+								<td colspan="5" style="color: #fff; background-color: #191970;"><strong>FR.AK.02 - REKAMAN ASESMEN</strong></td>
+							</tr>
+							<tr>
+								<td width="15%">Nama Peserta Uji</td>
+								<td width="1%">:</td>
+								<td width="86%" colspan="3"><t t-esc="data_ak_02['asesi']"/></td>
+							</tr>
+							<tr>
+								<td width="15%">Nama Asesor</td>
+								<td width="1%">:</td>
+								<td width="86%" colspan="3"><t t-esc="data_ak_02['asesor1']"/></td>
+							</tr>
+							<tr>
+								<td width="15%">Skema Sertifikasi</td>
+								<td width="1%">:</td>
+								<td width="86%" colspan="3"><t t-esc="data_ak_02['schema']"/></td>
+							</tr>
+							<tr>
+								<td width="15%">Tanggal Uji Kompetensi</td>
+								<td width="1%">:</td>
+								<td width="86%" colspan="3"><t t-esc="data_ak_02['activity_date']"/></td>
+							</tr>
+							<tr>
+								<td width="15%">Tempat Uji Kompetensi</td>
+								<td width="1%">:</td>
+								<td width="86%" colspan="3"><t t-esc="data_ak_02['tuk']"/></td>
+							</tr>
+						</table>
+						<br /><br />
+						<span>
+							<strong>Beri tanda centang (V) dikolom yang sesuai untuk mencerminkan bukti yang diperoleh dalam menentukan kompetensi peserta uji disetiap unit kompetensi.</strong>
+						</span>
+
+						<table style="width: 100%;" class="table-border">
+							<tr>
+								<td style="color: #fff; background-color: #191970;" width="40%">
+									<strong>Unit Kompetensi</strong>
+								</td>
+								<td style="color: #fff; background-color: #191970;" width="15%">
+									<strong>Verifikasi Portofolio</strong>
+								</td>
+								<td style="color: #fff; background-color: #191970;" width="15%">
+									<strong>Pertanyaan Wawancara</strong>
+								</td>
+								<td style="color: #fff; background-color: #191970;" width="15%">
+									<strong>Pertanyaan Lisan</strong>
+								</td>
+								<td style="color: #fff; background-color: #191970;" width="15%">
+									<strong>Pertanyaan Tertulis</strong>
+								</td>
+							</tr>
+							<tr>
+								<td>KEU.MR02.001.01 Mengidentifikasi Risiko Kredit</td>
+								<td>✓</td>
+								<td>✓</td>
+								<td>✓</td>
+								<td>✓<i>esuai hasil etest/tertulis</i></td>
+							</tr>
+							<tr>
+								<td colspan="2">Rekomendasi Hasil Asesmen</td>
+								<td colspan="3">Kompeten</td>
+							</tr>
+							<tr>
+								<td colspan="2">Tindak Lanjut Hasil Asesmen</td>
+								<td colspan="3"></td>
+							</tr>
+							<tr>
+								<td colspan="2">Catatan Asesor</td>
+								<td colspan="3"></td>
+							</tr>
+							<tr>
+								<td>Nama dan Tanda Tangan Peserta Uji</td>
+								<td colspan="4">Peserta uji telah setuju dengan keputusan asesmen tersebut sebagaimana pernyataan peserta sertifikasi yang tertuang pada formular APL 01.</td>
+							</tr>
+							<tr>
+								<td>Nama dan Tanda Tangan Asesor</td>
+								<td colspan="4">
+									1. nama asesor
+									<br/><br/><br/>
+									MET:
+								</td>
+							</tr>
+						</table>
+
+						<span style="color: blue; font-size: 14px;">
+							<strong><i>Dokumen ini dicetak secara elektronik pada tanggal <t t-esc="data_ak_02['today']"/>, sesuai manajemen data pada Sistem Informasi Sertifikasi Lembaga Sertifikasi Profesi Perbankan (SIS LSPP).</i></strong>
+						</span>
+					</div>
+
+					<div class="footer">
+						<table style="width: 100%; border-top: 1px solid black; border-collapse: collapse;">
+							<tr>
+								<td width="90%" style="font-size: 10px; text-align: center;">
+									FORMULIR FR.AK.02 <br /> LEMBAGA SERTIFIKASI PROFESI PERBANKAN 2021
+								</td>
+								<td width="10%" style="background-color: brown; text-align: center;"><strong><span class="page" /></strong></td>
+							</tr>
+						</table>
+					</div>
+
+					<!-- AK 03 -->
+					<div class="header">
+						<table style="width: 100%;">
+							<tr>
+								<td width="30%">
+									<img src="/sis_kegiatan/static/src/img/logo.png" width="200" />
+								</td>
+								<td width="40%" style="font-size: 14px; text-align: center;"><strong>FORMULIR FR.AK.03 <br /> UMPAN BALIK DAN CATATAN ASESMEN</strong></td>
+								<td width="30%" style="font-size: 10px;">
+									<table style="width: 100%; padding: 10px;">
+										<tr>
+											<td style="width: 40%;">Kode Dokumen</td>
+											<td style="width: 10%;">:</td>
+											<td style="width: 50%;">FR.AK.03</td>
+										</tr>
+										<tr>
+											<td>Versi</td>
+											<td>:</td>
+											<td><span t-esc="data_ak_03['rev']"/></td>
+										</tr>
+										<tr>
+											<td>Berlaku Sejak</td>
+											<td>:</td>
+											<td>1 September 2020</td>
+										</tr>
+									</table>
+								</td>
+							</tr>
+						</table>
+						<div class="text-center" style="border-top: 1px solid black;" />
+					</div>
+
+					<div class="page">
+						<style type="text/css">
+							.pagebreak { page-break-before: always; }
+							.table-header-right td {padding: 5px;}
+							.blue-bg {color: #fff; background-color: #191970;}
+
+							.table-border {
+								border: 1px solid black;
+								border-collapse: collapse;
+							}
+							.table-border tr td {
+								border: 1px solid black;
+								padding: 8px;
+							}
+
+							.table-border-outside {
+								border: 1px solid black;
+								border-collapse: collapse;
+							}
+							.table-border-outside tr td {
+								padding: 8px;
+							}
+
+							.table-border-top {
+								border-top: 1px solid black;
+								border-collapse: collapse;
+							}
+						</style>
+						<table style="width: 100%;" class="table-border">
+							<tr>
+								<td colspan="5" style="color: #fff; background-color: #191970;"><strong>FR.AK.03 - UMPAN BALIK DAN CATATAN ASESMEN</strong></td>
+							</tr>
+							<tr>
+								<td width="15%">Nama Peserta Uji</td>
+								<td width="1%">:</td>
+								<td width="86%" colspan="3"><t t-esc="data_ak_03['asesi']"/></td>
+							</tr>
+							<tr>
+								<td width="15%">Nama Asesor</td>
+								<td width="1%">:</td>
+								<td width="86%" colspan="3"><t t-esc="data_ak_03['asesor1']"/></td>
+							</tr>
+							<tr>
+								<td width="15%">Waktu Uji</td>
+								<td width="1%">:</td>
+								<td width="86%" colspan="3"><t t-esc="data_ak_03['activity_date']"/></td>
+							</tr>
+						</table>
+
+						<br />
+						Umpan balik dari Peserta uji (diisi oleh Peserta uji setelah pengambilan keputusan) :
+						<table style="width: 100%;" class="table-border">
+							<tr>
+								<td width="70%" rowspan="2" style="text-align:center;"><strong>KOMPONEN</strong></td>
+								<td width="10%" colspan="2" style="text-align:center;"><strong>Hasil</strong></td>
+								<td width="20%" rowspan="2" style="text-align:center;"><strong>Catatan/Komentar Peserta uji</strong></td>
+							</tr>
+							<tr>
+								<td style="text-align:center;"><strong>Ya</strong></td>
+								<td style="text-align:center;"><strong>Tidak</strong></td>
+							</tr>
+							<tr>
+								<td width="70%">Saya mendapatkan penjelasan yang cukup memadai mengenai proses asesmen/uji kompetensi</td>
+								<td width="5%" style="text-align:center;">✓</td>
+								<td width="5%" style="text-align:center;"></td>
+								<td width="20%" style="text-align:center;"></td>
+							</tr>
+							<tr>
+								<td width="70%">Saya diberikan kesempatan untuk mempelajari standar kompetensi yang akan diujikan dan menilai diri sendiri terhadap pencapaiannya</td>
+								<td width="5%" style="text-align:center;">✓</td>
+								<td width="5%" style="text-align:center;"></td>
+								<td width="20%" style="text-align:center;"></td>
+							</tr>
+							<tr>
+								<td width="70%">Asesor memberikan kesempatan untuk mendiskusikan/menegosiasikan metoda, instrumen dan sumber asesmen serta jadwal asesmen</td>
+								<td width="5%" style="text-align:center;">✓</td>
+								<td width="5%" style="text-align:center;"></td>
+								<td width="20%" style="text-align:center;"></td>
+							</tr>
+							<tr>
+								<td width="70%">Asesor berusaha menggali seluruh bukti pendukung yang sesuai dengan latar belakang pelatihan dan pengalaman yang saya miliki</td>
+								<td width="5%" style="text-align:center;">✓</td>
+								<td width="5%" style="text-align:center;"></td>
+								<td width="20%" style="text-align:center;"></td>
+							</tr>
+							<tr>
+								<td width="70%">Saya sepenuhnya diberikan kesempatan untuk mendemonstrasikan kompetensi yang saya miliki selama asesmen</td>
+								<td width="5%" style="text-align:center;">✓</td>
+								<td width="5%" style="text-align:center;"></td>
+								<td width="20%" style="text-align:center;"></td>
+							</tr>
+							<tr>
+								<td width="70%">Saya mendapatkan penjelasan yang memadai mengenai keputusan asesmen</td>
+								<td width="5%" style="text-align:center;">✓</td>
+								<td width="5%" style="text-align:center;"></td>
+								<td width="20%" style="text-align:center;"></td>
+							</tr>
+							<tr>
+								<td width="70%">Asesor memberikan umpan balik yang mendukung setelah asesmen serta tindak lanjutnya</td>
+								<td width="5%" style="text-align:center;">✓</td>
+								<td width="5%" style="text-align:center;"></td>
+								<td width="20%" style="text-align:center;"></td>
+							</tr>
+							<tr>
+								<td width="70%">Asesor bersama saya mempelajari semua dokumen asesmen serta menandatanganinya </td>
+								<td width="5%" style="text-align:center;">✓</td>
+								<td width="5%" style="text-align:center;"></td>
+								<td width="20%" style="text-align:center;"></td>
+							</tr>
+							<tr>
+								<td width="70%">Saya mendapatkan jaminan kerahasiaan hasil asesmen serta penjelasan penanganan dokumen asesmen</td>
+								<td width="5%" style="text-align:center;">✓</td>
+								<td width="5%" style="text-align:center;"></td>
+								<td width="20%" style="text-align:center;"></td>
+							</tr>
+							<tr>
+								<td width="70%">Asesor menggunakan keterampilan komunikasi yang efektif selama asesmen</td>
+								<td width="5%" style="text-align:center;">✓</td>
+								<td width="5%" style="text-align:center;"></td>
+								<td width="20%" style="text-align:center;"></td>
+							</tr>
+						</table>
+
+						<table class="table-border-outside" style="width: 100%;">
+							<tr>
+								<td>
+									Catatan/komentar lainnya (apabila ada) :
+									<br /><br /><br /><br /><br />
+								</td>
+							</tr>
+						</table>
+						<span style="color: blue; font-size: 14px;">
+							<strong><i>Form ini cetakan komputer pada tanggal: <t t-esc="data_ak_03['today']"/>, Tidak Ada Tanda Tangan</i></strong>
+						</span>
+					</div>
+
+					<div class="footer">
+						<table style="width: 100%; border-top: 1px solid black; border-collapse: collapse;">
+							<tr>
+								<td width="90%" style="font-size: 10px; text-align: center;">
+									FORMULIR FR.AK.03 <br /> LEMBAGA SERTIFIKASI PROFESI PERBANKAN 2021
+								</td>
+								<td width="10%" style="background-color: brown; text-align: center;"><strong><span class="page" /></strong></td>
+							</tr>
+						</table>
+					</div>
+
+					<!-- SURAT PERNYATAAN -->
+					<div class="header">
+						<table style="width: 100%;">
+							<tr>
+								<td width="30%">
+									<img src="/sis_kegiatan/static/src/img/logo.png" width="200" />
+								</td>
+								<td width="70%" style="font-size: 14px; text-align: center;"><strong>FORMULIR PA.01 <br /> PERNYATAAN PEMEGANG SERTIFIKAT KOMPETENSI LSPP</strong></td>
+							</tr>
+						</table>
+						<div class="text-center" style="border-top: 1px solid black;" />
+					</div>
+
+					<div class="page">
+						<style type="text/css">
+							.pagebreak { page-break-before: always; }
+							.table-header-right td {padding: 5px;}
+							.blue-bg {color: #fff; background-color: #191970;}
+
+							.table-border {
+								border: 1px solid black;
+								border-collapse: collapse;
+							}
+							.table-border tr td {
+								border: 1px solid black;
+								padding: 8px;
+							}
+
+							.table-border-outside {
+								border: 1px solid black;
+								border-collapse: collapse;
+							}
+							.table-border-outside tr td {
+								padding: 8px;
+							}
+
+							.table-border-top {
+								border-top: 1px solid black;
+								border-collapse: collapse;
+							}
+
+							.table-no-border {
+								border: 0px;
+							}
+							.table-no-border tr td {
+								padding: 8px;
+							}
+							li {
+								padding: 10px;
+							}
+						</style>
+						<table style="width: 100%;" class="table-no-border">
+							<tr>
+								<td colspan="3">Saya yang bertandatangan di bawah ini :</td>
+							</tr>
+							<tr>
+								<td width="15%">Nama</td>
+								<td width="1%">:</td>
+								<td width="86%" colspan="3"><t t-esc="data_surat_pernyataaan['asesi']"/></td>
+							</tr>
+							<tr>
+								<td width="15%">NIK</td>
+								<td width="1%">:</td>
+								<td width="86%" colspan="3"><t t-esc="data_surat_pernyataaan['nik']"/></td>
+							</tr>
+							<tr>
+								<td width="15%">Tanggal Uji</td>
+								<td width="1%">:</td>
+								<td width="86%" colspan="3"><t t-esc="data_surat_pernyataaan['end_time']"/></td>
+							</tr>
+						</table>
+
+						<br />
+						<table width="100%" class="table-no-border">
+							<tr>
+								<td>Sebagai pemegang sertifikat kompetensi yang diterbitkan oleh Lembaga Sertifikasi Profesi Perbankan (LSPP) dengan ini saya menyatakan hal-hal sebagai berikut :</td>
+							</tr>
+							<tr>
+								<td>
+									1. Akan mematuhi ketentuan yang relevan dalam Skema Sertifikasi LSPP terkait Sertifikat Kompetensi yang saya pegang<br />
+									2. Akan menggunakan sertifikasi sesuai ruang lingkup sertifikasi yang tercantum dalam Sertifikat Kompetensi yang diterbitkan oleh LSPP<br />
+									3. Tidak menggunakan sertifikasi yang dapat mencemarkan LSPP, dan tidak memberikan pernyataan terkait sertifikasi yang oleh LSPP dianggap dapat menyesatkan atau tidak dapat dipertanggungjawabkan<br />
+									4. Akan menghentikan penggunaan atau pengakuan sertifikat setelah Sertifikat Kompetensi yang saya pegang dibekukan atau dicabut oleh LSPP<br />
+									5. Akan mengembalikan Sertifikat Kompetensi kepada LSPP apabila Sertifikat Kompetensi yang saya pegang dikenakan sanksi pembekuan dan pencabutan oleh LSPP<br />
+									6. Tidak melakukan pelanggaran kode etik profesi (Kode Etik Bankir Indonesia/IBI)<br />
+									7. Tidak melakukan pelanggaran kode etik bank tempat saya bekerja<br />
+									8. Tidak melakukan pelanggaran kode etik profesi spesialis<br />
+									9. Tidak melakukan pelanggaran hukum sesuai peraturan perundang-undangan yang berlaku
+								</td>
+							</tr>
+						</table>
+						<br /><br />
+						Demikian pernyataan ini saya buat dengan sesungguhnya dan jika dikemudian hari ditemukan bahwa saya melakukan pelanggaran atas sebagian atau keseluruhan dari pernyataan ini, maka saya akan tunduk, patuh serta menerima konsekuensi yang ditetapkan oleh  LSPP.
+					</div>
+
+					<div class="footer">
+						<table style="width: 100%; border-top: 1px solid black; border-collapse: collapse;">
+							<tr>
+								<td width="90%" style="font-size: 10px; text-align: center;">
+									FORMULIR SURAT PERNYATAAN <br /> LEMBAGA SERTIFIKASI PROFESI PERBANKAN 2021
+								</td>
+								<td width="10%" style="background-color: brown; text-align: center;"><strong><span class="page" /></strong></td>
+							</tr>
+						</table>
+					</div>
+				</t>
+			</t>
+		</t>
+	</template>
+</odoo>

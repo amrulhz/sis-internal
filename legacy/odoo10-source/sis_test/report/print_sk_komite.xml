@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+<template id="laporan_sk_komite">
+    <t t-call="report.html_container">
+    	<t t-foreach="docs" t-as="o">
+	        <t t-call="report.external_layout">
+		        <div class="page">
+		            <style type="text/css">
+						.pagebreak { page-break-before: always; }
+					</style>
+					<!--<t t-foreach="o.sorted(key=lambda b: b.skema_sertifikasi.priority)" t-as="l">-->
+						<table border="0" width="100%">
+							<tr>
+								<td>
+									<img src="/sis_test/static/src/img/logo.png" width="150" alt="" />
+								</td>
+							</tr>
+							<tr align="center">
+								<td align="center">
+									<strong>
+										Daftar <br />
+										Asesi <span t-field="o.state" /> <br />
+										Bidang <span t-field="o.skema_sertifikasi.bidang_uji.name" /> <br />
+										<span t-field="o.kegiatan.kota" />, <span t-field="o.kegiatan.tuk.name" /> <br />
+										<!--<span t-field=" o.kegiatan.tanggal_uji" t-field-options='{"format": "d/M/Y"}' />-->
+										<span t-field=" o.kegiatan.tanggal_uji" t-options="{&quot;widget&quot;: &quot;date&quot;}" />
+									</strong>
+								</td>
+							</tr>
+						</table>
+						<br /><br />
+						<table border="1" width="100%" style="border-collapse: collapse;margin-top: 10px;border: 1px solid #00336B;">
+							<thead>
+								<tr>
+									<td style="padding: 5px 10px;border: 1px solid #00336B;vertical-align: top; width: 5%;" align="center"><strong>No</strong></td>
+									<td style="padding: 5px 10px;border: 1px solid #00336B;vertical-align: top; width: 10%;" align="center"><strong>NIA</strong></td>
+									<td style="padding: 5px 10px;border: 1px solid #00336B;vertical-align: top; width: 35%;" align="left"><strong>Nama Peserta</strong></td>
+									<td style="padding: 5px 10px;border: 1px solid #00336B;vertical-align: top; width: 20%;" align="center"><strong>Unit Kerja</strong></td>
+									<td style="padding: 5px 10px;border: 1px solid #00336B;vertical-align: top; width: 10%;" align="center"><strong>Level</strong></td>
+									<td style="padding: 5px 10px;border: 1px solid #00336B;vertical-align: top; width: 15%;" align="center"><strong>Hasil</strong></td>
+									<td style="padding: 5px 10px;border: 1px solid #00336B;vertical-align: top; width: 5%;" align="center"><strong>Nilai</strong></td>
+								</tr>
+							</thead>
+							<tbody>
+								<t t-set="i" t-value="1" />
+								<t t-foreach="o.sorted(key=lambda b: b.skema_sertifikasi.priority)" t-as="p">
+									<tr>
+										<td style="padding: 5px 10px;border: 1px solid #00336B;vertical-align: top;" align="center"><span t-esc="i" /></td>
+										<td style="padding: 5px 10px;border: 1px solid #00336B;vertical-align: top;" align="center"><span t-field="p.peserta_uji.nia" /></td>
+										<td style="padding: 5px 10px;border: 1px solid #00336B;vertical-align: top;" align="left"><span t-field="p.peserta_uji.name" /></td>
+										<td style="padding: 5px 10px;border: 1px solid #00336B;vertical-align: top;" align="center"><span t-field="p.peserta_uji.institusi.alias" /></td>
+										<td style="padding: 5px 10px;border: 1px solid #00336B;vertical-align: top;" align="center"><span t-field="p.skema_sertifikasi.level" /></td>
+										<td style="padding: 5px 10px;border: 1px solid #00336B;vertical-align: top;" align="center"><span t-field="p.state" /></td>
+										<td style="padding: 5px 10px;border: 1px solid #00336B;vertical-align: top;" align="center"><span t-field="p.score" /></td>
+									</tr>
+									<t t-set="i" t-value="i+1"/>
+								</t>
+							</tbody>
+						</table>
+						<!--<div class="pagebreak"> </div>-->
+					<!--</t>-->
+		        </div>
+			</t>
+		</t>
+    </t>
+</template>
+</odoo>

@@ -1,0 +1,31 @@
+<odoo>
+  <data>
+  	
+  	<!-- Membuat form wizard dari button Action -->
+	<record model="ir.ui.view" id="wizard_form_view">
+		<field name="name">sis.asesmen.create_kegiatan.wizard.form</field>
+		<field name="model">sis.asesmen.create_kegiatan.wizard</field>
+		<field name="arch" type="xml">
+			<form string="Buat Kegiatan">
+				<footer>
+					<button name="create_kegiatan" type="object" string="Confirm" class="oe_highlight" confirm="Apakah Anda yakin data tersebut sudah benar?"/>
+					<button special="cancel" string="Cancel"/>
+				</footer>
+			</form>
+		</field>
+	</record>
+	
+	<!-- Membuat action baru -->
+	<act_window id="asesmen_create_kegiatan"
+				name="Buat Kegiatan Asesmen"
+				src_model="sis.asesmen"
+				res_model="sis.asesmen.create_kegiatan.wizard"
+				view_mode="form"
+				target="new"
+				multi="True"
+				key2="client_action_multi"/>
+
+	</data>
+</odoo>
+
+

@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+	<data noupdate="0">
+		<record id="category_kontak_invoice" model="ir.module.category">
+			<field name="name">Kegiatan Tagihan</field>
+			<field name="description">Akses untuk modul Kegiatan Tagihan</field>
+			<field name="sequence">2</field>
+		</record>
+		<record id="group_admin_it" model="res.groups">
+			<field name="name">Admin IT</field>
+			<field name="comment">Admin IT Permission</field>
+			<field name="category_id" ref="sis_kegiatan_invoice.category_kontak_invoice"/>
+			<field name="implied_ids" eval="[(4, ref('base.group_user'))]"/>
+		</record>
+		<record id="group_super_admin" model="res.groups">
+			<field name="name">Super Admin</field>
+			<field name="comment">Super Admin Permission</field>
+			<field name="category_id" ref="sis_kegiatan_invoice.category_kontak_invoice"/>
+			<field name="implied_ids" eval="[(4, ref('sis_kegiatan_invoice.group_admin_it'))]"/>
+		</record>
+		<record id="group_staff_finance" model="res.groups">
+			<field name="name">Staff Finance</field>
+			<field name="comment">Staff Finance Permission</field>
+			<field name="category_id" ref="sis_kegiatan_invoice.category_kontak_invoice"/>
+			<field name="implied_ids" eval="[(4, ref('base.group_user'))]"/>
+		</record>     
+		<record id="group_lead_finance" model="res.groups">
+			<field name="name">Lead Finance</field>
+			<field name="comment">Lead Finance Permission</field>
+			<field name="category_id" ref="sis_kegiatan_invoice.category_kontak_invoice"/>
+			<field name="implied_ids" eval="[(4, ref('sis_kegiatan_invoice.group_staff_finance'))]"/>
+		</record>
+		<record id="group_staff_operational" model="res.groups">
+			<field name="name">Staff Operational</field>
+			<field name="comment">Staff Operational Permission</field>
+			<field name="category_id" ref="sis_kegiatan_invoice.category_kontak_invoice"/>
+			<field name="implied_ids" eval="[(4, ref('base.group_user'))]"/>
+		</record>
+		<record id="group_lead_operational" model="res.groups">
+			<field name="name">Lead Operational</field>
+			<field name="comment">Lead Operational Permission</field>
+			<field name="category_id" ref="sis_kegiatan_invoice.category_kontak_invoice"/>
+			<field name="implied_ids" eval="[(4, ref('sis_kegiatan_invoice.group_staff_operational'))]"/>
+		</record>   
+		<record id="group_direksi" model="res.groups">
+			<field name="name">Direksi</field>
+			<field name="comment">Direksi Permission</field>
+			<field name="category_id" ref="sis_kegiatan_invoice.category_kontak_invoice"/>
+			<field name="implied_ids" eval="[(4, ref('base.group_user'))]"/>
+		</record>
+	</data>
+</odoo>

@@ -1,0 +1,42 @@
+<odoo>
+  <data>
+  	<!-- Membuat form wizard dari button Action -->
+	<record model="ir.ui.view" id="hasil_uji_wizard_form_view">
+		<field name="name">sis.kegiatan.wizard.form</field>
+		<field name="model">sis.kegiatan.wizard</field>
+		<field name="arch" type="xml">
+			<form string="Print SK Komite">
+                <sheet>
+                    <group>
+                        <field name="kegiatan"/>
+                        <field name="state"/>
+                        <field name="hasil_uji">
+                            <tree create="false" delete="false" editable="false">
+                                <field name="peserta_uji">
+                                <field name="nama_peserta_uji">
+                                <field name="skema_sertifikasi">
+                                <field name="state">
+                                <field name="score">
+                            </tree>
+                        </field>
+                    </group>
+                </sheet>
+				<footer>
+					<button name="_cari_hasil_uji" type="object" string="Cetak SK Komite" class="oe_highlight"/>
+					<button special="cancel" string="Batal"/>
+				</footer>
+			</form>
+		</field>
+	</record>
+	
+	<!-- Membuat action baru -->
+	<act_window id="cetak_sk_komite"
+				name="Print SK Komite"
+				src_model="sis.kegiatan"
+				res_model="sis.kegiatan.hasil_uji.wizard"
+				view_mode="form"
+				target="new"
+				multi="True"
+				key2="client_action_multi"/>
+  </data>
+</odoo>

@@ -1,0 +1,116 @@
+<odoo>
+  <data>
+  	
+  	<!-- Membuat form wizard dari button Action -->
+	<record model="ir.ui.view" id="wizard_form_view">
+		<field name="name">sis.kegiatan.wizard.form</field>
+		<field name="model">sis.kegiatan.wizard</field>
+		<field name="arch" type="xml">
+			<form string="Update Status">
+				<footer>
+					<button name="update_disetujui" type="object" string="Disetujui" class="oe_highlight"/>
+					<button name="update_kehadiran" type="object" string="Hadir" class="oe_highlight"/>
+					<button name="batal_kehadiran" type="object" string="Tidak Hadir" class="oe_highlight"/>
+					<button special="cancel" string="Cancel"/>
+				</footer>
+			</form>
+		</field>
+	</record>
+
+    <record model="ir.ui.view" id="wizard_penegasan_pic_form_view">
+		<field name="name">sis.kegiatan.penegasan.pic.wizard.form</field>
+		<field name="model">sis.kegiatan.penegasan.pic.wizard</field>
+		<field name="arch" type="xml">
+			<form string="Penegasan PIC">
+				<sheet>
+					<group>
+						<field name="kegiatan_id"/>
+						<field name="sesi" domain="[('kegiatan','=',kegiatan_id)]" options="{'no_create': True}"/>
+						<field name="bidang_uji" options="{'no_create': True}"/>
+						<field name="metode_uji" options="{'no_create': True}"/>
+						<field name="institusi" options="{'no_create': True}"/>
+						<field name="pic" options="{'no_create': True}"/>
+					</group>
+				</sheet>
+				<footer>
+					<button name="penegasan_pic_action" type="object" string="Kirim Surat Penegasan PIC" class="oe_highlight"/>
+					<button special="cancel" string="Cancel"/>
+				</footer>
+			</form>
+		</field>
+	</record>
+
+	<record model="ir.ui.view" id="wizard_penegasan_assessment_form_view">
+		<field name="name">sis.kegiatan.penegasan.assessment.wizard.form</field>
+		<field name="model">sis.kegiatan.penegasan.assessment.wizard</field>
+		<field name="arch" type="xml">
+			<form string="Email Penegasan E-assessment">
+				<footer>
+					<button name="send_email_assessment" type="object" string="Kirim Email" class="oe_highlight"/>
+					<button special="cancel" string="Cancel"/>
+				</footer>
+			</form>
+		</field>
+	</record>
+
+	<record model="ir.ui.view" id="wizard_update_detail_peserta_kegiatan_form_view">
+		<field name="name">sis.kegiatan.update.detail.peserta.kegiatan.wizard.form</field>
+		<field name="model">sis.kegiatan.update.detail.peserta.kegiatan.wizard</field>
+		<field name="arch" type="xml">
+			<form string="Update Peserta Kegiatan">
+				<sheet>
+					<group>
+						<field name="kegiatan_id"/>
+						<field name="filename" invisible="1" />
+						<field name="xls_file" filename="filename" />
+					</group>
+				</sheet>
+				<footer>
+					<button name="update_peserta_kegiatan_action" type="object" string="Update" class="oe_highlight" confirm="Apakah Anda yakin data tersebut sudah benar?"/>
+					<button special="cancel" string="Cancel"/>
+				</footer>
+			</form>
+		</field>
+	</record>
+	
+	<!-- Membuat action baru -->
+	<act_window id="update_status_peserta"
+				name="Update Status"
+				src_model="sis.kegiatan.peserta"
+				res_model="sis.kegiatan.wizard"
+				view_mode="form"
+				target="new"
+				multi="True"
+				key2="client_action_multi"/>
+
+    <act_window id="penegasan_pic"
+            name="Penegasan PIC"
+			src_model="sis.kegiatan.peserta"
+            res_model="sis.kegiatan.penegasan.pic.wizard"
+            view_mode="form"
+			target="new"
+			multi="True"
+			key2="client_action_multi"/>
+
+	  <act_window id="penegasan_assessment"
+            name="Email Penegasan E-assessment"
+			src_model="sis.kegiatan"
+            res_model="sis.kegiatan.penegasan.assessment.wizard"
+            view_mode="form"
+			target="new"
+			multi="True"
+			key2="client_action_multi"/>
+
+	  <act_window id="update_detail_peserta_kegiatan"
+            name="Update Peserta Kegiatan"
+			src_model="sis.kegiatan"
+            res_model="sis.kegiatan.update.detail.peserta.kegiatan.wizard"
+            view_mode="form"
+			target="new"
+			multi="False"
+			key2="client_action_multi"/>
+
+  </data>
+</odoo>
+
+

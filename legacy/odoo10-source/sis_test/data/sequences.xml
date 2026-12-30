@@ -1,0 +1,9 @@
+<odoo>
+    <data noupdate="0">     
+        <record model="ir.sequence" id="sis_test_certificate_seq">
+            <field name="name">number_certificate_sequence</field>
+            <field name="code">sis.test.certificate_no_seq</field>
+            <field name="padding">7</field>
+        </record>
+    </data>
+</odoo>

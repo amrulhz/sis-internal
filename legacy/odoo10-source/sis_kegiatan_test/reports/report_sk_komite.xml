@@ -1,0 +1,199 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+	<template id="report_sk_komite">
+		<t t-name="sis_kegiatan_test.report_sk_komite">
+		    <t t-call="report.html_container">
+		    	<t t-foreach="docs" t-as="o">
+			        <t t-call="report.external_layout">
+				        <div class="page">
+				            <style type="text/css">
+								.pagebreak { page-break-before: always; }
+							</style>
+							<table border="0" width="100%">
+								<tr>
+									<td>
+										<img src="/sis_kegiatan_test/static/src/img/logo.png" width="150" alt=""/>
+									</td>
+								</tr>
+								<tr align="center">
+									<td align="center" style="font-size:16px;">
+										<strong>
+											DAFTAR <br/>
+											<t t-if="o.state=='all'"><span>HASIL UJI KOMPETENSI</span></t>
+											<t t-if="o.state=='absen'">ASESI <span style="text-transform:uppercase;" t-field="o.state"/> (ABSEN)</t>
+											<t t-if="o.state=='abort'">ASESI <span style="text-transform:uppercase;" t-field="o.state"/> (GUGUR)</t>
+											<t t-if="o.state=='not_continued'">ASESI <span style="text-transform:uppercase;" t-field="o.state"/> (TIDAK DILANJUTKAN)</t>
+											<t t-if="o.state=='competent'">ASESI <span style="text-transform:uppercase;" t-field="o.state"/> (K)</t>
+											<t t-if="o.state=='not_competent'">ASESI <span style="text-transform:uppercase;" t-field="o.state"/> (BK)</t><br/>
+											<span style="text-transform:uppercase;" t-field="o.bidang_uji.name"/>, 
+											<span style="text-transform:uppercase;" t-field=" o.kegiatan.tanggal_uji" t-options='{"widget": "date"}'/><br/>
+											<span style="text-transform:uppercase;" t-field="o.kegiatan.kota"/>, <span style="text-transform:uppercase;" t-field="o.kegiatan.host.name"/> <br/>
+											<!-- <span t-esc="context_timestamp(datetime.datetime.now()).strftime('%d-%m-%Y')"/> -->
+										</strong>
+									</td>
+								</tr>
+							</table>
+							<br/>
+
+							<t t-set="i" t-value="1"/>
+							<t t-set="no" t-value="1"/>
+							<t t-set="total" t-value="len(data_chunk)"/>
+							<t t-foreach="data_chunk" t-as="chunk">
+								<table border="1" width="100%" style="border-collapse: collapse;margin-top: 10px;border: 1px solid #00336B;">
+									<thead>
+										<tr t-if="o.metode_uji.code=='WCR'" style="font-size:14px;">
+											<td style="padding: 5px 10px;border: 1px solid #00336B;vertical-align: middle; width: 5%;" align="center"><strong>NO</strong></td>
+											<td style="padding: 5px 10px;border: 1px solid #00336B;vertical-align: middle; width: 10%;" align="center"><strong>NIA</strong></td>
+											<td style="padding: 5px 10px;border: 1px solid #00336B;vertical-align: middle; width: 35%;" align="left"><strong>NAMA</strong></td>
+											<td style="padding: 5px 10px;border: 1px solid #00336B;vertical-align: middle; width: 20%;" align="center"><strong>UNIT KERJA</strong></td>
+											<td style="padding: 5px 10px;border: 1px solid #00336B;vertical-align: middle; width: 15%;" align="center"><strong>NIK</strong></td>
+											<td style="padding: 5px 10px;border: 1px solid #00336B;vertical-align: middle; width: 15%;" align="center"><strong>LEVEL</strong></td>
+											<td style="padding: 5px 10px;border: 1px solid #00336B;vertical-align: middle; width: 15%;" align="center"><strong>HASIL</strong></td>
+										</tr>
+										<tr t-if="o.metode_uji.code!='WCR'" style="font-size:14px;">
+											<td style="padding: 5px 10px;border: 1px solid #00336B;vertical-align: middle; width: 5%;" align="center"><strong>NO</strong></td>
+											<td style="padding: 5px 10px;border: 1px solid #00336B;vertical-align: middle; width: 10%;" align="center"><strong>NIA</strong></td>
+											<td style="padding: 5px 10px;border: 1px solid #00336B;vertical-align: middle; width: 30%;" align="left"><strong>NAMA</strong></td>
+											<td style="padding: 5px 10px;border: 1px solid #00336B;vertical-align: middle; width: 20%;" align="center"><strong>UNIT KERJA</strong></td>
+											<td style="padding: 5px 10px;border: 1px solid #00336B;vertical-align: middle; width: 15%;" align="center"><strong>NIK</strong></td>
+											<td style="padding: 5px 10px;border: 1px solid #00336B;vertical-align: middle; width: 10%;" align="center"><strong>LEVEL</strong></td>
+											<td style="padding: 5px 10px;border: 1px solid #00336B;vertical-align: middle; width: 10%;" align="center"><strong>HASIL</strong></td>
+											<td style="padding: 5px 10px;border: 1px solid #00336B;vertical-align: middle; width: 10%;" align="center"><strong>NILAI</strong></td>
+										</tr>
+									</thead>
+									<tbody style="font-size:12px;">
+										<t t-if="o.metode_uji.code=='WCR'">
+											<tr t-foreach="chunk" t-as="p">
+												<td style="padding: 5px 10px;border: 1px solid #00336B;vertical-align: middle;" align="center"><span style="text-transform:uppercase;" t-esc="no"/></td>
+												<td style="padding: 5px 10px;border: 1px solid #00336B;vertical-align: middle;" align="center"><span style="text-transform:uppercase;" t-field="p.peserta_uji.nia"/></td>
+												<td style="padding: 5px 10px;border: 1px solid #00336B;vertical-align: middle;" align="left"><span style="text-transform:uppercase;" t-field="p.peserta_uji.name"/></td>
+												<td style="padding: 5px 10px;border: 1px solid #00336B;vertical-align: middle;" align="center"><span style="text-transform:uppercase;" t-field="p.peserta_uji.institusi.alias"/></td>
+												<td style="padding: 5px 10px;border: 1px solid #00336B;vertical-align: middle;" align="center"><span style="text-transform:uppercase;" t-field="p.peserta_uji.nik"/></td>
+												<td style="padding: 5px 10px;border: 1px solid #00336B;vertical-align: middle;" align="center"><span style="text-transform:uppercase;" t-field="p.skema_sertifikasi.level"/></td>
+												<td style="padding: 5px 10px;border: 1px solid #00336B;vertical-align: middle;" align="center">
+													<span style="text-transform:uppercase;">
+														<t t-if="p.state=='competent'">K</t>
+														<t t-elif="p.state=='not_competent'">BK</t>
+														<t t-else="">
+															<span t-field="p.state"/>
+														</t>
+													</span>
+												</td>
+												<t t-set="no" t-value="no+1"/>
+											</tr>
+										</t>
+										<t t-if="o.metode_uji.code!='WCR'">
+											<tr t-foreach="chunk" t-as="p">
+												<td style="padding: 5px 10px;border: 1px solid #00336B;vertical-align: middle;" align="center"><span t-esc="no"/></td>
+												<td style="padding: 5px 10px;border: 1px solid #00336B;vertical-align: middle;" align="center"><span style="text-transform:uppercase;" t-field="p.peserta_uji.nia"/></td>
+												<td style="padding: 5px 10px;border: 1px solid #00336B;vertical-align: middle;" align="left"><span style="text-transform:uppercase;" t-field="p.peserta_uji.name"/></td>
+												<td style="padding: 5px 10px;border: 1px solid #00336B;vertical-align: middle;" align="center"><span style="text-transform:uppercase;" t-field="p.peserta_uji.institusi.alias"/></td>
+												<td style="padding: 5px 10px;border: 1px solid #00336B;vertical-align: middle;" align="center"><span style="text-transform:uppercase;" t-field="p.peserta_uji.nik"/></td>
+												<td style="padding: 5px 10px;border: 1px solid #00336B;vertical-align: middle;" align="center"><span style="text-transform:uppercase;" t-field="p.skema_sertifikasi.level"/></td>
+												<td style="padding: 5px 10px;border: 1px solid #00336B;vertical-align: middle;" align="center">
+													<span style="text-transform:uppercase;">
+														<t t-if="p.state=='competent'">K</t>
+														<t t-elif="p.state=='not_competent'">BK</t>
+														<t t-else="">
+															<span t-field="p.state"/>
+														</t>
+													</span>
+												</td>
+												<td style="padding: 5px 10px;border: 1px solid #00336B;vertical-align: middle;" align="center"><span style="text-transform:uppercase;" t-field="p.score"/></td>
+												<t t-set="no" t-value="no+1"/>
+											</tr>
+										</t>
+									</tbody>
+								</table>
+
+								<t t-if="total==i">
+									<table border="0" width="100%" style="border-collapse: collapse;margin-top: 10px;font-size:12px;">
+										<thead>
+											<tr>
+												<td style="padding: 5px 10px;vertical-align: middle; width: 30%;font-size:12px;" align="center"><strong>DISIAPKAN OLEH:</strong></td>
+												<td style="padding: 5px 10px;vertical-align: middle; width: 35%;font-size:12px;" align="center"><strong>DIPERIKSA OLEH:</strong></td>
+												<td style="padding: 5px 10px;vertical-align: middle; width: 35%;font-size:12px;" align="center"><strong>DISETUJUI OLEH:</strong></td>
+											</tr>
+										</thead>
+										<tbody>
+											<tr>
+												<td style="height: 70px;"/>
+												<td style="height: 70px;"/>
+												<td style="height: 70px;"/>
+											</tr>
+											<tr>
+												<td style="padding: 5px 10px;vertical-align: middle;" align="center"><strong><span style="text-transform:uppercase;" t-esc="user.name"/></strong></td>
+												<td style="padding: 5px 10px;vertical-align: middle;" align="center"><strong>SUKRISTIYANTI</strong></td>
+												<td style="padding: 5px 10px;vertical-align: middle;" align="center"><strong>MARCUS S. RAHARDJO</strong></td>
+											</tr>
+										</tbody>
+									</table><br/><br/>
+									<!-- <div class="pagebreak"> </div> -->
+									<table border="0" width="100%" style="border-collapse: collapse;margin-top: 10px;font-size:12px;">
+										<thead>
+											<tr>
+												<td colspan="3" style="padding: 5px 10px;"><strong><span>Jakarta,</span>
+													<span t-esc="context_timestamp(datetime.datetime.now()).strftime('%d-%m-%Y')"/></strong>
+													<!-- <span t-esc="formatLang(datetime.datetime.now().strftime('%d %B %Y'),date=True)"/></strong> -->
+													<br/><br/>
+													<t t-if="o.state!='all'">
+														<strong><span style="font-size:14px;">KOMITE SERTIFIKASI</span><br/><br/></strong>
+													</t>
+													<t t-if="o.state=='all'">
+														<strong><span style="font-size:14px;">ASESOR SERTIFIKASI</span><br/><br/></strong>
+													</t>
+												</td>
+											</tr>
+											<tr>
+												<td style="padding: 5px 10px;border: 1px solid #00336B;vertical-align: middle; width: 5%;font-size:12px;" align="center"><strong>NO</strong></td>
+												<td style="padding: 5px 10px;border: 1px solid #00336B;vertical-align: middle; width: 25%;font-size:12px;" align="center"><strong>NAMA</strong></td>
+												<td style="padding: 5px 10px;border: 1px solid #00336B;vertical-align: middle; width: 20%;font-size:12px;" align="center"><strong>TANDA TANGAN</strong></td>
+											</tr>
+										</thead>
+										<tbody>
+										<t t-if="o.metode_uji.code!='WCR'">
+											<t t-if="o.state!='all'">
+												<tr>
+													<td style="height: 60px;padding: 5px 10px;border: 1px solid #00336B;vertical-align: middle;" align="center">1</td>
+													<td style="height: 60px;padding: 5px 10px;border: 1px solid #00336B;vertical-align: middle;" align="left">Rico Budidarmo</td>
+													<td style="height: 60px;padding: 5px 10px;border: 1px solid #00336B;vertical-align: middle;" align="center"/>
+												</tr>
+												<tr>
+													<td style="height: 60px;padding: 5px 10px;border: 1px solid #00336B;vertical-align: middle;" align="center">2</td>
+													<td style="height: 60px;padding: 5px 10px;border: 1px solid #00336B;vertical-align: middle;" align="left">I Nyoman Samkara</td>
+													<td style="height: 60px;padding: 5px 10px;border: 1px solid #00336B;vertical-align: middle;" align="center"/>
+												</tr>
+												<tr>
+													<td style="height: 60px;padding: 5px 10px;border: 1px solid #00336B;vertical-align: middle;" align="center">3</td>
+													<td style="height: 60px;padding: 5px 10px;border: 1px solid #00336B;vertical-align: middle;" align="left">Susy Liestiowaty</td>
+													<td style="height: 60px;padding: 5px 10px;border: 1px solid #00336B;vertical-align: middle;" align="center"/>
+												</tr>
+											</t>
+											<t t-if="o.state=='all'">
+												<tr>
+													<td style="height: 80px;padding: 5px 10px;border: 1px solid #00336B;vertical-align: middle;" align="center"><span>1</span></td>
+													<td style="height: 80px;padding: 5px 10px;border: 1px solid #00336B;vertical-align: middle;" align="left"><span t-field="o.asesor1.name"/></td>
+													<td style="height: 80px;padding: 5px 10px;border: 1px solid #00336B;vertical-align: middle;" align="center"/>
+												</tr>
+												<tr t-if="o.asesor2">
+													<td style="height: 80px;padding: 5px 10px;border: 1px solid #00336B;vertical-align: middle;" align="center"><span>2</span></td>
+													<td style="height: 80px;padding: 5px 10px;border: 1px solid #00336B;vertical-align: middle;" align="left"><span t-field="o.asesor2.name"/></td>
+													<td style="height: 80px;padding: 5px 10px;border: 1px solid #00336B;vertical-align: middle;" align="center"/>
+												</tr>
+											</t>
+										</t>
+										</tbody>
+									</table>
+								</t>
+								<t t-if="total!=i">
+									<div class="pagebreak"> </div>
+								</t>
+								<t t-set="i" t-value="i+1"/>
+							</t>
+				        </div>
+					</t>
+				</t>
+		    </t>
+		</t>
+	</template>
+</odoo>

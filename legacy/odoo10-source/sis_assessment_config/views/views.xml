@@ -1,0 +1,206 @@
+<odoo>
+    <data>
+        <!-- ### Membuat Tampilan Tree/List Assessment Konfigurasi Tanda Tangan### -->
+        <record model="ir.ui.view" id="sis_assessment_config_sign_tree_view">
+            <field name="name">sis_assessment_config.sign.tree</field>
+            <field name="model">sis.assessment.config.sign</field>
+            <field name="arch" type="xml">
+                <tree string="Konfigurasi  Tanda Tangan">
+                    <field name="asessment_purpose_id"/>
+                    <field name="bidang_uji_id"/>
+                    <field name="skema_sertifikasi_id"/>
+                    <field name="signature_options"/>
+                    <field name="write_date"/>
+                    <field name="write_uid"/>
+                </tree>
+            </field>
+        </record>
+
+        <!-- ### Membuat Tampilan Form Assessment Konfigurasi Tanda Tangan### -->
+        <record model="ir.ui.view" id="sis_assessment_config_sign_form_view">
+            <field name="name">sis.assessment.config.sign.form</field>
+            <field name="model">sis.assessment.config.sign</field>
+            <field name="arch" type="xml">
+                <form string="Konfigurasi Tanda Tangan">
+                    <sheet>
+                        <div class="oe_button_box" name="button_box">
+                            <button name="toggle_active" type="object" class="oe_stat_button" icon="fa-archive">
+                                <field name="active" widget="boolean_button" options='{"terminology": "archive"}'/>
+                            </button>
+                        </div>
+                        <group>
+                            <group>
+                                <field name="asessment_purpose_id" options='{"no_create": True, "no_open": True}'/>
+                                <field name="bidang_uji_id" options='{"no_create": True, "no_open": True}'/>
+                                <field name="skema_sertifikasi_id" options='{"no_create": True, "no_open": True}'/>
+                            </group>
+                            <group>
+                                <field name="signature_options"/>
+                                <field name="notes"/>
+                            </group>
+                        </group>
+                        <group>
+                            <group>
+                                <field name="create_date" attrs="{'readonly':True}"/>
+                                <field name="create_uid" attrs="{'readonly':True}"/>
+                            </group>
+                            <group>
+                                <field name="write_date" attrs="{'readonly':True}"/>
+                                <field name="write_uid" attrs="{'readonly':True}"/>
+
+                            </group>
+                        </group>
+                    </sheet>
+                    <div class="oe_chatter">
+                        <field name="message_follower_ids" widget="mail_followers" groups="base.group_user"/>
+                        <field name="message_ids" widget="mail_thread"/>
+                    </div>
+                </form>
+            </field>
+        </record>
+
+
+        <!-- Membuat tampilan search Assessment Konfigurasi Tanda Tangan-->
+        <record model="ir.ui.view" id="sis_assessment_config_sign_search_view">
+            <field name="name">sis.assessment.config.sign.search</field>
+            <field name="model">sis.assessment.config.sign</field>
+            <field name="arch" type="xml">
+                <search>
+                    <field name="bidang_uji_id"/>
+                    <field name="skema_sertifikasi_id"/>
+                    <filter name="is_active" string="Aktif" domain="[('active','=',True)]"/>
+                    <filter name="is_inactive" string="Inaktif" domain="[('active','=',False)]"/>
+                    <filter name="is_wet" string="Ttd Basah" domain="[('signature_options','=','wet')]"/>
+                    <filter name="is_electronic" string="Ttd Elektronik"
+                            domain="[('signature_options','=','digital')]"/>
+                    <group string="Dikelompokkan:">
+                        <filter name="by_bidang_uji" string="Bidang Uji" context="{'group_by':'bidang_uji_id'}"/>
+                        <filter name="by_skema_sertifikasi" string="Skema Sertifikasi"
+                                context="{'group_by':'skema_sertifikasi_id'}"/>
+                        <filter name="by_sign_options" string="Opsi Tanda Tangan"
+                                context="{'group_by':'signature_options'}"/>
+                    </group>
+                </search>
+            </field>
+        </record>
+
+        <!-- ### Membuat Action/Event Object  Konfigurasi Tanda Tangan ### -->
+        <record model="ir.actions.act_window" id="sis_assessment_config_sign_list_action">
+            <field name="name">Konfigurasi Tanda Tangan</field>
+            <field name="res_model">sis.assessment.config.sign</field>
+            <field name="view_type">form</field>
+            <field name="view_mode">tree,form</field>
+            <field name="context">{"search_default_is_active":True}</field>
+            <field name="search_view_id" ref="sis_assessment_config_sign_search_view"/>
+            <field name="help" type="html">
+                <p class="oe_view_nocontent_create">Create Konfigurasi Tanda Tangan</p>
+            </field>
+        </record>
+
+
+        <!-- ### Membuat Tampilan Tree/List Assessment Konfigurasi Maks Hari ### -->
+        <record model="ir.ui.view" id="sis_assessment_config_max_day_tree_view">
+            <field name="name">sis_assessment_config.max_day.tree</field>
+            <field name="model">sis.assessment.config.max_day</field>
+            <field name="arch" type="xml">
+                <tree string="Konfigurasi Maksimal Hari">
+                    <field name="asessment_purpose_id"/>
+                    <field name="bidang_uji_id"/>
+                    <field name="skema_sertifikasi_id"/>
+                    <field name="days_options"/>
+                    <field name="write_date"/>
+                    <field name="write_uid"/>
+                </tree>
+            </field>
+        </record>
+
+        <!-- ### Membuat Tampilan Form Assessment Konfigurasi Maks Hari ### -->
+        <record model="ir.ui.view" id="sis_assessment_config_max_day_form_view">
+            <field name="name">sis_assessment_config.max_day.form</field>
+            <field name="model">sis.assessment.config.max_day</field>
+            <field name="arch" type="xml">
+                <form string="Konfigurasi Maksimal Hari">
+                    <sheet>
+                        <div class="oe_button_box" name="button_box">
+                            <button name="toggle_active" type="object" class="oe_stat_button" icon="fa-archive">
+                                <field name="active" widget="boolean_button" options='{"terminology": "archive"}'/>
+                            </button>
+                        </div>
+                        <group>
+                            <group>
+                                <field name="asessment_purpose_id" options='{"no_create": True, "no_open": True}'/>
+                                <field name="bidang_uji_id" options='{"no_create": True, "no_open": True}'/>
+                                <field name="skema_sertifikasi_id" options='{"no_create": True, "no_open": True}'/>
+                            </group>
+                            <group>
+                                <field name="days_options"/>
+                                <field name="max_days" widget="integer"/>
+                            </group>
+                        </group>
+                        <group>
+                            <group>
+                                <field name="create_date" attrs="{'readonly':True}"/>
+                                <field name="create_uid" attrs="{'readonly':True}"/>
+                            </group>
+                            <group>
+                                <field name="write_date" attrs="{'readonly':True}"/>
+                                <field name="write_uid" attrs="{'readonly':True}"/>
+
+                            </group>
+                        </group>
+                    </sheet>
+                    <div class="oe_chatter">
+                        <field name="message_follower_ids" widget="mail_followers" groups="base.group_user"/>
+                        <field name="message_ids" widget="mail_thread"/>
+                    </div>
+                </form>
+            </field>
+        </record>
+
+        <!-- Membuat tampilan search Assessment Konfigurasi Maksimal Hari-->
+        <record model="ir.ui.view" id="sis_assessment_config_max_day_search_view">
+            <field name="name">sis.assessment.config.max_day.search</field>
+            <field name="model">sis.assessment.config.max_day</field>
+            <field name="arch" type="xml">
+                <search>
+                    <field name="bidang_uji_id"/>
+                    <field name="skema_sertifikasi_id"/>
+                    <filter name="is_active" string="Aktif" domain="[('active','=',True)]"/>
+                    <filter name="is_inactive" string="Inaktif" domain="[('active','=',False)]"/>
+                    <filter name="is_register" string="Permohonan" domain="[('days_options','=','register')]"/>
+                    <filter name="is_cancel" string="Pembatalan"
+                            domain="[('days_options','=','cancel')]"/>
+                    <group string="Dikelompokkan:">
+                        <filter name="by_bidang_uji" string="Bidang Uji" context="{'group_by':'bidang_uji_id'}"/>
+                        <filter name="by_skema_sertifikasi" string="Skema Sertifikasi"
+                                context="{'group_by':'skema_sertifikasi_id'}"/>
+                        <filter name="by_days_options" string="Batas Waktu"
+                                context="{'group_by':'days_options'}"/>
+                    </group>
+                </search>
+            </field>
+        </record>
+
+        <!-- ### Membuat Action/Event Object  Konfigurasi Maks Hari ### -->
+        <record model="ir.actions.act_window" id="sis_assessment_config_max_day_list_action">
+            <field name="name">Konfigurasi Maksimal Hari</field>
+            <field name="res_model">sis.assessment.config.max_day</field>
+            <field name="view_type">form</field>
+            <field name="view_mode">tree,form</field>
+            <field name="context">{"search_default_is_active":True}</field>
+            <field name="search_view_id" ref="sis_assessment_config_max_day_search_view"/>
+            <field name="help" type="html">
+                <p class="oe_view_nocontent_create">Create Konfigurasi Maksimal Hari</p>
+            </field>
+        </record>
+
+        <!-- actions -->
+        <menuitem id="assessment_config_menu" name="Konfigurasi" parent="sis_assessment.main_assessment_sis_menu"/>
+        <menuitem id="assessment_config_sign" name="Tanda Tangan" parent="sis_assessment_config.assessment_config_menu"
+                  action="sis_assessment_config_sign_list_action"/>
+        <menuitem id="assessment_config_max_day" name="Maksimal Hari"
+                  parent="sis_assessment_config.assessment_config_menu"
+                  action="sis_assessment_config_max_day_list_action"/>
+
+    </data>
+</odoo>

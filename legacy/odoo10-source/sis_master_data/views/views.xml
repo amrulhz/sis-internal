@@ -1,0 +1,1380 @@
+<odoo>
+  <data>
+    <!-- Membuat tampilan halaman daftar bidang uji -->
+    <record model="ir.ui.view" id="sis_bidang_uji_list_view">
+      <field name="name">sis.md.bidang_uji.list</field>
+      <field name="model">sis.md.bidang_uji</field>
+      <field name="arch" type="xml">
+        <tree>
+          <field name="sequence" widget="handle"/>
+          <field name="code"/>
+          <field name="name"/>
+          <field name="active"/>
+        </tree>
+      </field>
+    </record>
+    <!-- Membuat tampilan halaman daftar kualifikasi kkni -->
+    <record model="ir.ui.view" id="sis_kualifikasi_kkni_list_view">
+      <field name="name">sis.md.kualifikasi_kkni.list</field>
+      <field name="model">sis.md.kualifikasi_kkni</field>
+      <field name="arch" type="xml">
+        <tree>
+          <field name="code"/>
+          <field name="name"/>
+          <field name="active"/>
+        </tree>
+      </field>
+    </record>
+    <!-- Membuat tampilan halaman daftar metode uji -->
+    <record model="ir.ui.view" id="sis_metode_uji_list_view">
+      <field name="name">sis.md.metode_uji.list</field>
+      <field name="model">sis.md.metode_uji</field>
+      <field name="arch" type="xml">
+        <tree>
+          <field name="code"/>
+          <field name="name"/>
+          <field name="active"/>
+        </tree>
+      </field>
+    </record>
+    <!-- Membuat tampilan halaman daftar tipe institusi -->
+    <record model="ir.ui.view" id="sis_tipe_institusi_list_view">
+      <field name="name">sis.md.tipe_institusi.list</field>
+      <field name="model">sis.md.tipe_institusi</field>
+      <field name="arch" type="xml">
+        <tree>
+          <field name="code"/>
+          <field name="name"/>
+          <field name="active"/>
+        </tree>
+      </field>
+    </record>
+    <!-- Membuat tampilan halaman daftar tipe peserta uji(asesi) -->
+    <record model="ir.ui.view" id="sis_tipe_asesi_list_view">
+      <field name="name">sis.md.tipe_asesi.list</field>
+      <field name="model">sis.md.tipe_asesi</field>
+      <field name="arch" type="xml">
+        <tree>
+          <field name="code"/>
+          <field name="name"/>
+          <field name="active"/>
+        </tree>
+      </field>
+    </record>
+    <!-- Membuat tampilan halaman daftar tipe syarat sertifikasi -->
+    <record model="ir.ui.view" id="sis_tipe_syarat_sertifikasi_view">
+      <field name="name">sis.md.tipe_syarat_sertifikasi.list</field>
+      <field name="model">sis.md.tipe_syarat_sertifikasi</field>
+      <field name="arch" type="xml">
+        <tree>
+          <field name="code"/>
+          <field name="name"/>
+          <field name="active"/>
+        </tree>
+      </field>
+    </record>
+    <!-- Membuat tampilan halaman daftar skema sertifikasi -->
+    <record model="ir.ui.view" id="sis_skema_sertifikasi_list_view">
+      <field name="name">sis.md.skema_sertifikasi.list</field>
+      <field name="model">sis.md.skema_sertifikasi</field>
+      <field name="arch" type="xml">
+        <tree>
+          <field name="bidang_uji"/>
+          <field name="level"/>
+          <field name="priority"/>       
+          <field name="no_schema"/>
+          <field name="active"/>
+        </tree>
+      </field>
+    </record>
+    <!-- Membuat tampilan halaman daftar status pembayaran -->
+    <record model="ir.ui.view" id="sis_status_pembayaran_list_view">
+      <field name="name">sis.md.status_pembayaran.list</field>
+      <field name="model">sis.md.status_pembayaran</field>
+      <field name="arch" type="xml">
+        <tree>
+          <field name="code"/>
+          <field name="name"/>
+          <field name="active"/>
+        </tree>
+      </field>
+    </record>
+    <!-- Membuat tampilan halaman daftar negara -->
+    <record model="ir.ui.view" id="sis_negara_list_view">
+      <field name="name">sis.md.negara.list</field>
+      <field name="model">sis.md.negara</field>
+      <field name="arch" type="xml">
+        <tree>
+          <field name="code"/>
+          <field name="name"/>
+          <field name="active"/>
+        </tree>
+      </field>
+    </record>
+    <!-- Membuat tampilan halaman daftar provinsi -->
+    <record model="ir.ui.view" id="sis_provinsi_list_view">
+      <field name="name">sis.md.provinsi.list</field>
+      <field name="model">sis.md.provinsi</field>
+      <field name="arch" type="xml">
+        <tree>
+          <field name="code"/>
+          <field name="name"/>
+          <field name="negara"/>
+          <field name="active"/>
+        </tree>
+      </field>
+    </record>
+    <!-- Membuat tampilan halaman daftar kota -->
+    <record model="ir.ui.view" id="sis_kota_list_view">
+      <field name="name">sis.md.kota.list</field>
+      <field name="model">sis.md.kota</field>
+      <field name="arch" type="xml">
+        <tree>
+          <field name="code"/>
+          <field name="name"/>
+          <field name="provinsi"/>
+          <field name="active"/>
+        </tree>
+      </field>
+    </record>
+    <!-- Membuat tampilan halaman daftar faq -->
+    <record model="ir.ui.view" id="sis_faq_list_view">
+      <field name="name">sis.md.faq.list</field>
+      <field name="model">sis.md.faq</field>
+      <field name="arch" type="xml">
+        <tree>
+          <field name="title"/>
+          <field name="type"/>
+          <field name="detail"/>
+        </tree>
+      </field>
+    </record> 
+    <!-- Membuat tampilan halaman daftar toc -->
+    <record model="ir.ui.view" id="sis_kota_toc_view">
+      <field name="name">sis.md.toc.list</field>
+      <field name="model">sis.md.toc</field>
+      <field name="arch" type="xml">
+        <tree>
+          <field name="title"/>
+          <field name="detail"/>
+        </tree>
+      </field>
+    </record>
+    <!-- Membuat tampilan halaman daftar interview review options -->
+    <record model="ir.ui.view" id="sis_md_interview_review_view">
+      <field name="name">sis.md.interview.review.list</field>
+      <field name="model">sis.md.interview.review</field>
+      <field name="arch" type="xml">
+        <tree>
+          <field name="title"/>
+          <field name="active"/>
+        </tree>
+      </field>
+    </record>
+    <!-- Membuat tampilan halaman daftar portfolio category -->
+    <record model="ir.ui.view" id="sis_md_portfolio_category_view">
+      <field name="name">sis.md.portfolio.category.list</field>
+      <field name="model">sis.md.portfolio.category</field>
+      <field name="arch" type="xml">
+        <tree>
+          <field name="name"/>
+          <field name="active"/>
+        </tree>
+      </field>
+    </record>
+    <!-- Membuat tampilan halaman daftar interview tuk options -->
+    <record model="ir.ui.view" id="sis_md_interview_tuk_view">
+      <field name="name">sis.md.interview.tuk.list</field>
+      <field name="model">sis.md.interview.tuk</field>
+      <field name="arch" type="xml">
+        <tree>
+          <field name="title"/>
+          <field name="active"/>
+        </tree>
+      </field>
+    </record>
+    <!-- Membuat tampilan halaman daftar ebook -->
+    <record model="ir.ui.view" id="sis_md_ebook_view">
+      <field name="name">sis.md.ebook.list</field>
+      <field name="model">sis.md.ebook</field>
+      <field name="arch" type="xml">
+        <tree>
+          <field name="title"/>
+          <field name="price"/>
+          <field name="link_url"/>
+          <field name="image" widget="image"/>
+          <field name="active"/>
+        </tree>
+      </field>
+    </record>
+    <!-- Membuat tampilan halaman daftar gelar profesi -->
+    <record model="ir.ui.view" id="sis_gelar_profesi_list_view">
+      <field name="name">sis.md.gelar_profesi.list</field>
+      <field name="model">sis.md.gelar_profesi</field>
+      <field name="arch" type="xml">
+        <tree>
+          <field name="title"/>
+          <field name="type"/>
+          <field name="description"/>
+        </tree>
+      </field>
+    </record>
+    <!-- Membuat tampilan halaman daftar tata tertib -->
+    <record model="ir.ui.view" id="sis_tata_tertib_list_view">
+      <field name="name">sis.md.tata_tertib.list</field>
+      <field name="model">sis.md.tata_tertib</field>
+      <field name="arch" type="xml">
+        <tree>
+          <field name="metode_uji"/>
+          <field name="description"/>
+        </tree>
+      </field>
+    </record>
+    <!-- Membuat tampilan halaman daftar weekday -->
+    <record model="ir.ui.view" id="sis_weekday_list_view">
+      <field name="name">sis.md.weekday.list</field>
+      <field name="model">sis.md.weekday</field>
+      <field name="arch" type="xml">
+        <tree>
+          <field name="title"/>
+          <field name="value"/>
+        </tree>
+      </field>
+    </record>
+    <!-- Membuat tampilan halaman daftar license -->
+    <record model="ir.ui.view" id="sis_md_license_list_view">
+      <field name="name">sis.md.license.list</field>
+      <field name="model">sis.md.license</field>
+      <field name="arch" type="xml">
+        <tree>
+          <field name="schema"/>
+          <field name="metode_uji"/>
+          <field name="license_date"/>
+          <field name="expiration_date"/>
+          <field name="no_sk_license"/>
+          <field name="state"/>
+        </tree>
+      </field>
+    </record>
+    <!-- Membuat tampilan halaman daftar persyaratan fast track -->
+    <record model="ir.ui.view" id="sis_md_persyaratan_fast_track_list_view">
+      <field name="name">sis.md.persyaratan_fast_track.list</field>
+      <field name="model">sis.md.persyaratan_fast_track</field>
+      <field name="arch" type="xml">
+        <tree>
+          <field name="schema"/>
+          <field name="jabatan"/>
+          <field name="min_nilai_aset"/>
+          <field name="max_nilai_aset"/>
+          <field name="active"/>
+        </tree>
+      </field>
+    </record>
+    <!-- Membuat tampilan halaman daftar jabatan -->
+    <record model="ir.ui.view" id="sis_md_jabatan_list_view">
+      <field name="name">sis.md.jabatan.list</field>
+      <field name="model">sis.md.jabatan</field>
+      <field name="arch" type="xml">
+        <tree>
+          <field name="code"/>
+          <field name="name"/>
+          <field name="active"/>
+        </tree>
+      </field>
+    </record>
+    <!-- Membuat tampilan halaman daftar general information -->
+    <record model="ir.ui.view" id="sis_md_general_info_list_view">
+      <field name="name">sis.md.general_info.list</field>
+      <field name="model">sis.md.general_info</field>
+      <field name="arch" type="xml">
+        <tree>
+          <field name="name"/>
+          <field name="video"/>
+          <field name="alamat"/>
+          <field name="kontak_sekretariat"/>
+          <field name="jadwal"/>
+        </tree>
+      </field>
+    </record>
+
+    <!-- Membuat tampilan form bidang uji -->
+    <record model="ir.ui.view" id="sis_bidang_uji_form_view">
+      <field name="name">sis.md.bidang_uji.form</field>
+      <field name="model">sis.md.bidang_uji</field>
+      <field name="arch" type="xml">
+        <form string="Bidang Uji">
+          <sheet>
+            <group>
+              <group>
+                <field name="code"/>
+                <field name="description"/>
+              </group>
+              <group>
+                <field name="name"/>
+                <field name="syariah"/>
+                <field name="convensional"/>
+                <field name="active"/>
+              </group>
+            </group>
+          </sheet>
+          <div class="oe_chatter">
+            <field name="message_follower_ids" widget="mail_followers" groups="base.group_user"/>
+            <field name="message_ids" widget="mail_thread"/>
+          </div>
+        </form>
+      </field>
+    </record>
+    <!-- Membuat tampilan form kualifikasi kkni -->
+    <record model="ir.ui.view" id="sis_kualifikasi_kkni_form_view">
+      <field name="name">sis.md.kualifikasi_kkni.form</field>
+      <field name="model">sis.md.kualifikasi_kkni</field>
+      <field name="arch" type="xml">
+        <form string="Kualifikasi KKNI">
+          <sheet>
+            <group>
+              <group>
+                <field name="code"/>
+              </group>
+              <group>
+                <field name="name"/>
+                <field name="active"/>
+              </group>
+            </group>
+          </sheet>
+          <div class="oe_chatter">
+            <field name="message_follower_ids" widget="mail_followers" groups="base.group_user"/>
+            <field name="message_ids" widget="mail_thread"/>
+          </div>
+        </form>
+      </field>
+    </record>
+    <!-- Membuat tampilan form metode uji -->
+    <record model="ir.ui.view" id="sis_metode_uji_form_view">
+      <field name="name">sis.md.metode_uji.form</field>
+      <field name="model">sis.md.metode_uji</field>
+      <field name="arch" type="xml">
+        <form string="Metode Uji">
+          <sheet>
+            <group>
+              <group>
+                <field name="code"/>
+              </group>
+              <group>
+                <field name="name"/>
+                <field name="active"/>
+              </group>
+            </group>
+          </sheet>
+          <div class="oe_chatter">
+            <field name="message_follower_ids" widget="mail_followers" groups="base.group_user"/>
+            <field name="message_ids" widget="mail_thread"/>
+          </div>
+        </form>
+      </field>
+    </record>
+    <!-- Membuat tampilan form skema sertifikasi -->
+    <record model="ir.ui.view" id="sis_skema_sertifikasi_form_view">
+      <field name="name">sis.md.skema_sertifikasi.form</field>
+      <field name="model">sis.md.skema_sertifikasi</field>
+      <field name="arch" type="xml">
+        <form string="Skema Sertifikasi">
+          <sheet>
+            <div class="oe_button_box" name="button_box">
+              <button name="toggle_active" type="object" class="oe_stat_button" icon="fa-archive">
+                <field name="active" widget="boolean_button" options='{"terminology": "archive"}'/>
+              </button>
+            </div>
+            <group>
+              <group>
+                <field name="bidang_uji"/>
+                <field name="kualifikasi_kkni"/>
+                <field name="no_schema"/>
+                <field name="code"/>
+                <field name="is_fast_track"/>
+                <field name="mapa1"/>
+                <field name="mapa2"/>
+              </group>
+              <group>
+                <field name="name" invisible="1"/>
+                <field name="level"/>
+                <field name="code_field"/>
+                <field name="priority"/>
+                <field name="bidang_uji_code"/>
+                <field name="standard_type"/>
+                <field name="syariah"/>
+                <field name="convensional"/>
+              </group>
+            </group>
+            <notebook>
+              <page string="Biaya Uji">
+                <field name="biaya_uji" context="{'skema_sertifikasi': active_id}">
+                  <tree>
+                    <field name="id_schema" invisible="1"/>
+                    <field name="tujuan_asesmen"/>
+                    <field name="metode_uji"/>
+                    <field name="tipe_asesi"/>
+                    <field name="tipe_biaya"/>
+                    <field name="state"/>
+                    <field name="currency_id" invisible="1"/>
+                    <field name="price" widget="monetary" options="{'currency_field': 'currency_id'}"/>
+                  </tree>
+                  <form>
+                    <header>
+                      <button name="action_approved" type="object" string="Setuju" states="draft" groups="sis_master_data.group_staff_finance" class="btn-primary"/>
+                      <field name="state" widget="statusbar" statusbar_visible="draft,approved"/>
+                  </header>
+                    <group>
+                      <group>
+                        <field name="id_schema" invisible="1"/>
+                        <field name="tujuan_asesmen"/>
+                        <field name="metode_uji"/>
+                        <field name="currency_id" invisible="1"/>
+                        <field name="price" widget="monetary" options="{'currency_field': 'currency_id'}"/>
+                        <field name="state" readonly="1" />
+                      </group>
+                      <group>
+                        <field name="tipe_asesi"/>
+                        <field name="tipe_biaya"/>
+                        <field name="hari" widget="many2many_tags" options="{'no_create_edit':'1'}"/>
+                        <field name="active"/>
+                      </group>
+                    </group>
+                  </form>
+                </field>
+              </page>
+              <page string="Persyaratan">
+                <field name="syarat_sertifikasi">
+                  <tree>
+                    <field name="metode_uji"/>
+                    <field name="tipe_kegiatan"/>
+                    <field name="tipe_syarat_sertifikasi"/>
+                    <field name="name"/>
+                    <field name="classification"/>
+                  </tree>
+                  <form>
+                    <group>
+                      <group>
+                        <field name="tipe_kegiatan"/>
+                        <field name="tipe_syarat_sertifikasi"/>
+                        <field name="name"/>
+                      </group>
+                      <group>
+                        <field name="classification"/>
+                        <field name="metode_uji"/>
+                        <field name="active"/>
+                      </group>
+                    </group>
+                  </form>
+                </field>
+              </page>
+              <page string="Unit Kompetensi">
+                <field name="unit_kompetensi">
+                  <tree>
+                    <field name="code"/>
+                    <field name="id" readonly="1"/>
+                    <field name="title"/>
+                    <field name="question"/>
+                    <field name="active"/>
+                  </tree>
+                  <form>
+                    <group>
+                      <group>
+                        <field name="code"/>
+                        <field name="question"/>
+                      </group>
+                      <group>
+                        <field name="title"/>
+                        <field name="active"/>
+                      </group>
+                    </group>
+                    <notebook>
+                      <page string="Element">
+                        <field name="element_unit_kompetensi">
+                          <tree>
+                            <field name="name"/>
+                            <field name="criteria"/>
+                            <field name="active"/>
+                          </tree>
+                          <form>
+                            <group>
+                              <field name="name"/>
+                              <field name="criteria"/>
+                              <field name="active"/>
+                            </group>
+                          </form>
+                        </field>
+                      </page>
+                    </notebook>
+                  </form>
+                </field>
+              </page>
+              <page string="Masa Berlaku Sertifikat">
+                <field name="masa_berlaku_sertifikat">
+                  <tree>
+                    <field name="tipe_asesi"/>
+                    <field name="name"/>
+                  </tree>
+                  <form>
+                    <group>
+                      <field name="tipe_asesi"/>
+                      <field name="expiry"/>
+                      <field name="active"/>
+                    </group>
+                  </form>
+                </field>
+              </page>
+              <page string="Ekstra">
+                <field name="ekstra_sertifikasi">
+                  <tree>
+                    <field name="self_assesment_text"/>
+                    <field name="appeal_text"/>
+                    <field name="active"/>
+                  </tree>
+                  <form>
+                    <group>
+                      <field name="self_assesment_text"/>
+                      <field name="appeal_text"/>
+                      <field name="active"/>
+                    </group>
+                  </form>
+                </field>
+              </page>
+              <page string="Portfolio">
+                <field name="skema_portfolio">
+                  <tree>
+                    <field name="id_portfolio_category"/>
+                    <field name="name"/>
+                    <field name="is_show_option"/>
+                    <field name="active"/>
+                  </tree>
+                  <form>
+                    <group>
+                      <field name="id_portfolio_category"/>
+                      <field name="name" widget="html"/>
+                      <field name="is_show_option"/>
+                      <field name="active"/>
+                    </group>
+                  </form>
+                </field>
+              </page>
+              <page string="Pertanyaan Wawancara">
+                <field name="skema_assessment_interview_question">
+                  <tree>
+                    <field name="sequence" widget="handle"/>
+                    <field name="code"/>
+                    <field name="sector"/>
+                    <field name="name" widget="html"/>
+                    <field name="active"/>
+                  </tree>
+                  <form>
+                    <group>
+                      <field name="code"/>
+                      <field name="sector"/>
+                      <field name="name" widget="html"/>
+                      <field name="active"/>
+                    </group>
+                  </form>
+                </field>
+              </page>
+            </notebook>
+          </sheet>
+          <div class="oe_chatter">
+            <field name="message_follower_ids" widget="mail_followers" groups="base.group_user"/>
+            <field name="message_ids" widget="mail_thread"/>
+          </div>
+        </form>
+      </field>
+    </record>
+    <!-- Membuat tampilan form status pembayaran -->
+    <record model="ir.ui.view" id="sis_status_pembayaran_form_view">
+      <field name="name">sis.md.status_pembayaran.form</field>
+      <field name="model">sis.md.status_pembayaran</field>
+      <field name="arch" type="xml">
+        <form string="Status Pembayaran">
+          <sheet>
+            <group>
+              <group>
+                <field name="code"/>
+              </group>
+              <group>
+                <field name="name"/>
+                <field name="active"/>
+              </group>
+            </group>
+          </sheet>
+          <div class="oe_chatter">
+            <field name="message_follower_ids" widget="mail_followers" groups="base.group_user"/>
+            <field name="message_ids" widget="mail_thread"/>
+          </div>
+        </form>
+      </field>
+    </record>
+    <!-- Membuat tampilan form tipe institusi -->
+    <record model="ir.ui.view" id="sis_tipe_institusi_form_view">
+      <field name="name">sis.md.tipe_institusi.form</field>
+      <field name="model">sis.md.tipe_institusi</field>
+      <field name="arch" type="xml">
+        <form string="Tipe Institusi">
+          <sheet>
+            <group>
+              <group>
+                <field name="code"/>
+                <field name="active"/>
+              </group>
+              <group>
+                <field name="name"/>
+              </group>
+            </group>
+          </sheet>
+          <div class="oe_chatter">
+            <field name="message_follower_ids" widget="mail_followers" groups="base.group_user"/>
+            <field name="message_ids" widget="mail_thread"/>
+          </div>
+        </form>
+      </field>
+    </record>
+    <!-- Membuat tampilan form tipe peserta uji(asesi) -->
+    <record model="ir.ui.view" id="sis_tipe_asesi_form_view">
+      <field name="name">sis.md.tipe_asesi.form</field>
+      <field name="model">sis.md.tipe_asesi</field>
+      <field name="arch" type="xml">
+        <form string="Tipe Peserta Uji">
+          <sheet>
+            <group>
+              <group>
+                <field name="code"/>
+              </group>
+              <group>
+                <field name="name"/>
+                <field name="active"/>
+              </group>
+            </group>
+          </sheet>
+          <div class="oe_chatter">
+            <field name="message_follower_ids" widget="mail_followers" groups="base.group_user"/>
+            <field name="message_ids" widget="mail_thread"/>
+          </div>
+        </form>
+      </field>
+    </record>
+    <!-- Membuat tampilan form tipe syarat sertifikasi -->
+    <record model="ir.ui.view" id="sis_tipe_sertifikasi_form_view">
+      <field name="name">sis.md.tipe_syarat_sertifikasi.form</field>
+      <field name="model">sis.md.tipe_syarat_sertifikasi</field>
+      <field name="arch" type="xml">
+        <form string="Tipe Syarat Sertifikasi">
+          <sheet>
+            <group>
+              <group>
+                <field name="code"/>
+              </group>
+              <group>
+                <field name="name"/>
+                <field name="active"/>
+              </group>
+            </group>
+          </sheet>
+          <div class="oe_chatter">
+            <field name="message_follower_ids" widget="mail_followers" groups="base.group_user"/>
+            <field name="message_ids" widget="mail_thread"/>
+          </div>
+        </form>
+      </field>
+    </record>
+    <!-- Membuat tampilan form negara -->
+    <record model="ir.ui.view" id="sis_negara_form_view">
+      <field name="name">sis.md.negara.form</field>
+      <field name="model">sis.md.negara</field>
+      <field name="arch" type="xml">
+        <form string="Negara">
+          <sheet>
+            <group>
+              <group>
+                <field name="code"/>
+              </group>
+              <group>
+                <field name="name"/>
+                <field name="active"/>
+              </group>
+            </group>
+          </sheet>
+          <div class="oe_chatter">
+            <field name="message_follower_ids" widget="mail_followers" groups="base.group_user"/>
+            <field name="message_ids" widget="mail_thread"/>
+          </div>
+        </form>
+      </field>
+    </record>
+    <!-- Membuat tampilan form provinsi -->
+    <record model="ir.ui.view" id="sis_provinsi_form_view">
+      <field name="name">sis.md.provinsi.form</field>
+      <field name="model">sis.md.provinsi</field>
+      <field name="arch" type="xml">
+        <form string="Provinsi">
+          <sheet>
+            <group>
+              <group>
+                <field name="negara"/>
+                <field name="code"/>
+              </group>
+              <group>
+                <field name="name"/>
+                <field name="active"/>
+              </group>
+            </group>
+          </sheet>
+          <div class="oe_chatter">
+            <field name="message_follower_ids" widget="mail_followers" groups="base.group_user"/>
+            <field name="message_ids" widget="mail_thread"/>
+          </div>
+        </form>
+      </field>
+    </record>
+    <!-- Membuat tampilan form kota -->
+    <record model="ir.ui.view" id="sis_kota_form_view">
+      <field name="name">sis.md.kota.form</field>
+      <field name="model">sis.md.kota</field>
+      <field name="arch" type="xml">
+        <form string="Kota/Kabupaten">
+          <sheet>
+            <group>
+              <group>
+                <field name="provinsi"/>
+                <field name="code"/>
+              </group>
+              <group>
+                <field name="name"/>
+                <field name="active"/>
+              </group>
+            </group>
+          </sheet>
+          <div class="oe_chatter">
+            <field name="message_follower_ids" widget="mail_followers" groups="base.group_user"/>
+            <field name="message_ids" widget="mail_thread"/>
+          </div>
+        </form>
+      </field>
+    </record>
+    <!-- Membuat tampilan form faq -->
+    <record model="ir.ui.view" id="sis_faq_form_view">
+      <field name="name">sis.md.faq.form</field>
+      <field name="model">sis.md.faq</field>
+      <field name="arch" type="xml">
+        <form string="Frequently Asked Questions">
+          <sheet>
+            <group>
+              <field name="title"/>
+              <field name="type"/>
+              <field name="detail"/>
+            </group>
+          </sheet>
+          <div class="oe_chatter">
+            <field name="message_follower_ids" widget="mail_followers" groups="base.group_user"/>
+            <field name="message_ids" widget="mail_thread"/>
+          </div>
+        </form>
+      </field>
+    </record>
+    <!-- Membuat tampilan form toc -->
+    <record model="ir.ui.view" id="sis_toc_form_view">
+      <field name="name">sis.md.toc.form</field>
+      <field name="model">sis.md.toc</field>
+      <field name="arch" type="xml">
+        <form string="Terms and Conditions">
+          <sheet>
+            <group>
+              <field name="title"/>
+              <field name="detail"/>
+            </group>
+          </sheet>
+          <div class="oe_chatter">
+            <field name="message_follower_ids" widget="mail_followers" groups="base.group_user"/>
+            <field name="message_ids" widget="mail_thread"/>
+          </div>
+        </form>
+      </field>
+    </record>
+    <!-- Membuat tampilan form interview review options -->
+    <record model="ir.ui.view" id="sis_interview_review_form_view">
+      <field name="name">sis.md.interview.review.form</field>
+      <field name="model">sis.md.interview.review</field>
+      <field name="arch" type="xml">
+        <form string="Interview Review Options">
+          <sheet>
+            <group>
+              <field name="title"/>
+              <field name="active"/>
+            </group>
+          </sheet>
+          <div class="oe_chatter">
+            <field name="message_follower_ids" widget="mail_followers" groups="base.group_user"/>
+            <field name="message_ids" widget="mail_thread"/>
+          </div>
+        </form>
+      </field>
+    </record>
+    <!-- Membuat tampilan form portfolio category -->
+    <record model="ir.ui.view" id="sis_portfolio_category_form_view">
+      <field name="name">sis.md.portfolio.category.form</field>
+      <field name="model">sis.md.portfolio.category</field>
+      <field name="arch" type="xml">
+        <form string="Portfolio Category">
+          <sheet>
+            <group>
+              <field name="name"/>
+              <field name="active"/>
+            </group>
+          </sheet>
+          <div class="oe_chatter">
+            <field name="message_follower_ids" widget="mail_followers" groups="base.group_user"/>
+            <field name="message_ids" widget="mail_thread"/>
+          </div>
+        </form>
+      </field>
+    </record>
+    <!-- Membuat tampilan form interview review options -->
+    <record model="ir.ui.view" id="sis_interview_tuk_form_view">
+      <field name="name">sis.md.interview.tuk.form</field>
+      <field name="model">sis.md.interview.tuk</field>
+      <field name="arch" type="xml">
+        <form string="Interview TUK Options">
+          <sheet>
+            <group>
+              <field name="title"/>
+              <field name="active"/>
+            </group>
+          </sheet>
+          <div class="oe_chatter">
+            <field name="message_follower_ids" widget="mail_followers" groups="base.group_user"/>
+            <field name="message_ids" widget="mail_thread"/>
+          </div>
+        </form>
+      </field>
+    </record>
+    <!-- Membuat tampilan form ebook -->
+    <record model="ir.ui.view" id="sis_ebook_form_view">
+      <field name="name">sis.md.ebook.form</field>
+      <field name="model">sis.md.ebook</field>
+      <field name="arch" type="xml">
+        <form string="Ebook">
+          <sheet>
+            <group>
+              <field name="title"/>
+              <field name="image" widget="image"/>
+              <field name="price"/>
+              <field name="link_url"/>
+              <field name="desc"/>
+              <field name="active"/>
+            </group>
+          </sheet>
+          <div class="oe_chatter">
+            <field name="message_follower_ids" widget="mail_followers" groups="base.group_user"/>
+            <field name="message_ids" widget="mail_thread"/>
+          </div>
+        </form>
+      </field>
+    </record>
+    <!-- Membuat tampilan form gelar profesi -->
+    <record model="ir.ui.view" id="sis_gelar_profesi_form_view">
+      <field name="name">sis.md.gelar_profesi.form</field>
+      <field name="model">sis.md.gelar_profesi</field>
+      <field name="arch" type="xml">
+        <form string="Gelar Profesi">
+          <sheet>
+            <group>
+              <field name="title"/>
+              <field name="type"/>
+              <field name="description"/>
+              <field name="active"/>
+            </group>
+            <notebook>
+              <page string="Kode Gelar">
+                <field name="gelar_profesi_code">
+                  <tree>
+                    <field name="title"/>
+                    <field name="code"/>
+                    <field name="term"/>
+                    <field name="additional_term"/>
+                    <field name="description"/>
+                    <field name="active"/>
+                  </tree>
+                  <form>
+                    <group>
+                      <field name="title"/>
+                      <field name="code"/>
+                      <field name="term" widget="many2many_tags" options="{'no_create_edit':'1'}"/>
+                      <field name="additional_term"/>
+                      <field name="description"/>
+                      <field name="active"/>
+                    </group>
+                  </form>
+                </field>
+              </page>
+            </notebook>
+          </sheet>
+          <div class="oe_chatter">
+            <field name="message_follower_ids" widget="mail_followers" groups="base.group_user"/>
+            <field name="message_ids" widget="mail_thread"/>
+          </div>
+        </form>
+      </field>
+    </record>
+    <!-- Membuat tampilan form tata tertib -->
+    <record model="ir.ui.view" id="sis_tata_tertib_form_view">
+      <field name="name">sis.md.tata_tertib.form</field>
+      <field name="model">sis.md.tata_tertib</field>
+      <field name="arch" type="xml">
+        <form string="Tata Tertib">
+          <sheet>
+            <group>
+              <field name="title"/>
+              <field name="metode_uji"/>
+              <field name="description"/>
+              <field name="active"/>
+            </group>
+          </sheet>
+          <div class="oe_chatter">
+            <field name="message_follower_ids" widget="mail_followers" groups="base.group_user"/>
+            <field name="message_ids" widget="mail_thread"/>
+          </div>
+        </form>
+      </field>
+    </record>
+    <!-- Membuat tampilan form weekday -->
+    <record model="ir.ui.view" id="sis_weekday_form_view">
+      <field name="name">sis.md.weekday.form</field>
+      <field name="model">sis.md.weekday</field>
+      <field name="arch" type="xml">
+        <form string="Hari">
+          <sheet>
+            <group>
+              <field name="title"/>
+              <field name="value"/>
+              <field name="active"/>
+            </group>
+          </sheet>
+          <div class="oe_chatter">
+            <field name="message_follower_ids" widget="mail_followers" groups="base.group_user"/>
+            <field name="message_ids" widget="mail_thread"/>
+          </div>
+        </form>
+      </field>
+    </record>
+    <!-- Membuat tampilan form license -->
+    <record model="ir.ui.view" id="sis_md_license_form_view">
+      <field name="name">sis.md.license.form</field>
+      <field name="model">sis.md.license</field>
+      <field name="arch" type="xml">
+        <form string="Lisensi">
+          <sheet>
+            <group>
+              <field name="schema"/>
+              <field name="metode_uji"/>
+              <field name="license_date"/>
+              <field name="expiration_date"/>
+              <field name="no_sk_license"/>
+              <field name="state"/>
+              <field name="active"/>
+            </group>
+          </sheet>
+          <div class="oe_chatter">
+            <field name="message_follower_ids" widget="mail_followers" groups="base.group_user"/>
+            <field name="message_ids" widget="mail_thread"/>
+          </div>
+        </form>
+      </field>
+    </record>
+    <!-- Membuat tampilan form persyaratan fast track -->
+    <record model="ir.ui.view" id="sis_md_persyaratan_fast_track_form_view">
+      <field name="name">sis.md.persyaratan_fast_track.form</field>
+      <field name="model">sis.md.persyaratan_fast_track</field>
+      <field name="arch" type="xml">
+        <form string="Persyaratan Fast Track">
+          <sheet>
+            <group>
+              <field name="schema"/>
+              <field name="jabatan"/>
+              <field name="min_nilai_aset"/>
+              <field name="max_nilai_aset"/>
+              <field name="active"/>
+            </group>
+          </sheet>
+          <div class="oe_chatter">
+            <field name="message_follower_ids" widget="mail_followers" groups="base.group_user"/>
+            <field name="message_ids" widget="mail_thread"/>
+          </div>
+        </form>
+      </field>
+    </record>
+    <!-- Membuat tampilan form jabatan -->
+    <record model="ir.ui.view" id="sis_md_jabatan_form_view">
+      <field name="name">sis.md.jabatan.form</field>
+      <field name="model">sis.md.jabatan</field>
+      <field name="arch" type="xml">
+        <form string="Jabatan">
+          <sheet>
+            <group>
+              <field name="code"/>
+              <field name="name"/>
+              <field name="active"/>
+            </group>
+          </sheet>
+          <div class="oe_chatter">
+            <field name="message_follower_ids" widget="mail_followers" groups="base.group_user"/>
+            <field name="message_ids" widget="mail_thread"/>
+          </div>
+        </form>
+      </field>
+    </record>
+    <!-- Membuat tampilan form general information -->
+    <record model="ir.ui.view" id="sis_md_general_info_form_view">
+      <field name="name">sis.md.general_info.form</field>
+      <field name="model">sis.md.general_info</field>
+      <field name="arch" type="xml">
+        <form string="General Information">
+          <sheet>
+            <group>
+              <field name="name"/>
+              <field name="video" widget="link"/>
+              <field name="alamat" widget="html"/>
+              <field name="kontak_sekretariat" widget="html"/>
+              <field name="jadwal" widget="html"/>
+            </group>
+          </sheet>
+          <div class="oe_chatter">
+            <field name="message_follower_ids" widget="mail_followers" groups="base.group_user"/>
+            <field name="message_ids" widget="mail_thread"/>
+          </div>
+        </form>
+      </field>
+    </record>
+
+    <!-- Membuat tampilan search skema sertifikasi -->
+    <record model="ir.ui.view" id="sis_skema_sertifikasi_search_view">
+      <field name="name">sis.md.skema_sertifikasi.search</field>
+      <field name="model">sis.md.skema_sertifikasi</field>
+      <field name="arch" type="xml">
+        <search>
+          <field name="no_schema"/>
+          <field name="name"/>
+          <field name="level"/>
+          <field name="code_field"/>
+          <filter name="is_active" string="Aktif" domain="[('active','=',True)]"/>
+          <group string="Dikelompokkan:">
+            <filter name="by_bidang_uji" string="Bidang Uji" context="{'group_by':'bidang_uji'}"/>
+          </group>
+        </search>
+      </field>
+    </record>
+    <!-- Membuat tampilan search provinsi -->
+    <record model="ir.ui.view" id="sis_provinsi_search_view">
+      <field name="name">sis.md.provinsi.search</field>
+      <field name="model">sis.md.provinsi</field>
+      <field name="arch" type="xml">
+        <search>
+          <field name="code"/>
+          <field name="name"/>
+          <filter name="is_active" string="Aktif" domain="[('active','=',True)]"/>
+          <group string="Dikelompokkan:">
+            <filter name="by_negara" string="Negara" context="{'group_by':'negara'}"/>
+          </group>
+        </search>
+      </field>
+    </record>
+    <!-- Membuat tampilan search kota/kabupaten -->
+    <record model="ir.ui.view" id="sis_kota_search_view">
+      <field name="name">sis.md.kota.search</field>
+      <field name="model">sis.md.kota</field>
+      <field name="arch" type="xml">
+        <search>
+          <field name="code"/>
+          <field name="name"/>
+          <filter name="is_active" string="Aktif" domain="[('active','=',True)]"/>
+          <group string="Dikelompokkan:">
+            <filter name="by_provinsi" string="Provinsi" context="{'group_by':'provinsi'}"/>
+          </group>
+        </search>
+      </field>
+    </record>
+
+    <!-- Membuat action/event obyek bidang uji -->
+    <record model="ir.actions.act_window" id="sis_md_bidang_uji_act">
+      <field name="name">Bidang Uji</field>
+      <field name="res_model">sis.md.bidang_uji</field>
+      <field name="view_type">form</field>
+      <field name="view_mode">tree,form</field>
+      <field name="help" type="html">
+        <p class="oe_view_nocontent_create">Buatlah bidang uji...</p>
+      </field>
+    </record>
+    <!-- Membuat action/event obyek kualifikasi kkni -->
+    <record model="ir.actions.act_window" id="sis_md_kualifikasi_kkni_act">
+      <field name="name">Kualifikasi KKNI</field>
+      <field name="res_model">sis.md.kualifikasi_kkni</field>
+      <field name="view_type">form</field>
+      <field name="view_mode">tree,form</field>
+      <field name="help" type="html">
+        <p class="oe_view_nocontent_create">Buatlah kualifikasi KKNI...</p>
+      </field>
+    </record>
+    <!-- Membuat action/event obyek metode uji -->
+    <record model="ir.actions.act_window" id="sis_md_metode_uji_act">
+      <field name="name">Metode Uji</field>
+      <field name="res_model">sis.md.metode_uji</field>
+      <field name="view_type">form</field>
+      <field name="view_mode">tree,form</field>
+      <field name="help" type="html">
+        <p class="oe_view_nocontent_create">Buatlah metode uji...</p>
+      </field>
+    </record>
+    <!-- Membuat action/event obyek skema sertifikasi -->
+    <record model="ir.actions.act_window" id="sis_md_skema_sertifikasi_act">
+      <field name="name">Skema Sertifikasi</field>
+      <field name="res_model">sis.md.skema_sertifikasi</field>
+      <field name="view_type">form</field>
+      <field name="view_mode">tree,form</field>
+      <field name="context">{"search_default_is_active":True}</field>
+      <field name="search_view_id" ref="sis_skema_sertifikasi_search_view"/>
+      <field name="help" type="html">
+        <p class="oe_view_nocontent_create">Buatlah skema sertifikasi...</p>
+      </field>
+    </record>
+    <!-- Membuat action/event obyek status pembayaran -->
+    <record model="ir.actions.act_window" id="sis_md_status_pembayaran_act">
+      <field name="name">Status Pembayaran</field>
+      <field name="res_model">sis.md.status_pembayaran</field>
+      <field name="view_type">form</field>
+      <field name="view_mode">tree,form</field>
+      <field name="help" type="html">
+        <p class="oe_view_nocontent_create">Buatlah status pembayaran...</p>
+      </field>
+    </record>
+    <!-- Membuat action/event obyek tipe institusi -->
+    <record model="ir.actions.act_window" id="sis_md_tipe_institusi_act">
+      <field name="name">Tipe Institusi</field>
+      <field name="res_model">sis.md.tipe_institusi</field>
+      <field name="view_type">form</field>
+      <field name="view_mode">tree,form</field>
+      <field name="help" type="html">
+        <p class="oe_view_nocontent_create">Buatlah tipe institusi...</p>
+      </field>
+    </record>
+    <!-- Membuat action/event obyek tipe peserta uji(asesi) -->
+    <record model="ir.actions.act_window" id="sis_md_tipe_asesi_act">
+      <field name="name">Tipe Peserta Uji</field>
+      <field name="res_model">sis.md.tipe_asesi</field>
+      <field name="view_type">form</field>
+      <field name="view_mode">tree,form</field>
+      <field name="help" type="html">
+        <p class="oe_view_nocontent_create">Buatlah tipe peserta uji...</p>
+      </field>
+    </record>
+    <!-- Membuat action/event obyek tipe syarat sertifikasi -->
+    <record model="ir.actions.act_window" id="sis_md_tipe_syarat_sertifikasi_act">
+      <field name="name">Tipe Syarat Sertifikasi</field>
+      <field name="res_model">sis.md.tipe_syarat_sertifikasi</field>
+      <field name="view_type">form</field>
+      <field name="view_mode">tree,form</field>
+      <field name="help" type="html">
+        <p class="oe_view_nocontent_create">Buatlah tipe syarat sertifikasi...</p>
+      </field>
+    </record>
+    <!-- Membuat action/event obyek negara -->
+    <record model="ir.actions.act_window" id="sis_md_negara_act">
+      <field name="name">Negara</field>
+      <field name="res_model">sis.md.negara</field>
+      <field name="view_type">form</field>
+      <field name="view_mode">tree,form</field>
+      <field name="help" type="html">
+        <p class="oe_view_nocontent_create">Buatlah negara...</p>
+      </field>
+    </record>
+    <!-- Membuat action/event obyek provinsi -->
+    <record model="ir.actions.act_window" id="sis_md_provinsi_act">
+      <field name="name">Provinsi</field>
+      <field name="res_model">sis.md.provinsi</field>
+      <field name="view_type">form</field>
+      <field name="view_mode">tree,form</field>
+      <field name="context">{"search_default_is_active":True}</field>
+      <field name="search_view_id" ref="sis_provinsi_search_view"/>
+      <field name="help" type="html">
+        <p class="oe_view_nocontent_create">Buatlah provinsi...</p>
+      </field>
+    </record>
+    <!-- Membuat action/event obyek kota/kabupaten -->
+    <record model="ir.actions.act_window" id="sis_md_kota_act">
+      <field name="name">Kota/Kabupaten</field>
+      <field name="res_model">sis.md.kota</field>
+      <field name="view_type">form</field>
+      <field name="view_mode">tree,form</field>
+      <field name="context">{"search_default_is_active":True}</field>
+      <field name="search_view_id" ref="sis_kota_search_view"/>
+      <field name="help" type="html">
+        <p class="oe_view_nocontent_create">Buatlah kota/kabupaten...</p>
+      </field>
+    </record>
+    <!-- Membuat action/event obyek faq -->
+    <record model="ir.actions.act_window" id="sis_md_faq_act">
+      <field name="name">Frequently Asked Questions</field>
+      <field name="res_model">sis.md.faq</field>
+      <field name="view_type">form</field>
+      <field name="view_mode">tree,form</field>
+      <field name="help" type="html">
+        <p class="oe_view_nocontent_create">Buatlah Frequently Asked Questions...</p>
+      </field>
+    </record>
+    <!-- Membuat action/event obyek toc -->
+    <record model="ir.actions.act_window" id="sis_md_toc_act">
+      <field name="name">Terms and Conditions</field>
+      <field name="res_model">sis.md.toc</field>
+      <field name="view_type">form</field>
+      <field name="view_mode">tree,form</field>
+      <field name="help" type="html">
+        <p class="oe_view_nocontent_create">Buatlah Terms and Conditions...</p>
+      </field>
+    </record>
+    <!-- Membuat action/event obyek interview review options -->
+    <record model="ir.actions.act_window" id="sis_md_interview_review_act">
+      <field name="name">Interview Review Options</field>
+      <field name="res_model">sis.md.interview.review</field>
+      <field name="view_type">form</field>
+      <field name="view_mode">tree,form</field>
+      <field name="help" type="html">
+        <p class="oe_view_nocontent_create">Buatlah Interview Review Options...</p>
+      </field>
+    </record>
+    <!-- Membuat action/event obyek portfolio category -->
+    <record model="ir.actions.act_window" id="sis_md_portfolio_category_act">
+      <field name="name">Portfolio Category</field>
+      <field name="res_model">sis.md.portfolio.category</field>
+      <field name="view_type">form</field>
+      <field name="view_mode">tree,form</field>
+      <field name="help" type="html">
+        <p class="oe_view_nocontent_create">Buatlah Portfolio Category...</p>
+      </field>
+    </record>
+    <!-- Membuat action/event obyek interview tuk options -->
+    <record model="ir.actions.act_window" id="sis_md_interview_tuk_act">
+      <field name="name">Interview TUK Options</field>
+      <field name="res_model">sis.md.interview.tuk</field>
+      <field name="view_type">form</field>
+      <field name="view_mode">tree,form</field>
+      <field name="help" type="html">
+        <p class="oe_view_nocontent_create">Buatlah Interview TUK Options...</p>
+      </field>
+    </record>
+    <!-- Membuat action/event obyek ebook options -->
+    <record model="ir.actions.act_window" id="sis_md_ebook_act">
+      <field name="name">Ebook</field>
+      <field name="res_model">sis.md.ebook</field>
+      <field name="view_type">form</field>
+      <field name="view_mode">tree,form</field>
+      <field name="help" type="html">
+        <p class="oe_view_nocontent_create">Buatlah Ebook...</p>
+      </field>
+    </record>
+    <!-- Membuat action/event obyek gelar profesi -->
+    <record model="ir.actions.act_window" id="sis_md_gelar_profesi_act">
+      <field name="name">Gelar Profesi</field>
+      <field name="res_model">sis.md.gelar_profesi</field>
+      <field name="view_type">form</field>
+      <field name="view_mode">tree,form</field>
+      <field name="help" type="html">
+        <p class="oe_view_nocontent_create">Buatlah Gelar Profesi...</p>
+      </field>
+    </record>
+    <!-- Membuat action/event obyek tata tertib -->
+    <record model="ir.actions.act_window" id="sis_md_tata_tertib_act">
+      <field name="name">Tata Tertib</field>
+      <field name="res_model">sis.md.tata_tertib</field>
+      <field name="view_type">form</field>
+      <field name="view_mode">tree,form</field>
+      <field name="help" type="html">
+        <p class="oe_view_nocontent_create">Buatlah Tata Tertib...</p>
+      </field>
+    </record>
+    <!-- Membuat action/event obyek weekday -->
+    <record model="ir.actions.act_window" id="sis_md_weekday_act">
+      <field name="name">Hari</field>
+      <field name="res_model">sis.md.weekday</field>
+      <field name="view_type">form</field>
+      <field name="view_mode">tree,form</field>
+      <field name="help" type="html">
+        <p class="oe_view_nocontent_create">Buatlah Hari...</p>
+      </field>
+    </record>
+    <!-- Membuat action/event obyek license -->
+    <record model="ir.actions.act_window" id="sis_md_license_act">
+      <field name="name">Lisensi Skema Sertifikasi</field>
+      <field name="res_model">sis.md.license</field>
+      <field name="view_type">form</field>
+      <field name="view_mode">tree,form</field>
+      <field name="help" type="html">
+        <p class="oe_view_nocontent_create">Buatlah Lisensi Skema Sertifikasi...</p>
+      </field>
+    </record>
+    <!-- Membuat action/event obyek persyaratan_fast_track -->
+    <record model="ir.actions.act_window" id="sis_md_persyaratan_fast_track_act">
+      <field name="name">Persyaratan Fast Track</field>
+      <field name="res_model">sis.md.persyaratan_fast_track</field>
+      <field name="view_type">form</field>
+      <field name="view_mode">tree,form</field>
+      <field name="help" type="html">
+        <p class="oe_view_nocontent_create">Buatlah Persyaratan Fast Track...</p>
+      </field>
+    </record>
+    <!-- Membuat action/event obyek jabatan -->
+    <record model="ir.actions.act_window" id="sis_md_jabatan_act">
+      <field name="name">Jabatan</field>
+      <field name="res_model">sis.md.jabatan</field>
+      <field name="view_type">form</field>
+      <field name="view_mode">tree,form</field>
+      <field name="help" type="html">
+        <p class="oe_view_nocontent_create">Buatlah Jabatan...</p>
+      </field>
+    </record>
+    <!-- Membuat action/event obyek general info -->
+    <record model="ir.actions.act_window" id="sis_md_general_info_act">
+      <field name="name">General Information</field>
+      <field name="res_model">sis.md.general_info</field>
+      <field name="view_type">form</field>
+      <field name="view_mode">tree,form</field>
+      <field name="help" type="html">
+        <p class="oe_view_nocontent_create">Buatlah General Information...</p>
+      </field>
+    </record>
+
+    <!-- Membuat menu bar -->
+    <menuitem id="main_sis_menu" name="Master Data" web_icon="sis_master_data,static/description/icon.png"/>
+
+    <!-- Membuat menu title -->
+    <menuitem id="bidang_uji_sis_menu" name="Bidang Uji" parent="main_sis_menu" action="sis_md_bidang_uji_act" sequence="1"/>
+    <menuitem id="skema_sertifikasi_sis_menu" name="Skema Sertifikasi" parent="main_sis_menu" action="sis_md_skema_sertifikasi_act" sequence="2"/>
+    <menuitem id="konfigurasi_sis_menu" name="Konfigurasi" parent="main_sis_menu" sequence="4"/>
+
+    <!-- Membuat sub-menu -->
+    <menuitem id="kualifikasi_kkni_sis_menu" name="Kualifikasi KKNI" parent="konfigurasi_sis_menu" action="sis_md_kualifikasi_kkni_act" sequence="1"/>
+    <menuitem id="metode_uji_sis_menu" name="Metode Uji" parent="konfigurasi_sis_menu" action="sis_md_metode_uji_act" sequence="2"/>
+    <menuitem id="tipe_asesi_sis_menu" name="Tipe Peserta Uji" parent="konfigurasi_sis_menu" action="sis_md_tipe_asesi_act" sequence="3"/>
+    <menuitem id="tipe_institusi_sis_menu" name="Tipe Institusi" parent="konfigurasi_sis_menu" action="sis_md_tipe_institusi_act" sequence="4"/>
+    <menuitem id="tipe_syarat_sertifikasi_sis_menu" name="Tipe Syarat Sertifikasi" parent="konfigurasi_sis_menu" action="sis_md_tipe_syarat_sertifikasi_act" sequence="5"/>
+    <menuitem id="status_pembayaran_sis_menu" name="Status Pembayaran" parent="konfigurasi_sis_menu" action="sis_md_status_pembayaran_act" sequence="6"/>
+    <menuitem id="negara_sis_menu" name="Negara" parent="konfigurasi_sis_menu" action="sis_md_negara_act" sequence="7"/>
+    <menuitem id="provinsi_sis_menu" name="Provinsi" parent="konfigurasi_sis_menu" action="sis_md_provinsi_act" sequence="8"/>
+    <menuitem id="kota_sis_menu" name="Kota/Kabupaten" parent="konfigurasi_sis_menu" action="sis_md_kota_act" sequence="9"/>
+    <menuitem id="faq_sis_menu" name="Frequently Asked Questions" parent="konfigurasi_sis_menu" action="sis_md_faq_act" sequence="10"/>
+    <menuitem id="toc_sis_menu" name="Terms and Conditions" parent="konfigurasi_sis_menu" action="sis_md_toc_act" sequence="11"/>
+    <menuitem id="interview_review_options_sis_menu" name="Interview Review Options" parent="konfigurasi_sis_menu" action="sis_md_interview_review_act" sequence="12"/>
+    <menuitem id="portfolio_category_sis_menu" name="Portfolio Category" parent="assessment_sis_menu" action="sis_md_portfolio_category_act" sequence="13"/>
+    <menuitem id="interview_tuk_sis_menu" name="Interview TUK" parent="konfigurasi_sis_menu" action="sis_md_interview_tuk_act" sequence="13"/>
+    <menuitem id="ebook_sis_menu" name="Ebook" parent="konfigurasi_sis_menu" action="sis_md_ebook_act" sequence="13"/>
+    <menuitem id="gelar_profesi_sis_menu" name="Gelar Profesi" parent="konfigurasi_sis_menu" action="sis_md_gelar_profesi_act" sequence="13"/>
+    <menuitem id="tata_tertib_sis_menu" name="Tata Tertib" parent="konfigurasi_sis_menu" action="sis_md_tata_tertib_act" sequence="13"/>
+    <menuitem id="weekday_sis_menu" name="Hari" parent="konfigurasi_sis_menu" action="sis_md_weekday_act" sequence="13"/>
+    <menuitem id="license_sis_menu" name="Lisensi Skema Sertifikasi" parent="konfigurasi_sis_menu" action="sis_md_license_act" sequence="13"/>
+    <menuitem id="persyaratan_fast_track_sis_menu" name="Persyaratan Fast Track" parent="konfigurasi_sis_menu" action="sis_md_persyaratan_fast_track_act" sequence="13"/>
+    <menuitem id="jabatan_sis_menu" name="Jabatan" parent="konfigurasi_sis_menu" action="sis_md_jabatan_act" sequence="13"/>
+    <menuitem id="general_info_sis_menu" name="General Information" parent="konfigurasi_sis_menu" action="sis_md_general_info_act" sequence="13"/>
+
+  </data>
+</odoo>

@@ -1,0 +1,545 @@
+<odoo>
+  <data>
+
+	<!-- ### Membuat Tampilan Tree/List Kegiatan ### -->
+	<record model="ir.ui.view" id="kegiatan_tree_view">
+	    <field name="name">sis.kegiatan.tree</field>
+	    <field name="model">sis.kegiatan</field>
+	    <field name="arch" type="xml">
+	        <tree string="List Kegiatan" default_order="tanggal_uji desc">
+	            <field name="name"/>
+	            <field name="tanggal_uji" widget="date"/>
+	            <field name="waktu_pendaftaran"/>
+	            <field name="tipe_kegiatan"/>
+	            <field name="peserta_count" string="Peserta Terdaftar"/>
+	            <field name="peserta_hadir_count" string="Peserta Hadir"/>
+	            <field name="state"/>
+				<field name="active"/>
+	        </tree>
+	    </field>
+	</record>
+    <!-- ### Membuat tampilan search Kegiatan ### -->
+    <record model="ir.ui.view" id="kegiatan_search_view">
+      <field name="name">sis.kegiatan.search</field>
+      <field name="model">sis.kegiatan</field>
+      <field name="arch" type="xml">
+        <search>
+          <field name="name"/>
+          <field name="tanggal_uji"/>
+          <field name="koordinator_kegiatan"/>
+          <field name="kota"/>
+          <field name="tuk"/>
+          <filter name="is_draft" string="Draft" domain="[('state','=','draft')]"/>
+          <filter name="is_approved" string="Disetujui" domain="[('state','=','approved')]"/>
+          <filter name="is_cancelled" string="Dibatalkan" domain="[('state','=','cancelled')]"/>
+          <separator/>
+          <filter name="is_active" string="Aktif" domain="[('active','=',True)]"/>
+          <group string="Dikelompokkan:">
+            <filter name="by_tipe_kegiatan" string="Tipe Kegiatan" context="{'group_by':'tipe_kegiatan'}"/>
+            <filter name="by_kota" string="Kota" context="{'group_by':'kota'}"/>
+            <filter name="by_tuk" string="Tempat Uji Kompetensi" context="{'group_by':'tuk'}"/>
+          </group>
+        </search>
+      </field>
+    </record>  	
+	<!-- ### Membuat Tampilan Tree/List Sesi Kegiatan ### -->
+	<record model="ir.ui.view" id="kegiatan_sesi_tree_view">
+	    <field name="name">sis.kegiatan.sesi.tree</field>
+	    <field name="model">sis.kegiatan.sesi</field>
+	    <field name="arch" type="xml">
+	        <tree string="Sesi Kegiatan">
+	            <field name="kegiatan"/>
+	            <field name="kode"/>
+	            <field name="name"/>
+	            <field name="waktu_uji_mulai"/>
+	            <field name="waktu_uji_akhir"/>
+	            <field name="kuota"/>
+	            <field name="asesor_1"/>
+				<field name="asesor_2"/>
+	        </tree>
+	    </field>
+	</record>
+    <!-- ### Membuat tampilan search Sesi Kegiatan ### -->
+    <record model="ir.ui.view" id="kegiatan_sesi_search_view">
+      <field name="name">sis.kegiatan.sesi.search</field>
+      <field name="model">sis.kegiatan.sesi</field>
+      <field name="arch" type="xml">
+        <search>
+          <field name="name"/>
+          <group string="Dikelompokkan:">
+            <filter name="by_kegiatan" string="Kegiatan" context="{'group_by':'kegiatan'}"/>
+          </group>
+        </search>
+      </field>
+    </record>  	
+	<!-- ### Membuat Tampilan Tree/List Skema Sertifikasi Kegiatan ### -->
+	<record model="ir.ui.view" id="kegiatan_skema_sertifikasi_tree_view">
+	    <field name="name">sis.kegiatan.skema_sertifikasi.tree</field>
+	    <field name="model">sis.kegiatan.skema_sertifikasi</field>
+	    <field name="arch" type="xml">
+	        <tree string="Skema Sertifikasi Kegiatan">
+	            <field name="kegiatan"/>
+	            <field name="sesi"/>
+	            <field name="skema_sertifikasi"/>
+	            <field name="metode_uji"/>
+	        </tree>
+	    </field>
+	</record>
+    <!-- ### Membuat tampilan search Skema Sertifikasi Kegiatan ### -->
+    <record model="ir.ui.view" id="kegiatan_skema_sertifikasi_search_view">
+      <field name="name">sis.kegiatan.skema_sertifikasi.search</field>
+      <field name="model">sis.kegiatan.skema_sertifikasi</field>
+      <field name="arch" type="xml">
+        <search>
+          <field name="skema_sertifikasi"/>
+          <group string="Dikelompokkan:">
+            <filter name="by_sesi" string="Sesi Kegiatan" context="{'group_by':'sesi'}"/>
+			<filter name="by_skema_sertifikasi" string="Skema Sertifikasi" context="{'group_by':'skema_sertifikasi'}"/>
+          </group>
+        </search>
+      </field>
+    </record> 			
+	<!-- ### Membuat Tampilan Tree/List Peserta Kegiatan ### -->
+	<record model="ir.ui.view" id="peserta_kegiatan_tree_view">
+	    <field name="name">sis.kegiatan.peserta.tree</field>
+	    <field name="model">sis.kegiatan.peserta</field>
+	    <field name="arch" type="xml">
+	        <tree string="Peserta Uji" default_order="create_date desc">
+	            <field name="nia"/>
+	            <field name="nama_peserta"/>
+	            <field name="institusi"/>
+	            <field name="bidang_uji_level"/>
+				<field name="metode_uji"/>	
+				<field name="kegiatan"/>
+				<field name="approved_by"/>
+				<field name="pic"/>
+				<field name="tipe_pembayaran"/>
+				<field name="sector"/>
+				<field name="state"/>
+	        </tree>
+	    </field>
+	</record>
+    <!-- ### Membuat tampilan search Peserta Kegiatan ### -->
+    <record model="ir.ui.view" id="peserta_kegiatan_search_view">
+      <field name="name">sis.kegiatan.peserta.search</field>
+      <field name="model">sis.kegiatan.peserta</field>
+      <field name="arch" type="xml">
+        <search>
+          <field name="nama_peserta"/>
+          <field name="nia"/>
+          <field name="nik"/>
+          <field name="institusi"/>
+          <field name="kegiatan"/>
+          <filter name="is_private" string="Bayar Pribadi" domain="[('tipe_pembayaran','=','pribadi')]"/>
+          <filter name="is_corporate" string="Dibayarkan Perusahaan" domain="[('tipe_pembayaran','=','perusahaan')]"/>
+          <separator/>
+		  <filter name="is_registered" string="Terdaftar" domain="[('state','=','registered')]"/>
+          <filter name="is_approved" string="Disetujui" domain="[('state','=','approved')]"/>
+          <filter name="is_attend" string="Hadir" domain="[('state','=','attend')]"/>
+          <filter name="is_absence" string="Tidak Hadir" domain="[('state','=','absence')]"/>
+          <filter name="is_rejected" string="Ditolak" domain="[('state','=','rejected')]"/>
+          <filter name="is_cancelled" string="Dibatalkan" domain="[('state','=','cancelled')]"/>
+          <group string="Dikelompokkan:">
+            <filter name="by_institusi" string="Institusi Peserta" context="{'group_by':'institusi'}"/>
+            <filter name="by_registered" string="Institusi yang mendaftarkan" context="{'group_by':'registered_by'}"/>
+            <filter name="by_kegiatan" string="Kegiatan" context="{'group_by':'kegiatan'}"/>
+            <filter name="by_skema" string="Skema Sertifikasi" context="{'group_by':'skema'}"/>
+            <filter name="by_metode_uji" string="Metode Uji" context="{'group_by':'metode_uji'}"/>
+            <filter name="by_approved" string="Disetujui oleh" context="{'group_by':'approved_by'}"/>
+            <filter name="by_tipe" string="Dibayarkan oleh" context="{'group_by':'tipe_pembayaran'}"/>
+          </group>
+        </search>
+      </field>
+    </record>  		
+
+	<!-- ### Membuat Tampilan Form Kegiatan ### -->
+	<record model="ir.ui.view" id="kegiatan_form_view">
+	    <field name="name">sis.kegiatan.form</field>
+	    <field name="model">sis.kegiatan</field>
+	    <field name="arch" type="xml">
+	        <form string="Form Kegiatan">
+                <header>					
+					<button name="action_approved" type="object" string="Setuju" states="draft" class="btn-primary"/>
+					<button name="action_cancelled" type="object" string="Batalkan Kegiatan" states="approved"/>
+					<button name="action_alokasi_peserta" type="object" string="Alokasi Peserta" states="approved" class="btn-primary"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,approved,cancelled"/>
+                </header>
+	            <sheet>
+					<div class="oe_button_box" name="button_box">
+						<button class="oe_stat_button" name="peserta_view" type="object" icon="fa-list">
+							<field string="Peserta" name="peserta_count" widget="statinfo"/>
+						</button>
+						<button class="oe_stat_button" name="peserta_hadir_view" type="object" icon="fa-users">
+							<field string="Peserta Hadir" name="peserta_hadir_count" widget="statinfo"/>
+						</button>						
+					  	<button name="toggle_active" type="object" class="oe_stat_button" icon="fa-archive">
+							<field name="active" widget="boolean_button" options='{"terminology": "archive"}'/>
+					  	</button>
+					</div>
+	                <group>
+						<group>
+							<field name="name"/>
+							<field name="tipe_kegiatan"/>
+							<field name="tanggal_uji" widget="date"/>
+							<field name="cat_refreshment" attrs="{'required':[('tipe_kegiatan','=','refreshment')],'invisible':[('tipe_kegiatan','=','register')]}"/>
+							<field name="organizer" attrs="{'required':[('cat_refreshment','=','swakelola')],'invisible':[('tipe_kegiatan','=','register')]}"/>
+						</group>
+						<group>
+							<field name="kota"/>
+							<field name="tuk" options="{'no_create': True}"/>
+							<field name="host" options="{'no_create': True}"/>
+							<field name="waktu_pendaftaran"/>
+							<field name="koordinator_kegiatan"/>
+						</group>
+	                </group>
+	                <notebook>
+	                    <page string="Sesi">
+							<field name="sesi_kegiatans" context="{'kegiatan_id':active_id}">
+								<tree string="Daftar Sesi">
+									<field name="name"/>
+									<field name="kode"/>
+									<field name="waktu_uji_mulai" widget="float_time"/>
+									<field name="waktu_uji_akhir" widget="float_time"/>
+									<field name="asesor_1"/>
+									<field name="asesor_2"/>
+									<field name="kuota"/>
+								</tree>
+								<form>
+									<group string="Informasi">
+										<field name="kode"/>
+										<field name="name"/>
+										<field name="waktu_registrasi_onsite"/>
+										<field name="waktu_uji_mulai" widget="float_time"/>
+										<field name="waktu_uji_akhir" widget="float_time"/>
+										<field name="kuota"/>
+										<field name="asesor_1" options="{'no_create': True}"/>
+										<field name="asesor_2" options="{'no_create': True}"/>
+									</group>
+								</form>
+							</field>
+						</page>
+						<page string="Skema Kegiatan">
+							<field name="skema_sertifikasi_kegiatans" context="{'kegiatan_id':active_id}">
+								<tree string="Daftar Sesi">
+									<field name="sesi"/>
+									<field name="skema_sertifikasi"/>
+									<field name="metode_uji"/>
+								</tree>
+								<form>
+									<group string="Informasi">
+										<field name="sesi" options="{'no_create': True}" domain="[('kegiatan','=',context.get('kegiatan_id'))]" />
+										<field name="skema_sertifikasi" options="{'no_create': True}"/>
+										<field name="metode_uji"/>
+										<!--<field name="kode_kegiatan"/>-->
+									</group>
+								</form>
+							</field>
+						</page>
+						<page string="Ruang">
+							<field name="ruang_kegiatans" context="{'kegiatan_id':active_id}">
+								<tree string="Daftar Ruang">
+									<field name="nama_sesi"/>
+									<field name="ruang"/>
+									<field name="kuota"/>
+									<field name="skema_sertifikasi"/>
+								</tree>
+								<form>
+									<group string="Informasi">
+										<field name="skema_sertifikasi" options="{'no_create': True}" domain="[('kegiatan','=',context.get('kegiatan_id'))]"/>
+										<field name="ruang"/>
+										<field name="kuota"/>
+									</group>
+								</form>
+							</field>
+						</page>
+						<page string="Pengawas">
+							<field name="pengawas_kegiatans" context="{'kegiatan_id':active_id}">
+								<tree string="Daftar Pengawas">
+									<field name="skema_sertifikasi"/>
+									<field name="ruang"/>
+									<field name="name"/>
+									<field name="jumlah_peserta"/>
+								</tree>
+								<form>
+									<group string="Informasi">
+										<field name="name"/>
+										<field name="jumlah_peserta"/>
+										<field name="ruang" options="{'no_create': True}" domain="[('kegiatan','=',context.get('kegiatan_id'))]"/>
+									</group>
+								</form>
+							</field>
+						</page>
+						<page string="Peserta">
+							<field name="peserta_kegiatans" context="{'kegiatan_id':active_id}">
+								<tree string="Daftar Peserta" default_order="pengawas asc">
+									<field name="sesi"/>
+									<field name="nama_peserta"/>
+									<field name="nia"/>
+									<field name="nik"/>
+									<field name="alias_institusi"/>
+									<field name="bidang_uji_level"/>
+									<field name="metode_uji"/>
+									<field name="pengawas"/>
+									<field name="nama_ruang"/>
+									<field name="nomor_kursi"/>
+                					<field name="is_fast_track"/>
+									<field name="asesor_1" options="{'no_create': True}"/>
+									<field name="asesor_2" options="{'no_create': True}"/>
+									<field name="expert" options="{'no_create': True}"/>
+									<field name="peninjau" options="{'no_create': True}"/>
+									<field name="meet_url"/>
+									<field name="meet_description" widget="html"/>
+									<field name="sector"/>
+									<!-- <field name="skema_prioritas"/> -->
+								</tree>
+								<form>
+									<group string="Informasi">
+										<field name="sesi" options="{'no_create': True}" domain="[('kegiatan','=',context.get('kegiatan_id'))]"/>
+										<field name="skema_sertifikasi" options="{'no_create': True}"/>
+										<field name="peserta"/>
+										<field name="nia"/>
+										<field name="nik"/>
+										<field name="institusi"/>
+										<field name="bidang_uji_level"/>
+										<field name="metode_uji"/>
+										<field name="registered_by"/>
+										<field name="tipe_pembayaran"/>
+                						<field name="is_fast_track"/>
+										<field name="asesor_1" options="{'no_create': True}"/>
+										<field name="asesor_2" options="{'no_create': True}"/>
+										<field name="expert" options="{'no_create': True}"/>
+										<field name="peninjau" options="{'no_create': True}"/>
+										<field name="meet_url"/>
+										<field name="meet_description" widget="html"/>
+										<field name="sector"/>
+									</group>
+								</form>
+							</field>
+						</page>
+	                </notebook>
+	            </sheet>
+				<div class="oe_chatter">
+					<field name="message_follower_ids" widget="mail_followers" groups="base.group_user"/>
+					<field name="message_ids" widget="mail_thread"/>
+				</div>
+	        </form>
+	    </field>
+	</record>
+	<!-- ### Membuat Tampilan Form Peserta Kegiatan ### -->
+	<record model="ir.ui.view" id="peserta_kegiatan_form_view">
+	    <field name="name">sis.kegiatan.peserta.form</field>
+	    <field name="model">sis.kegiatan.peserta</field>
+	    <field name="arch" type="xml">
+	        <form string="Peserta Uji Kegiatan">
+                <header>
+					<button name="action_attend" type="object" string="Hadir" states="registered" class="btn-primary"/>
+					<button name="action_absence" type="object" string="Tidak Hadir" states="registered"/>
+					<button name="action_cancelled" type="object" string="Batal" states="registered"/>
+					<button name="print_report_fr_apl_01" type="object" string="FR.APL.01" class="btn-primary"/>
+					<button name="print_report_fr_apl_02" type="object" string="FR.APL.02" class="btn-primary"/>
+					<button name="print_report_fr_apl_05" type="object" string="FR.IA.05" class="btn-primary"/>
+					<button name="print_report_fr_apl_09" type="object" string="FR.IA.09" class="btn-primary"/>
+					<button name="print_report_fr_ak_01" type="object" string="FR.AK.01" class="btn-primary"/>
+					<button name="print_report_fr_ak_02" type="object" string="FR.AK.02" class="btn-primary"/>
+					<button name="print_report_fr_ak_03" type="object" string="FR.AK.03" class="btn-primary"/>
+					<button name="print_report_fr_ak_04" type="object" string="FR.AK.04" class="btn-primary"/>
+					<button name="print_report_fr_ia_01" type="object" string="FR.IA.01" class="btn-primary"/>
+					<button name="print_report_fr_ia_08" type="object" string="FR.IA.08" class="btn-primary"/>
+					<button name="print_report_fr_ia_11" type="object" string="FR.IA.11" class="btn-primary"/>
+					<button name="print_report_fr_mapa_01" type="object" string="MAPA.01" class="btn-primary"/>
+					<button name="print_report_fr_mapa_02" type="object" string="MAPA.02" class="btn-primary"/>
+					<button name="print_report_surat_pernyataan" type="object" string="Surat Pernyataan" class="btn-primary"/>
+					<button name="print_report_paket_1" type="object" string="Report Paket 01" class="btn-primary"/>
+                    <field name="state" widget="statusbar" statusbar_visible="registered,rejected,approved,attend,absence,cancelled"/>
+                </header>
+				<sheet>
+					<group>
+						<group>
+							<field name="kegiatan" options="{'no_create': True}"/>
+							<field name="sesi" options="{'no_create': True}"/>
+							<field name="skema_sertifikasi" options="{'no_create': True}"/>
+							<field name="registered_by" options="{'no_create': True}"/>
+							<field name="metode_uji" options="{'no_create': True}"/>
+							<field name="bidang_uji_level"/>
+							<field name="ruang" options="{'no_create': True}"/>
+                			<field name="is_fast_track"/>
+							<field name="asesor_1" options="{'no_create': True}"/>
+							<field name="asesor_2" options="{'no_create': True}"/>
+							<field name="expert" options="{'no_create': True}"/>
+							<field name="peninjau" options="{'no_create': True}"/>
+						</group>
+						<group>
+							<field name="peserta" options="{'no_create': True}"/>
+							<field name="nama_peserta" string="Nama Lengkap"/>
+							<field name="institusi" options="{'no_create': True}" readonly="1"/>
+							<field name="nik"/>
+							<field name="tipe_pembayaran"/>
+							<field name="approved_by"/>
+							<field name="pic" attrs="{'required':[('approved_by','=','institusi')],'invisible':[('approved_by','=','lspp')]}"/>
+							<field name="pengawas" options="{'no_create': True}"/>
+							<field name="meet_url"/>
+							<field name="meet_description" widget="html"/>
+							<field name="state"/>
+						</group>
+	                </group>	
+				</sheet>			
+				<div class="oe_chatter">
+					<field name="message_follower_ids" widget="mail_followers" groups="base.group_user"/>
+					<field name="message_ids" widget="mail_thread"/>
+				</div>
+			</form>
+		</field>
+	</record>
+    <!-- ### Membuat Tampilan Tree/List sequence penegasan ### -->
+	<record model="ir.ui.view" id="sequence_penegasan_tree_view">
+	    <field name="name">sis.kegiatan.penegasan.sequence.tree</field>
+	    <field name="model">sis.kegiatan.penegasan.sequence</field>
+	    <field name="arch" type="xml">
+	        <tree string="Sequence">
+				<field name="tahun"/>
+				<field name="no_urut"/>
+	        </tree>
+	    </field>
+	</record>
+
+	<!-- ### Membuat Tampilan Form sequence penegasan ### -->
+	<record model="ir.ui.view" id="sequence_penegasan_form_view">
+		<field name="name">sis.kegiatan.penegasan.sequence.form</field>
+		<field name="model">sis.kegiatan.penegasan.sequence</field>
+		<field name="arch" type="xml">
+			<form string="Sequence">
+				<sheet>
+					<group string="Informasi">
+						<field name="tahun"/>
+						<field name="no_urut"/>
+					</group>
+				</sheet>
+			</form>
+		</field>
+	</record>
+
+	<!-- ### Membuat Tampilan Tree/List cancel log ### -->
+	<record model="ir.ui.view" id="cancel_log_tree_view">
+	    <field name="name">sis.kegiatan.cancel_log.tree</field>
+	    <field name="model">sis.kegiatan.cancel_log</field>
+	    <field name="arch" type="xml">
+	        <tree string="Log">
+				<field name="peserta"/>
+				<field name="kegiatan_old"/>
+				<field name="kegiatan_new"/>
+				<field name="sesi_old"/>
+				<field name="sesi_new"/>
+				<field name="skema_sertifikasi"/>
+				<field name="type"/>
+	        </tree>
+	    </field>
+	</record>
+
+	<!-- ### Membuat Tampilan Form cancel_log ### -->
+	<record model="ir.ui.view" id="cancel_log_form_view">
+		<field name="name">sis.kegiatan.cancel_log.form</field>
+		<field name="model">sis.kegiatan.cancel_log</field>
+		<field name="arch" type="xml">
+			<form string="Log">
+				<sheet>
+					<group string="Informasi">
+						<field name="peserta"/>
+						<field name="kegiatan_old"/>
+						<field name="kegiatan_new"/>
+						<field name="sesi_old"/>
+						<field name="sesi_new"/>
+						<field name="skema_sertifikasi"/>
+						<field name="type"/>
+						<field name="hasil_uji"/>
+					</group>
+				</sheet>
+				<div class="oe_chatter">
+					<field name="message_follower_ids" widget="mail_followers" groups="base.group_user"/>
+					<field name="message_ids" widget="mail_thread"/>
+				</div>
+			</form>
+		</field>
+	</record>
+
+	<!-- ### Membuat Action/Event Object Kegiatan ### -->
+	<record model="ir.actions.act_window" id="kegiatan_list_action">
+	    <field name="name">Kegiatan</field>
+	    <field name="res_model">sis.kegiatan</field>
+	    <field name="view_type">form</field>
+	    <field name="view_mode">tree,form</field>
+      	<field name="context">{"search_default_is_active":True}</field>
+      	<field name="search_view_id" ref="kegiatan_search_view"/>
+	    <field name="help" type="html">
+	        <p class="oe_view_nocontent_create">Buatlah kegiatan...</p>
+	    </field>
+	</record>
+	<!-- ### Membuat Action/Event Object Sesi Kegiatan ### -->
+	<record model="ir.actions.act_window" id="kegiatan_sesi_list_action">
+	    <field name="name">Sesi Kegiatan</field>
+	    <field name="res_model">sis.kegiatan.sesi</field>
+	    <field name="view_type">form</field>
+	    <field name="view_mode">tree,form</field>
+      	<field name="search_view_id" ref="kegiatan_sesi_search_view"/>
+	    <field name="help" type="html">
+	        <p class="oe_view_nocontent_create">Buatlah sesi kegiatan...</p>
+	    </field>
+	</record>
+	<!-- ### Membuat Action/Event Object Skema Sertifikasi Kegiatan ### -->
+	<record model="ir.actions.act_window" id="kegiatan_skema_sertifikasi_list_action">
+	    <field name="name">Skema Sertifikasi Kegiatan</field>
+	    <field name="res_model">sis.kegiatan.skema_sertifikasi</field>
+	    <field name="view_type">form</field>
+	    <field name="view_mode">tree,form</field>
+      	<field name="search_view_id" ref="kegiatan_skema_sertifikasi_search_view"/>
+	    <field name="help" type="html">
+	        <p class="oe_view_nocontent_create">Buatlah skema sertifikasi kegiatan...</p>
+	    </field>
+	</record>		
+	<!-- ### Membuat Action/Event Object Peserta Kegiatan ### -->
+	<record model="ir.actions.act_window" id="peserta_kegiatan_list_action">
+	    <field name="name">Peserta Uji Kegiatan</field>
+	    <field name="res_model">sis.kegiatan.peserta</field>
+	    <field name="view_type">form</field>
+	    <field name="view_mode">tree,form</field>
+      <field name="context">{"search_default_is_approved":'approved'}</field>
+      <field name="search_view_id" ref="peserta_kegiatan_search_view"/>
+	    <field name="help" type="html">
+	        <p class="oe_view_nocontent_create">Buatlah peserta kegiatan...</p>
+	    </field>
+	</record>	
+	<!-- ### Membuat Action/Event Object sequence penegasa ### -->
+	<record model="ir.actions.act_window" id="sequence_penegasan_list_action">
+		<field name="name">Sequence Penegasan</field>
+		<field name="res_model">sis.kegiatan.penegasan.sequence</field>
+		<field name="view_type">form</field>
+		<field name="view_mode">tree,form</field>
+		<field name="help" type="html">
+			<p class="oe_view_nocontent_create">Create Sequence</p>
+		</field>
+	</record>
+	<!-- ### Membuat Action/Event Object cancel log ### -->
+	<record model="ir.actions.act_window" id="cancel_log_list_action">
+		<field name="name">Cancel / Reschedule History</field>
+		<field name="res_model">sis.kegiatan.cancel_log</field>
+		<field name="view_type">form</field>
+		<field name="view_mode">tree,form</field>
+		<field name="help" type="html">
+			<p class="oe_view_nocontent_create">Create Cancel Log</p>
+		</field>
+	</record>
+
+  	<menuitem id="main_kegiatan_sis_menu" name="Kegiatan" web_icon="sis_kegiatan,static/description/icon.png"/>
+	<menuitem id="kegiatan_menu" name="Kegiatan" parent="main_kegiatan_sis_menu" action="kegiatan_list_action" sequence="1"/>
+	<menuitem id="peserta_kegiatan_menu" name="Peserta Kegiatan" parent="main_kegiatan_sis_menu" action="peserta_kegiatan_list_action" sequence="2"/>
+	<menuitem id="title_kegiatan_menu" name="Detail Kegiatan" parent="main_kegiatan_sis_menu" sequence="3"/>
+	
+	<menuitem id="sesi_kegiatan_menu" name="Sesi Kegiatan" parent="title_kegiatan_menu" action="kegiatan_sesi_list_action" sequence="1"/>
+	<menuitem id="skema_sertifikasi_kegiatan_menu" name="Skema Sertifikasi Kegiatan" parent="title_kegiatan_menu" action="kegiatan_skema_sertifikasi_list_action" sequence="2"/>
+	
+	<menuitem id="title_sequence_menu" name="Sequence Penegasan" parent="main_kegiatan_sis_menu" action="sequence_penegasan_list_action" sequence="4"/>
+	<menuitem id="title_cancel_log_menu" name="Cancel History" parent="main_kegiatan_sis_menu" action="cancel_log_list_action" sequence="4"/>
+
+	<!--<menuitem id="sesi_kegiatan_menu" name="Sesi" parent="main_kegiatan_sis_menu" action="sesi_kegiatan_list_action"/>-->
+
+  </data>
+</odoo>

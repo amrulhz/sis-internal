@@ -1,0 +1,145 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <report
+            id="print_absensi_ruang"
+            string="Print Registrasi Peserta Uji"
+            model="sis.kegiatan"
+            report_type="qweb-pdf"
+            file="sis_kegiatan.laporan_absensi_ruang"
+            name="sis_kegiatan.laporan_absensi_ruang"
+        />
+
+        <report
+            id="print_absensi_pengawas"
+            string="Print Absensi Pengawas"
+            model="sis.kegiatan"
+            report_type="qweb-pdf"
+            file="sis_kegiatan.laporan_absensi_pengawas"
+            name="sis_kegiatan.laporan_absensi_pengawas"
+        />
+
+        <report
+            id="print_lampiran_peserta_uji"
+            string="Print Lampiran Peserta Uji"
+            model="sis.kegiatan"
+            report_type="qweb-pdf"
+            file="sis_kegiatan.laporan_lampiran_peserta_uji"
+            name="sis_kegiatan.laporan_lampiran_peserta_uji"
+        />
+
+        <report
+            id="action_report_penegasan_list_peserta"
+            string="Laporan Penegasan List Peserta"
+            model="report.sis_kegiatan.report_penegasan_list_peserta"
+            report_type="qweb-pdf"
+            file="sis_kegiatan.report_penegasan_list_peserta"
+            name="sis_kegiatan.report_penegasan_list_peserta"
+        />
+
+        <report
+            id="print_peserta_report_fr_ia_01"
+            string="Formulir FR.IA.01"
+            model="report.sis_kegiatan.report_fr_ia_01"
+            report_type="qweb-html"
+            file="sis_kegiatan.report_fr_ia_01"
+            name="sis_kegiatan.report_fr_ia_01"
+        />
+        <report
+            id="print_peserta_report_fr_ia_08"
+            string="Formulir FR.IA.08"
+            model="report.sis_kegiatan.report_fr_ia_08"
+            report_type="qweb-html"
+            file="sis_kegiatan.report_fr_ia_08"
+            name="sis_kegiatan.report_fr_ia_08"
+        />
+        <report
+            id="print_peserta_report_fr_ia_11"
+            string="Formulir FR.IA.11"
+            model="report.sis_kegiatan.report_fr_ia_11"
+            report_type="qweb-html"
+            file="sis_kegiatan.report_fr_ia_11"
+            name="sis_kegiatan.report_fr_ia_11"
+        />
+        <report
+            id="print_peserta_report_apl_01"
+            string="Formulir FR.APL.01"
+            model="report.sis_kegiatan.report_fr_apl_01"
+            report_type="qweb-html"
+            file="sis_kegiatan.report_fr_apl_01"
+            name="sis_kegiatan.report_fr_apl_01"
+        />
+        <report
+            id="print_peserta_report_apl_02"
+            string="Formulir FR.APL.02"
+            model="report.sis_kegiatan.report_fr_apl_02"
+            report_type="qweb-html"
+            file="sis_kegiatan.report_fr_apl_02"
+            name="sis_kegiatan.report_fr_apl_02"
+        />
+        <report
+            id="print_peserta_report_apl_05"
+            string="Formulir FR.APL.05"
+            model="report.sis_kegiatan.report_fr_apl_05"
+            report_type="qweb-html"
+            file="sis_kegiatan.report_fr_apl_05"
+            name="sis_kegiatan.report_fr_apl_05"
+        />
+        <report
+            id="print_peserta_report_apl_09"
+            string="Formulir FR.APL.09"
+            model="report.sis_kegiatan.report_fr_apl_09"
+            report_type="qweb-html"
+            file="sis_kegiatan.report_fr_apl_09"
+            name="sis_kegiatan.report_fr_apl_09"
+        />
+        <report
+            id="print_peserta_report_ak_01"
+            string="Formulir FR.AK.01"
+            model="report.sis_kegiatan.report_fr_ak_01"
+            report_type="qweb-html"
+            file="sis_kegiatan.report_fr_ak_01"
+            name="sis_kegiatan.report_fr_ak_01"
+        />
+        <report
+            id="print_peserta_report_ak_02"
+            string="Formulir FR.AK.02"
+            model="report.sis_kegiatan.report_fr_ak_02"
+            report_type="qweb-html"
+            file="sis_kegiatan.report_fr_ak_02"
+            name="sis_kegiatan.report_fr_ak_02"
+        />
+        <report
+            id="print_peserta_report_ak_03"
+            string="Formulir FR.AK.03"
+            model="report.sis_kegiatan.report_fr_ak_03"
+            report_type="qweb-html"
+            file="sis_kegiatan.report_fr_ak_03"
+            name="sis_kegiatan.report_fr_ak_03"
+        />
+        <report
+            id="print_peserta_report_ak_04"
+            string="Formulir FR.AK.04"
+            model="report.sis_kegiatan.report_fr_ak_04"
+            report_type="qweb-html"
+            file="sis_kegiatan.report_fr_ak_04"
+            name="sis_kegiatan.report_fr_ak_04"
+        />
+        <report
+            id="print_peserta_report_surat_pernyataan"
+            string="Formulir Surat Pernyataan"
+            model="report.sis_kegiatan.report_surat_pernyataan"
+            report_type="qweb-html"
+            file="sis_kegiatan.report_surat_pernyataan"
+            name="sis_kegiatan.report_surat_pernyataan"
+        />
+        <report
+            id="print_peserta_report_paket_01"
+            string="Formulir Paket 01"
+            model="report.sis_kegiatan.report_paket_01"
+            report_type="qweb-html"
+            file="sis_kegiatan.report_paket_01"
+            name="sis_kegiatan.report_paket_01"
+        />
+    </data>
+</odoo>

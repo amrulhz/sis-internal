@@ -1,0 +1,14 @@
+<odoo>
+  <data>
+    <record model="ir.ui.view" id="view_institusi_form3">
+      <field name="name">sis.kontak.institusi.invoice.form</field>
+      <field name="model">sis.kontak.institusi</field>
+      <field name="inherit_id" ref="sis_kontak.sis_kontak_institusi_form_view"/>
+      <field name="arch" type="xml">
+          <field name="fax" position="after">
+            <field name="skema_pajak"/>
+          </field>
+      </field>
+    </record>
+  </data>
+</odoo>

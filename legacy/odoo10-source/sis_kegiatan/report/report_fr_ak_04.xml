@@ -1,0 +1,146 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+	<template id="report_fr_ak_04">
+		<t t-call="report.html_container">
+			<t t-foreach="docs" t-as="o">
+				<div class="header">
+					<table style="width: 100%;">
+						<tr>
+							<td width="30%">
+								<img src="/sis_kegiatan/static/src/img/logo.png" width="200" />
+							</td>
+							<td width="40%" style="font-size: 14px; text-align: center;"><strong>FORMULIR <br /> BANDING ASESMEN</strong></td>
+							<td width="30%" style="font-size: 10px;">
+								<table style="width: 100%; padding: 10px;">
+									<tr>
+										<td style="width: 40%;">Kode Dokumen</td>
+										<td style="width: 10%;">:</td>
+										<td style="width: 50%;">FR.AK.04</td>
+									</tr>
+									<tr>
+										<td>Versi</td>
+										<td>:</td>
+										<td><span t-esc="data['rev']"/></td>
+									</tr>
+									<tr>
+										<td>Berlaku Sejak</td>
+										<td>:</td>
+										<td>1 September 2020</td>
+									</tr>
+								</table>
+							</td>
+						</tr>
+					</table>
+					<div class="text-center" style="border-top: 1px solid black;" />
+				</div>
+
+				<div class="page">
+					<style type="text/css">
+						.pagebreak { page-break-before: always; }
+						.table-header-right td {padding: 5px;}
+						.blue-bg {color: #fff; background-color: #191970;}
+
+						.table-border {
+							border: 1px solid black;
+							border-collapse: collapse;
+						}
+						.table-border tr td {
+							border: 1px solid black;
+							padding: 8px;
+						}
+
+						.table-border-outside {
+							border: 1px solid black;
+							border-collapse: collapse;
+						}
+						.table-border-outside tr td {
+							padding: 8px;
+						}
+
+						.table-border-top {
+							border-top: 1px solid black;
+							border-collapse: collapse;
+						}
+					</style>
+					<table style="width: 100%;" class="table-border">
+						<tr>
+							<td colspan="5" style="color: #fff; background-color: #191970;"><strong>FR.AK.04 - BANDING ASESMEN</strong></td>
+						</tr>
+						<tr>
+							<td width="15%">Nama Peserta Uji</td>
+							<td width="1%">:</td>
+							<td width="86%" colspan="3"><t t-esc="data['asesi']"/></td>
+						</tr>
+						<tr>
+							<td width="15%">Nama Asesor</td>
+							<td width="1%">:</td>
+							<td width="86%" colspan="3"><t t-esc="data['asesor1']"/></td>
+						</tr>
+						<tr>
+							<td width="15%">Tanggal Asesmen</td>
+							<td width="1%">:</td>
+							<td width="86%" colspan="3"><t t-esc="data['activity_date']"/></td>
+						</tr>
+						<tr>
+							<td width="86%" colspan="3"><strong>Jawablah dengan Ya atau Tidak pertanyaan-pertanyaan berikut ini :</strong></td>
+							<td width="7%" style="text-align:center;"><strong>Ya</strong></td>
+							<td width="7%" style="text-align:center;"><strong>Tidak</strong></td>
+						</tr>
+						<tr>
+							<td width="86%" colspan="3">Apakah Proses Banding telah dijelaskan kepada Anda?</td>
+							<td width="7%" style="text-align:center;">✓</td>
+							<td width="7%" style="text-align:center;"></td>
+						</tr>
+						<tr>
+							<td width="86%" colspan="3">Apakah Anda telah mendiskusikan Banding dengan Asesor?</td>
+							<td width="7%" style="text-align:center;">✓</td>
+							<td width="7%" style="text-align:center;"></td>
+						</tr>
+						<tr>
+							<td width="86%" colspan="3">Apakah Anda mau melibatkan “orang lain” membantu Anda dalam Proses Banding?</td>
+							<td width="7%" style="text-align:center;">✓</td>
+							<td width="7%" style="text-align:center;"></td>
+						</tr>
+						<tr>
+							<td colspan="5">
+								Banding ini diajukan atas Keputusan Asesmen yang dibuat terhadap Skema Sertifikasi berikut :<br />
+								Skema Sertifikasi : <strong><t t-esc="data['schema']"/> - <t t-esc="data['qualification']"/> KKNI</strong><br />
+								No. Skema Sertifikasi : <strong><t t-esc="data['schema_no']"/></strong><br />
+							</td>
+						</tr>
+						<tr>
+							<td colspan="5">
+								Banding ini diajukan atas alasan sebagai berikut :
+								<br /><br /><br /><br /><br />
+							</td>
+						</tr>
+						<tr>
+							<td colspan="5">
+								Anda mempunyai hak mengajukan banding jika Anda menilai proses asesmen tidak sesuai SOP dan tidak memenuhi prinsip Asesmen.
+							</td>
+						</tr>
+						<tr>
+							<td colspan="5">
+								Tanggal: <t t-esc="data['today']"/>
+							</td>
+						</tr>
+					</table>
+					<span style="color: blue; font-size: 14px;">
+						<strong><i>Form ini cetakan komputer pada tanggal: <t t-esc="data['today']"/>, Tidak Ada Tanda Tangan</i></strong>
+					</span>
+				</div>
+
+				<div class="footer">
+					<table style="width: 100%; border-top: 1px solid black; border-collapse: collapse;">
+						<tr>
+							<td width="90%" style="font-size: 10px; text-align: center;">
+								FORMULIR FR.AK.04 <br /> LEMBAGA SERTIFIKASI PROFESI PERBANKAN 2021
+							</td>
+							<td width="10%" style="background-color: brown; text-align: center;"><strong><span class="page" /></strong></td>
+						</tr>
+					</table>
+				</div>
+			</t>
+		</t>
+	</template>
+</odoo>

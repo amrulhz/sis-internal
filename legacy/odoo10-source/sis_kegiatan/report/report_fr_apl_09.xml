@@ -1,0 +1,159 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+	<template id="report_fr_apl_09">
+		<t t-call="report.html_container">
+			<t t-foreach="docs" t-as="o">
+				<div class="header">
+					<table style="width: 100%;">
+						<tr>
+							<td width="30%">
+								<img src="/sis_kegiatan/static/src/img/logo.png" width="200" />
+							</td>
+							<td width="40%" style="font-size: 14px; text-align: center;"><strong>FORMULIR <br /> PERTANYAAN WAWANCARA</strong></td>
+							<td width="30%" style="font-size: 10px;">
+								<table style="width: 100%; padding: 10px;">
+									<tr>
+										<td style="width: 40%;">Kode Dokumen</td>
+										<td style="width: 10%;">:</td>
+										<td style="width: 50%;">FR.IA.09</td>
+									</tr>
+									<tr>
+										<td>Versi</td>
+										<td>:</td>
+										<td><span t-esc="data['rev']"/></td>
+									</tr>
+									<tr>
+										<td>Berlaku Sejak</td>
+										<td>:</td>
+										<td>1 September 2020</td>
+									</tr>
+								</table>
+							</td>
+						</tr>
+					</table>
+					<div class="text-center" style="border-top: 1px solid black;" />
+				</div>
+
+				<div class="page">
+					<style type="text/css">
+						.pagebreak { page-break-before: always; }
+						.table-header-right td {padding: 5px;}
+						.blue-bg {color: #fff; background-color: #191970;}
+
+						.table-border {
+							border: 1px solid black;
+							border-collapse: collapse;
+						}
+						.table-border tr td {
+							border: 1px solid black;
+							padding: 8px;
+						}
+
+						.table-border-outside {
+							border: 1px solid black;
+							border-collapse: collapse;
+						}
+						.table-border-outside tr td {
+							padding: 8px;
+						}
+
+						.table-border-top {
+							border-top: 1px solid black;
+							border-collapse: collapse;
+						}
+					</style>
+					<table style="width: 100%;" class="table-border">
+						<tr>
+							<td colspan="4" style="color: #fff; background-color: #191970;"><strong>FR.IA.09 - PERTANYAAN WAWANCARA</strong></td>
+						</tr>
+						<tr>
+							<td width="24%" rowspan="2">Skema Sertifikasi</td>
+							<td width="24%">Judul</td>
+							<td width="2%">:</td>
+							<td width="50%"><strong><t t-esc="data['schema']"/> - <t t-esc="data['qualification']"/> KKNI</strong></td>
+						</tr>
+						<tr>
+							<td>Nomor</td>
+							<td>:</td>
+							<td><strong><t t-esc="data['schema_no']"/></strong></td>
+						</tr>
+					</table>
+					<br />
+
+					<table style="width: 100%;" class="table-border">
+						<tr><td style="color: #fff; background-color: #191970;" colspan="5"><strong>PANDUAN ASESMEN MANDIRI</strong></td></tr>
+						<tr>
+							<td colspan="5">
+								<strong>Instruksi:</strong>
+								<ul>
+									<li>Baca setiap pertanyaan mandiri di kolom sebelah kiri</li>
+									<li>Beri tanda centang (✓) pada kotak jika Anda yakin dapat melakukan tugas yang dijelaskan.</li>
+									<li>Isi kolom di sebelah kanan dengan bukti yang relevan yang Anda miliki untuk menunjukkan bahwa Anda melakukan tugas-tugas ini.</li>
+								</ul>
+							</td>
+						</tr>
+
+						<tr>
+							<td colspan="2"><strong>Soal</strong></td>
+							<td><strong>K</strong></td>
+							<td><strong>BK</strong></td>
+							<td><strong>Bukti yang relevan</strong></td>
+						</tr>
+						<t t-foreach="data['data_hasil_uji']" t-as="hu">
+							<tr>
+								<td width="2%"><t t-esc="hu['no']"/>.</td>
+								<td width="60%"><t t-esc="hu['soal']"/></td>
+								<td width="2%"><t t-if="hu['is_correct'] == True">✓</t></td>
+								<td width="2%"><t t-if="hu['is_correct'] == False">✓</t></td>
+								<td></td>
+							</tr>
+						</t>
+					</table>
+					<br />
+
+					<table class="table-border" width="100%">
+						<tr>
+							<td width="33%" valign="top">Nama Asesi: <t t-esc="data['asesi']"/></td>
+							<td width="34%" valign="top">Tanggal: <t t-esc="data['activity_date']"/></td>
+							<td width="33%" valign="top">Tanda Tangan Asesi:<br /><br /><br /><br /></td>
+						</tr>
+						<tr><td style="color: #fff; background-color: #191970;" colspan="5"><strong>DITINJAU OLEH ASESOR:</strong></td></tr>
+						<tr>
+							<td width="33%">
+								Nama Asesor: <br /><br />
+								Asesor 1: <t t-esc="data['asesor1']"/><br /><br />
+								MET: <t t-esc="data['asesor1_nia']"/><br /><br /><br /><br />
+								Asesor 2: <t t-esc="data['asesor2']"/><br /><br />
+								MET: <t t-esc="data['asesor2_nia']"/><br /><br />
+							</td>
+							<td width="34%" valign="top">
+								Rekomendasi: <br /><br />
+								Asesmen dapat/tidak dapat dilanjutkan
+							</td>
+							<td width="33%">
+								Tanda Tangan dan Tanggal: <br /><br />
+								Asesor 1: <t t-esc="data['asesor1']"/><br /><br /><br /><br /><br />
+								Asesor 2: <t t-esc="data['asesor2']"/><br /><br /><br /><br /><br />
+							</td>
+						</tr>
+					</table>
+					<br />
+					<span style="color: blue; font-size: 14px;">
+						<strong><i>Form ini cetakan komputer pada tanggal: <t t-esc="data['today']"/>, Tidak Ada Tanda Tangan</i></strong>
+					</span>
+				</div>
+
+				<div class="footer">
+					<table style="width: 100%; border-top: 1px solid black; border-collapse: collapse;">
+						<tr>
+							<td width="90%" style="font-size: 10px; text-align: center;">
+								FORMULIR FR.IA.09 <br /> LEMBAGA SERTIFIKASI PROFESI PERBANKAN 2021
+							</td>
+							<td width="10%" style="background-color: brown; text-align: center;"><strong><span class="page" /></strong></td>
+						</tr>
+					</table>
+				</div>
+			</t>
+		</t>
+	</template>
+</odoo>

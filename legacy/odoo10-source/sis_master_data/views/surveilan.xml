@@ -1,0 +1,241 @@
+<odoo>
+  <data>
+    	
+	<!-- ### Membuat Tampilan Tree/List Surveilan Assessment Category ### -->
+	<record model="ir.ui.view" id="surveilan_assessment_category_tree_view">
+	    <field name="name">sis.md.surveilan.assessment_category.tree</field>
+	    <field name="model">sis.md.surveilan.assessment_category</field>
+	    <field name="arch" type="xml">
+	        <tree string="Asesment Kategori">
+				<field name="sequence" widget="handle"/>
+	            <field name="name"/>
+				<field name="code"/>
+	            <field name="active"/>
+	        </tree>
+	    </field>
+	</record>
+	<!-- ### Membuat Tampilan Tree/List Surveilan Assessment Question ### -->
+	<record model="ir.ui.view" id="surveilan_assessment_question_tree_view">
+	    <field name="name">sis.md.surveilan.assessment_question.tree</field>
+	    <field name="model">sis.md.surveilan.assessment_question</field>
+	    <field name="arch" type="xml">
+	        <tree string="Asesment Question">
+				<field name="sequence" widget="handle"/>
+				<field name="id_surveilan_assessment_category"/>
+	            <field name="name"/>
+				<field name="code"/>
+				<field name="type"/>
+	            <field name="active"/>
+	        </tree>
+	    </field>
+	</record>
+	<!-- ### Membuat Tampilan Tree/List Surveilan Assessment Question Sub ### -->
+	<record model="ir.ui.view" id="surveilan_assessment_question_sub_tree_view">
+	    <field name="name">sis.md.surveilan.assessment_question_sub.tree</field>
+	    <field name="model">sis.md.surveilan.assessment_question_sub</field>
+	    <field name="arch" type="xml">
+	        <tree string="Asesment Question Sub">
+				<field name="sequence" widget="handle"/>
+	            <field name="name"/>
+				<field name="code"/>
+	            <field name="active"/>
+	        </tree>
+	    </field>
+	</record>
+	<!-- ### Membuat Tampilan Tree/List Surveilan Payment Category ### -->
+	<record model="ir.ui.view" id="surveilan_payment_category_tree_view">
+	    <field name="name">sis.md.payment_category.tree</field>
+	    <field name="model">sis.md.payment_category</field>
+	    <field name="arch" type="xml">
+	        <tree string="Payment Category">
+				<field name="sequence" widget="handle"/>
+	            <field name="code"/>
+	            <field name="name"/>
+	            <field name="active"/>
+	        </tree>
+	    </field>
+	</record>
+
+	<!-- ### Membuat Tampilan Form Surveilan Assessment Category ### -->
+	<record model="ir.ui.view" id="surveilan_assessment_category_form_view">
+	    <field name="name">sis.md.surveilan.assessment_category.form</field>
+	    <field name="model">sis.md.surveilan.assessment_category</field>
+	    <field name="arch" type="xml">
+	        <form string="Asesment Kategori">
+	            <sheet>
+		            <div class="oe_button_box" name="button_box">
+						<button name="toggle_active" type="object" class="oe_stat_button" icon="fa-archive">
+							<field name="active" widget="boolean_button" options='{"terminology": "archive"}'/>
+						</button>
+					</div>
+	                <group>
+						<field name="name"/>
+						<field name="code"/>
+	                </group>
+	            </sheet>
+				<div class="oe_chatter">
+					<field name="message_follower_ids" widget="mail_followers" groups="base.group_user"/>
+					<field name="message_ids" widget="mail_thread"/>
+				</div>
+	        </form>
+	    </field>
+	</record>
+	<!-- ### Membuat Tampilan Form Surveilan Assessment Question ### -->
+	<record model="ir.ui.view" id="surveilan_assessment_question_form_view">
+	    <field name="name">sis.md.surveilan.assessment_question.form</field>
+	    <field name="model">sis.md.surveilan.assessment_question</field>
+	    <field name="arch" type="xml">
+	        <form string="Asesment Question">
+	            <sheet>
+		            <div class="oe_button_box" name="button_box">
+						<button name="toggle_active" type="object" class="oe_stat_button" icon="fa-archive">
+							<field name="active" widget="boolean_button" options='{"terminology": "archive"}'/>
+						</button>
+					</div>
+	                <group>
+						<field name="name"/>
+						<field name="code"/>
+						<field name="type"/>
+						<field name="id_surveilan_assessment_category" options="{'no_create': True}"/>
+	                </group>
+					<notebook>
+					  <page string="Sub-Question">
+						<field name="assessment_question_sub" context="{'id_assessment_question': active_id}">
+						  <tree>
+							<field name="name"/>
+							<field name="code"/>
+							<field name="type"/>
+							<field name="active"/>
+						  </tree>
+						  <form>
+							<div class="oe_button_box" name="button_box">
+								<button name="toggle_active" type="object" class="oe_stat_button" icon="fa-archive">
+									<field name="active" widget="boolean_button" options='{"terminology": "archive"}'/>
+								</button>
+							</div>
+							<group>
+								<field name="name"/>
+								<field name="code"/>
+								<field name="type"/>
+							</group>
+						  </form>
+						</field>
+					  </page>
+					</notebook>
+	            </sheet>
+				<div class="oe_chatter">
+					<field name="message_follower_ids" widget="mail_followers" groups="base.group_user"/>
+					<field name="message_ids" widget="mail_thread"/>
+				</div>
+	        </form>
+	    </field>
+	</record>
+	<!-- ### Membuat Tampilan Form Surveilan Assessment Question Sub ### -->
+	<record model="ir.ui.view" id="surveilan_assessment_question_sub_form_view">
+	    <field name="name">sis.md.surveilan.assessment_question_sub.form</field>
+	    <field name="model">sis.md.surveilan.assessment_question_sub</field>
+	    <field name="arch" type="xml">
+	        <form string="Asesment Question Sub">
+	            <sheet>
+		            <div class="oe_button_box" name="button_box">
+						<button name="toggle_active" type="object" class="oe_stat_button" icon="fa-archive">
+							<field name="active" widget="boolean_button" options='{"terminology": "archive"}'/>
+						</button>
+					</div>
+	                <group>
+						<field name="name"/>
+						<field name="code"/>
+						<field name="type"/>
+	                </group>
+	            </sheet>
+				<div class="oe_chatter">
+					<field name="message_follower_ids" widget="mail_followers" groups="base.group_user"/>
+					<field name="message_ids" widget="mail_thread"/>
+				</div>
+	        </form>
+	    </field>
+	</record>
+	<!-- ### Membuat Tampilan Form Surveilan Payment Category ### -->
+	<record model="ir.ui.view" id="surveilan_payment_category_form_view">
+	    <field name="name">sis.md.payment_category.form</field>
+	    <field name="model">sis.md.payment_category</field>
+	    <field name="arch" type="xml">
+	        <form string="Payment Category">
+	            <sheet>
+		            <div class="oe_button_box" name="button_box">
+						<button name="toggle_active" type="object" class="oe_stat_button" icon="fa-archive">
+							<field name="active" widget="boolean_button" options='{"terminology": "archive"}'/>
+						</button>
+					</div>
+	                <group>
+						<field name="code"/>
+						<field name="name"/>
+	                </group>
+					<notebook>
+					  <page string="Payment">
+						<field name="payment" context="{'id_payment_category': active_id}">
+						  <tree>
+							<field name="name"/>
+							<field name="active"/>
+						  </tree>
+						  <form>
+							<div class="oe_button_box" name="button_box">
+								<button name="toggle_active" type="object" class="oe_stat_button" icon="fa-archive">
+									<field name="active" widget="boolean_button" options='{"terminology": "archive"}'/>
+								</button>
+							</div>
+							<group>
+								<field name="image"/>
+								<field name="name"/>
+								<field name="desc" widget="html"/>
+							</group>
+						  </form>
+						</field>
+					  </page>
+					</notebook>
+	            </sheet>
+				<div class="oe_chatter">
+					<field name="message_follower_ids" widget="mail_followers" groups="base.group_user"/>
+					<field name="message_ids" widget="mail_thread"/>
+				</div>
+	        </form>
+	    </field>
+	</record>
+	
+	<!-- ### Membuat Action/Event Object surveilan assessment category ### -->
+	<record model="ir.actions.act_window" id="surveilan_assessment_category_list_action">
+	    <field name="name">Surveilan Assessment Category</field>
+	    <field name="res_model">sis.md.surveilan.assessment_category</field>
+	    <field name="view_type">form</field>
+	    <field name="view_mode">tree,form</field>
+	    <field name="help" type="html">
+	        <p class="oe_view_nocontent_create">Buatlah Kategory Asesmen Surveilan...</p>
+	    </field>
+	</record>
+	<!-- ### Membuat Action/Event Object surveilan assessment question ### -->
+	<record model="ir.actions.act_window" id="surveilan_assessment_question_list_action">
+	    <field name="name">Surveilan Assessment Question</field>
+	    <field name="res_model">sis.md.surveilan.assessment_question</field>
+	    <field name="view_type">form</field>
+	    <field name="view_mode">tree,form</field>
+	    <field name="help" type="html">
+	        <p class="oe_view_nocontent_create">Buatlah Pertanyaan Asesmen Surveilan...</p>
+	    </field>
+	</record>
+	<!-- ### Membuat Action/Event Object surveilan payment category ### -->
+	<record model="ir.actions.act_window" id="surveilan_payment_category_list_action">
+	    <field name="name">Surveilan Payment Category</field>
+	    <field name="res_model">sis.md.payment_category</field>
+	    <field name="view_type">form</field>
+	    <field name="view_mode">tree,form</field>
+	    <field name="help" type="html">
+	        <p class="oe_view_nocontent_create">Buatlah Kategory Pembayaran...</p>
+	    </field>
+	</record>
+
+    <menuitem id="surveilan_assessment_category_sis_menu" name="Surveilan Category" parent="konfigurasi_sis_menu" action="surveilan_assessment_category_list_action" sequence="14"/>
+    <menuitem id="surveilan_assessment_question_sis_menu" name="Surveilan Question" parent="konfigurasi_sis_menu" action="surveilan_assessment_question_list_action" sequence="14"/>
+	<menuitem id="surveilan_payment_category_sis_menu" name="Payment Category" parent="konfigurasi_sis_menu" action="surveilan_payment_category_list_action" sequence="14"/>
+
+  </data>
+</odoo>

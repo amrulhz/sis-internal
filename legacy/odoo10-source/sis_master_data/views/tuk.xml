@@ -1,0 +1,168 @@
+<odoo>
+  <data>
+    	
+	<!-- ### Membuat Tampilan Tree/List TUK ### -->
+	<record model="ir.ui.view" id="tuk_tree_view">
+	    <field name="name">sis.md.tuk.tree</field>
+	    <field name="model">sis.md.tuk</field>
+	    <field name="arch" type="xml">
+	        <tree string="Tempat Uji Kompetensi">
+				<field name="kode"/>
+	            <field name="name"/>
+	            <field name="no_sk"/>
+	            <field name="tanggal_tuk"/>
+	            <field name="total_kuota"/>
+	            <field name="telepon"/>
+	            <field name="kota"/>
+				<field name="provinsi"/>
+				<field name="zona_waktu"/>
+	        </tree>
+	    </field>
+	</record>
+    <!-- Membuat tampilan search TUK -->
+    <record model="ir.ui.view" id="sis_tuk_search_view">
+      <field name="name">sis.md.tuk.search</field>
+      <field name="model">sis.md.tuk</field>
+      <field name="arch" type="xml">
+        <search>
+          <field name="name"/>
+          <field name="no_sk"/>
+          <field name="kode"/>
+          <filter name="is_active" string="Aktif" domain="[('active','=',True)]"/>
+          <group string="Dikelompokkan:">
+            <filter name="by_kota" string="Kota/Kabupaten" context="{'group_by':'kota'}"/>
+            <filter name="by_provinsi" string="Provinsi" context="{'group_by':'provinsi'}"/>
+            <filter name="by_zona_waktu" string="Zona Waktu" context="{'group_by':'zona_waktu'}"/>
+          </group>
+        </search>
+      </field>
+    </record>
+	<!-- ### Membuat Tampilan Form TUK ### -->
+	<record model="ir.ui.view" id="tuk_form_view">
+	    <field name="name">sis.md.tuk.form</field>
+	    <field name="model">sis.md.tuk</field>
+	    <field name="arch" type="xml">
+	        <form string="Tempat Uji Kompetensi">
+	            <sheet>
+		            <div class="oe_button_box" name="button_box">
+						<button name="toggle_active" type="object" class="oe_stat_button" icon="fa-archive">
+							<field name="active" widget="boolean_button" options='{"terminology": "archive"}'/>
+						</button>
+					</div>
+	                <group>
+						<group>
+							<field name="kode"/>
+							<field name="name"/>
+                    		<label for="address1" string="Alamat Tempat Uji Kompetensi"/>
+							<div class="o_address_format">
+								<field name="address1" placeholder="Jalan..." class="o_address_street"/>
+								<field name="address2" placeholder="Jalan..." class="o_address_street"/>
+								<field name="kota" placeholder="Kota" class="o_address_city"/>
+								<field name="provinsi" class="o_address_state" placeholder="Provinsi" options='{"no_open": True}'/>
+								<field name="kode_pos" placeholder="Kode Pos" class="o_address_zip"/>
+							</div>
+						</group>
+						<group>
+							<field name="no_sk"/>
+							<field name="tanggal_tuk"/>
+							<field name="total_kuota"/>
+							<field name="telepon"/>
+							<field name="fax"/>
+							<field name="zona_waktu"/>
+						</group>
+	                </group>
+	                <notebook>
+	                    <page string="Ruang TUK">
+							<field name="ruang_tuks">
+								<tree string="Daftar Ruang">
+									<field name="name" string="Nama Ruangan"/>
+									<field name="kapasitas" string="Kapasitas(orang)"/>
+									<field name="ukuran" string="Ukuran"/>
+								</tree>
+								<form>
+									<group string="Informasi">
+										<field name="name"/>
+										<field name="kapasitas"/>
+										<field name="ukuran"/>
+									</group>
+								</form>
+							</field>
+						</page>
+	                </notebook>
+	            </sheet>
+				<div class="oe_chatter">
+					<field name="message_follower_ids" widget="mail_followers" groups="base.group_user"/>
+					<field name="message_ids" widget="mail_thread"/>
+				</div>
+	        </form>
+	    </field>
+	</record>
+	
+	<!-- ### Membuat Action/Event Object TUK ### -->
+	<record model="ir.actions.act_window" id="tuk_list_action">
+	    <field name="name">Tempat Uji Kompetensi</field>
+	    <field name="res_model">sis.md.tuk</field>
+	    <field name="view_type">form</field>
+	    <field name="view_mode">tree,form</field>
+		<field name="context">{"search_default_is_active":True}</field>
+      	<field name="search_view_id" ref="sis_tuk_search_view"/> 
+	    <field name="help" type="html">
+	        <p class="oe_view_nocontent_create">Buatlah tempat uji kompetensi...</p>
+	    </field>
+	</record>
+
+	<!-- ### Membuat Tampilan Tree/List Ruang TUK ### -->
+	<record model="ir.ui.view" id="ruang_tuk_tree_view">
+	    <field name="name">sis.md.ruang_tuk.tree</field>
+	    <field name="model">sis.md.ruang_tuk</field>
+	    <field name="arch" type="xml">
+	        <tree string="Ruang Tempat Uji Kompetensi">
+				<field name="name"/>
+				<field name="tuk_id"/>
+				<field name="kapasitas"/>
+				<field name="ukuran"/>
+	        </tree>
+	    </field>
+	</record>
+	
+	<!-- ### Membuat Tampilan Form Ruang TUK ### -->
+	<record model="ir.ui.view" id="ruang_tuk_form_view">
+		<field name="name">sis.md.ruang_tuk.form</field>
+		<field name="model">sis.md.ruang_tuk</field>
+		<field name="arch" type="xml">
+			<form string="Ruang Tempat Uji Kompetensi">
+				<sheet>
+					<group>
+						<group string="Informasi">
+							<field name="tuk_id"/>
+							<field name="name"/>
+							<field name="kapasitas"/>
+							<field name="ukuran" />
+						</group>
+					</group>
+				</sheet>
+				<div class="oe_chatter">
+					<field name="message_follower_ids" widget="mail_followers" groups="base.group_user"/>
+					<field name="message_ids" widget="mail_thread"/>
+				</div>				
+			</form>
+		</field>
+	</record>
+
+	<!-- ### Membuat Action/Event Object Ruang TUK ### -->
+	<record model="ir.actions.act_window" id="ruang_tuk_list_action">
+		<field name="name">Ruang Tempat Uji Kompetensi</field>
+		<field name="res_model">sis.md.ruang_tuk</field>
+		<field name="view_type">form</field>
+		<field name="view_mode">tree,form</field>
+		<field name="help" type="html">
+			<p class="oe_view_nocontent_create">Buatlah ruang tempat uji kompetensi...</p>
+		</field>		
+	</record>
+
+	<menuitem id="main_tuk_menu" name="Tempat Uji Kompetensi (TUK)" parent="main_sis_menu" sequence="3"/>
+	<menuitem id="tuk_menu" name="Tempat Uji Kompetensi" parent="main_tuk_menu" action="tuk_list_action" sequence="1"/>
+	<menuitem id="ruang_tuk_menu" name="Ruang TUK" parent="main_tuk_menu" action="ruang_tuk_list_action" sequence="2"/>
+
+  </data>
+</odoo>

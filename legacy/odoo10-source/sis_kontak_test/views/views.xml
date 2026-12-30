@@ -1,0 +1,27 @@
+<odoo>
+  <data>
+    <record model="ir.ui.view" id="view_partner_form3">
+      <field name="name">sis.kontak.partner.test.form</field>
+      <field name="model">sis.kontak.partner</field>
+      <field name="inherit_id" ref="sis_kontak.sis_kontak_partner_form_view"/>
+      <field name="arch" type="xml">
+          <button name="document_view" position="before">
+            <button class="oe_stat_button" name="sertifikat_view" type="object" icon="fa-certificate">
+                <field string="Sertifikat" name="sertifikat_count" widget="statinfo"/>
+            </button>
+          </button>
+          <page name="tab_riwayat_sertifikasi" position="inside">
+            <field name="hasil_uji">
+              <tree create="0">
+                <field name="skema_sertifikasi" string="Skema Sertifikasi"/>
+                <field name="kegiatan" string="Kegiatan"/>
+                <field name="start_time" string="Waktu Mulai"/> 
+                <field name="end_time" string="Waktu Selesai"/> 
+                <field name="state"/>                   
+              </tree>
+            </field>
+          </page>
+      </field>
+    </record>
+  </data>
+</odoo>

@@ -1,0 +1,371 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+<template id="laporan_konfirmasi_pembayaran">
+    <t t-call="report.html_container">
+    	<t t-foreach="docs" t-as="o">
+	        <t t-call="report.external_layout">
+				<div class="page">
+					<style type="text/css">
+						.pagebreak { page-break-before: always; }
+					</style>
+					<div style="margin: auto;background: #fff;">				
+						<table style="width: 100%;">
+							<tr> <!-- Bagian Logo Header -->
+								<td style="vertical-align: middle;">
+									<!-- line-height: 15px; color sebelumnya: #00336B -->
+									<div style="color: #000000;text-align: left;vertical-align: middle;line-height: 1.5em">
+										Menara IBI <br/>
+										Jl. Fatmawati Raya No. 2-4, <br/>
+										Gandaria Selatan, Cilandak <br/>
+										Jakarta Selatan,12430 <br/>
+										Tel: +6221 75901547 | Email: sekretariat@lspp.or.id
+									</div>
+								</td>
+								<td style="vertical-align: middle;text-align: right;">
+									<img src="/sis_invoice/static/logo-pt.png" width="180" alt="Logo LSPP"/>
+									<img src="/sis_invoice/static/logo-new.jpg" width="180" alt="Logo LSPP"/>
+								</td>
+							</tr> <!-- Akhir Bagian Logo Header -->
+							<tr>
+								<td colspan="2">
+									<div style="background: #00336B; height: 3px; margin: 10px 0;"></div>
+								</td>
+							</tr>
+							<tr> <!-- Bagian Kepada Yth. -->
+								<td colspan="2">
+									<table width="100%" style="box-sizing: border-box; color: #000;font-size: 14px;margin-top: 20px;">
+										<tr>
+											<td style="vertical-align: top;width: 55%">
+												<strong>Nomor: </strong> <span t-field="o.invoice.nomor_invoice" /><br /><br />
+												<strong>Kepada Yth.</strong><br />
+												<t t-if="o.invoice.tipe_pembayaran == 'perusahaan'">
+													<span t-field="o.invoice.institusi" />
+												</t>
+												<t t-if="o.invoice.tipe_pembayaran == 'pribadi'">
+													<span t-field="o.invoice.customer.name"/><br/>
+													<span t-field="o.invoice.institusi" />
+													<br /><br />
+													<span t-field="o.invoice.customer.street" /><br />
+													<span t-field="o.invoice.customer.street2" /><br />
+													<span t-field="o.invoice.customer.city" /> <span t-field="o.invoice.customer.state" /> <span t-field="o.invoice.customer.zip" /><br />
+													<span t-field="o.invoice.customer.country" /><br /><br />	
+												</t>
+												<t t-if="o.invoice.pic.street_invoice != ''">
+													<br /><br />
+													<span t-field="o.invoice.pic.street_invoice" /><br />
+													<span t-field="o.invoice.pic.street2_invoice" /><br />
+													<span t-field="o.invoice.pic.city_invoice.name" /> <span t-field="o.invoice.pic.state_invoice.name" /> <span t-field="o.invoice.pic.zip_invoice" /><br />
+													<span t-field="o.invoice.pic.country_invoice.name" /><br /><br />
+												</t>
+												<t t-if="o.invoice.pic">
+													<strong>Up: Yth. Bpk/Ibu </strong><span t-field="o.invoice.pic" />
+													<br /><br />
+												</t>													
+											</td>
+											<td style="vertical-align: top;width: 45%">
+												<div style="font-size: 14px; line-height: 1.5em; text-align: right;">
+													Jakarta, <span t-esc="o.invoice._mapping_local_month(context_timestamp(datetime.datetime.now()).strftime('%d %B %Y'))"/>
+												</div>
+											</td>
+										</tr>
+									</table>
+								</td>
+							</tr> <!-- Akhir Bagian Kepada Yth. -->
+							<tr> <!-- Bagian Isi -->
+								<td colspan="2">
+									<table width="100%" style="margin-top: 10px;">
+										<tr>
+											<td><div><strong>Perihal: </strong>Konfirmasi Pembayaran atas Biaya <span t-field="o.invoice.kegiatan.tipe_kegiatan" /> 
+											Bidang <span t-field="o.invoice.bidang_uji.name" />
+											tanggal <span t-esc="o.invoice._mapping_local_month(context_timestamp(datetime.datetime.strptime(o.invoice.kegiatan.tanggal_uji, '%Y-%m-%d %H:%M:%S')).strftime('%d %B %Y'))" /></div></td>
+										</tr>
+										<tr>
+											<td>
+												<div style="line-height: 1.5em;">
+													<br />
+													Dengan hormat,<br /><br />
+													Sehubungan dengan Pelaksanaan <span t-field="o.invoice.kegiatan.tipe_kegiatan" /> Bidang <span t-field="o.invoice.bidang_uji.name" /> seperti tersebut pada
+													perihal di atas, dengan ini dapat kami sampaikan hal sebagai berikut:<br /><br />
+													<t t-set="total_orang" t-value="0" />
+													<t t-foreach="o.invoice.rincian_invoices" t-as="l">
+														<t t-set="total_orang" t-value="total_orang+l.jumlah_pesanan"/>
+													</t>
+													<ol type="1" style="margin: 0 0 0 30px;">
+														<li>Terlampir kami sampaikan invoice dan daftar peserta  <span t-field="o.invoice.kegiatan.tipe_kegiatan" />
+														Bidang <span t-field="o.invoice.bidang_uji.name" /> tanggal <span t-esc="o.invoice._mapping_local_month(context_timestamp(datetime.datetime.strptime(o.invoice.kegiatan.tanggal_uji, '%Y-%m-%d %H:%M:%S')).strftime('%d %B %Y'))" />
+														sebanyak <t t-esc="total_orang" /> peserta sebesar <span t-field="o.invoice.total_setelah_pajak" /> (<span t-field="o.invoice.terbilang" />).</li>
+														<li>Jumlah tersebut sudah kami terima pembayarannya tanggal <span t-field="o.tanggal_pembayaran" t-options='{"widget": "date"}' /> pada rekening kami atas nama 
+															<t t-if="o.invoice.tipe_pembayaran == 'pribadi'">
+																Lembaga Sertifikasi Profesi Perbankan, Bank Mandiri Cabang Jakarta Sudirman,
+																No. Rekening 070-00-0000777-8
+															</t>
+															<t t-if="o.invoice.tipe_pembayaran == 'perusahaan'">
+																<span t-field="o.nama_pemilik_bank_tujuan" />, <span t-field="o.nama_bank_tujuan" /> <span t-field="o.cabang_bank_tujuan" />,
+																No. Rekening <span t-field="o.norek_bank_tujuan" />
+															</t>
+														</li>
+														<li>Invoice ini kami kirimkan sebagai syarat administratif kami.</li>
+													</ol>
+												</div>
+											</td>
+										</tr>
+										<tr>
+											<td>
+												<div><br /><br />
+													Demikian agar maklum dan atas perhatiannya, kami ucapkan terima kasih.<br /><br /><br />
+													Hormat kami,<br />
+													Lembaga Sertifikasi Profesi Perbankan<br/><br/><br/><br/><br/><br/><br/><br/>
+													<t t-if="o.invoice.total_setelah_pajak>5000000">
+														I Nyoman Samkara <br/>
+														Direktur Operasional dan Keuangan
+													</t>
+													<t t-else="">
+														Neil Febrina <br/>
+														TL Keuangan dan SDM
+													</t>
+												</div>
+											</td>
+										</tr>										
+									</table>
+								</td>
+							</tr> <!-- Akhir Bagian Isi -->
+						</table>
+						<div class="pagebreak"> </div>						
+						<table style="width: 100%;">
+							<tr> <!-- Bagian Logo Header -->
+								<td style="vertical-align: middle;">
+									<!-- line-height: 15px; color sebelumnya: #00336B -->
+									<div style="color: #000000;text-align: left;vertical-align: middle;line-height: 1.5em">
+										Menara IBI <br/>
+										Jl. Fatmawati Raya No. 2-4, <br/>
+										Gandaria Selatan, Cilandak <br/>
+										Jakarta Selatan,12430 <br/>
+										Tel: +6221 75901547 | Email: sekretariat@lspp.or.id
+									</div>
+								</td>
+								<td style="vertical-align: middle;text-align: right;">
+									<img src="/sis_invoice/static/logo-pt.png" width="180" alt="Logo LSPP"/>
+									<img src="/sis_invoice/static/logo-new.jpg" width="180" alt="Logo LSPP"/>
+								</td>
+							</tr> <!-- Akhir Bagian Logo Header -->
+							<tr>
+								<td colspan="2">
+									<div style="background: #00336B; height: 3px; margin: 10px 0;"></div>
+								</td>
+							</tr>
+							<tr>
+								<td colspan="2">
+									<div style="padding: 20px 0;min-height: 200px;font-size: 14px;">
+										<div style="width: 300px;margin: auto;padding: 10px;border: 2px solid #000;text-transform: uppercase;text-align: center;font-weight: bold;font-size: 15px;">
+											<div>TAGIHAN</div>
+											<div style="margin-top: 5px;">No.<span t-field="o.invoice.nomor_invoice" /></div>
+										</div>
+										<table width="100%" style="margin-top: 20px;">
+											<tr>
+												<td style="vertical-align: top;width: 55%">
+													<strong>Kepada Yth.</strong><br />
+													<t t-if="o.invoice.tipe_pembayaran == 'perusahaan'">
+														<span t-field="o.invoice.institusi" />
+													</t>
+													<t t-if="o.invoice.tipe_pembayaran == 'pribadi'">
+														<span t-field="o.invoice.customer.name"/><br/>
+														<span t-field="o.invoice.institusi" />
+														<br /><br />
+														<span t-field="o.invoice.customer.street" /><br />
+														<span t-field="o.invoice.customer.street2" /><br />
+														<span t-field="o.invoice.customer.city" /> <span t-field="o.invoice.customer.state" /> <span t-field="o.invoice.customer.zip" /><br />
+														<span t-field="o.invoice.customer.country" /><br /><br />
+													</t>
+													<t t-if="o.invoice.pic.street_invoice != ''">
+														<br /><br />
+														<span t-field="o.invoice.pic.street_invoice" /><br />
+														<span t-field="o.invoice.pic.street2_invoice" /><br />
+														<span t-field="o.invoice.pic.city_invoice" /> <span t-field="o.invoice.pic.state_invoice" /> <span t-field="o.invoice.pic.zip_invoice" /><br />
+														<span t-field="o.invoice.pic.country_invoice" /><br /><br />
+													</t>
+													<t t-if="o.invoice.pic">
+														<strong>Up: Yth. Bpk/Ibu </strong><span t-field="o.invoice.pic" />
+														<br />
+														<span t-field="o.invoice.pic.email" /><br />
+														<span t-field="o.invoice.pic.mobile" />
+													</t>													
+												</td>
+												<td style="vertical-align: top;width: 45%">
+													<div style="font-size: 14px; line-height: 1.5em;"><strong>Catatan:</strong><br />
+													Pembayaran harus mencantumkan nomor tagihan.</div>
+												</td>
+											</tr>
+										</table>
+										<br /><br />
+										<strong style="text-transform: uppercase;">Rincian Tagihan</strong>
+										<table width="100%" style="border-collapse: collapse;margin-top: 10px;border: 1px solid #000000;">
+											<tr style="color: #000000;">
+												<td style="padding: 5px 10px;width:40%;font-weight:bold;border: 1px solid #000000;">Keterangan</td>
+												<td style="padding: 5px 10px;width:10%;font-weight:bold;border: 1px solid #000000;">Metode</td>
+												<td style="padding: 5px 10px;width:18%;font-weight:bold;border: 1px solid #000000;">Biaya /peserta</td>
+												<td style="padding: 5px 10px;width:11%;font-weight:bold;border: 1px solid #000000;">Jumlah Peserta</td>
+												<td style="padding: 5px 10px;width:21%;font-weight:bold;border: 1px solid #000000;">Sub-Total</td>
+											</tr>
+											<t t-set="subtotal" t-value="0" />
+											<t t-set="total_pesanan" t-value="0" />
+											<t t-foreach="o.invoice.rincian_invoices" t-as="l">
+												<tr>
+													<td style="padding: 5px 10px;border: 1px solid #000000;vertical-align: top;">
+														Biaya 
+														<t t-if="o.invoice.kegiatan.tipe_kegiatan == 'register'">Uji Kompetensi
+															<span t-field="l.skema_sertifikasi"/>
+														</t>
+														<t t-elif="o.invoice.kegiatan.tipe_kegiatan != 'register'">
+															Sertifikasi Ulang Sertifikat Kompetensi <span t-field="l.skema_sertifikasi"/> <span t-field="o.invoice.kegiatan.cat_refreshment"/>
+														</t>
+														<br /><br /><br />
+														Tanggal: <span t-esc="o.invoice._mapping_local_month(context_timestamp(datetime.datetime.strptime(o.invoice.kegiatan.tanggal_uji, '%Y-%m-%d %H:%M:%S')).strftime('%d %B %Y'))" /><br />
+														di <span t-field="o.invoice.kegiatan.tuk" />, <span t-field="o.invoice.kegiatan.kota" />
+													</td>
+													<td style="padding: 5px 10px;border: 1px solid #000000;vertical-align: top;"><span t-field="l.keterangan" /></td>
+													<td style="padding: 5px 10px;border: 1px solid #000000;vertical-align: top;text-align: right;"><span t-field="l.harga_satuan" /></td>
+													<td style="padding: 5px 10px;border: 1px solid #000000;vertical-align: top;"><span t-field="l.jumlah_pesanan" /> orang</td>
+													<td style="padding: 5px 10px;border: 1px solid #000000;vertical-align: top;text-align: right;"><span t-field="l.subtotal" /></td>
+												</tr>
+												<t t-set="subtotal" t-value="subtotal+l.subtotal"/>
+												<t t-set="total_pesanan" t-value="total_pesanan+l.jumlah_pesanan"/>
+											</t>
+											<tr>
+												<td style="padding: 5px 10px;border: 1px solid #000000;vertical-align: top;color: #000000;" colspan="3">Sub-Total</td>
+												<td style="padding: 5px 10px;border: 1px solid #000000;vertical-align: top;"><t t-esc="total_pesanan" /> orang</td>
+												<td style="padding: 5px 10px;border: 1px solid #000000;vertical-align: top;text-align: right;">Rp <t t-esc="'{0:,.2f}'.format(int(subtotal))"/></td>
+											</tr>
+											<t t-if="o.invoice.diskon > 0">
+											<tr>
+												<td style="padding: 5px 10px;border: 1px solid #000000;vertical-align: top;color: #000000;" colspan="3">Diskon</td>
+												<td style="padding: 5px 10px;border: 1px solid #000000;vertical-align: top;"></td>
+												<td style="padding: 5px 10px;border: 1px solid #000000;vertical-align: top;text-align: right;"><span t-field="o.invoice.diskon" /></td>
+											</tr>
+											</t>
+											<tr>
+												<td style="padding: 5px 10px;border: 1px solid #000000;vertical-align: top;color: #000000;" colspan="3">Total Keseluruhan</td>
+												<td style="padding: 5px 10px;border: 1px solid #000000;vertical-align: top;"><t t-esc="total_pesanan" /> orang</td>
+												<td style="padding: 5px 10px;border: 1px solid #000000;vertical-align: top;text-align: right;"><span t-field="o.invoice.total_setelah_pajak" /></td>
+											</tr>
+										</table>
+										<div style="margin-top: 10px;font-weight: bold;font-style: italic;">Terbilang: # <span t-field="o.invoice.terbilang" /> #</div>
+										<br /><br />
+										<table width="100%;">
+											<tr>
+												<t t-if="o.invoice.tipe_pembayaran=='pribadi'">
+													<td style="width: 50%;">
+														<strong>Pembayaran dilakukan melalui rekening</strong><br /><br />
+														Bank Mandiri <br />
+														Cabang Jakarta Sudirman <br />
+														Nomor rekening: 070-00-0000777-8 <br />
+														Atas nama: Lembaga Sertifikasi Profesi Perbankan
+													</td>
+												</t>
+												<t t-if="o.invoice.tipe_pembayaran=='perusahaan'">
+													<td style="width: 50%;">
+														<strong>Pembayaran dilakukan melalui rekening</strong><br /><br />
+														Bank <span t-field="o.invoice.institusi.nama_bank_va" /> <br />
+														Cabang <span t-field="o.invoice.institusi.cabang_bank_va" /> <br />
+														<t t-if="o.invoice.institusi.norek_bank_va == '070-00-0000777-8'">
+															Nomor rekening: <span t-field="o.invoice.institusi.norek_bank_va" /> <br />
+														</t>
+														<t t-if="o.invoice.institusi.norek_bank_va != '070-00-0000777-8'">
+															Virtual Account: <span t-field="o.invoice.institusi.norek_bank_va" /> <br />
+														</t>
+														Atas nama: <span t-field="o.invoice.institusi.akun_bank_va" />
+													</td>
+												</t>
+												<td style="width: 50%;text-align: right;">
+													<strong>Jakarta, <span t-esc="o.invoice._mapping_local_month(context_timestamp(datetime.datetime.now()).strftime('%d %B %Y'))"/></strong><br />
+													<br/><br/><br/><br/><br/><br/><br/><br/>
+													<t t-if="o.invoice.total_setelah_pajak>5000000">
+														I Nyoman Samkara <br/>
+														Direktur Operasional dan Keuangan
+													</t>
+													<t t-else="">
+														Neil Febrina <br/>
+														TL Keuangan dan SDM
+													</t>
+												</td>
+											</tr>
+											<tr>
+												<td colspan="2" style="width: 100%; color: #aaaaaa; font-size: 12px; line-height: 1.5em;">
+													<br />
+													<strong>Catatan:</strong><br />
+													Mohon abaikan Invoice ini apabila Bpk/Ibu sudah melakukan pembayaran.
+												</td>
+											</tr>
+										</table>
+									</div>
+									<br /><br />
+								</td>
+							</tr>
+						</table>
+					</div>
+					<div class="pagebreak"> </div>
+					<table border="1" width="100%" style="border-collapse: collapse;margin-top: 10px;border: 1px solid #00336B;">
+						<thead>	
+							<tr align="center">
+								<td align="center" colspan="7">
+									<strong><br />
+										Lampiran Invoice Peserta <span t-field="o.invoice.kegiatan.tipe_kegiatan" /><br />
+										Bidang <span t-field="o.invoice.bidang_uji.name" /> <br />
+										<span t-field="o.invoice.kegiatan.kota" />, <span t-field="o.invoice.kegiatan.tuk.name" /> <br />
+										<span t-esc="o.invoice._mapping_local_month(context_timestamp(datetime.datetime.strptime(o.invoice.kegiatan.tanggal_uji, '%Y-%m-%d %H:%M:%S')).strftime('%d %B %Y'))" /><br />
+									</strong>
+									<br />
+								</td>
+							</tr>											
+							<tr t-if="o.invoice.biaya_per_batch or o.invoice.kegiatan.cat_refreshment == 'full_in_house' or o.invoice.kegiatan.cat_refreshment == 'semi_inhouse'">
+								<td style="padding: 5px 10px;border: 1px solid #00336B;vertical-align: top; width: 5%;" align="center"><strong>NO</strong></td>
+								<td style="padding: 5px 10px;border: 1px solid #00336B;vertical-align: top; width: 11%;" align="center"><strong>NIA</strong></td>
+								<td style="padding: 5px 10px;border: 1px solid #00336B;vertical-align: top; width: 36%;" align="center"><strong>NAMA</strong></td>
+								<td style="padding: 5px 10px;border: 1px solid #00336B;vertical-align: top; width: 18%;" align="center"><strong>NIK</strong></td>
+								<td style="padding: 5px 10px;border: 1px solid #00336B;vertical-align: top; width: 20%;" align="center"><strong>INSTITUSI</strong></td>
+								<td style="padding: 5px 10px;border: 1px solid #00336B;vertical-align: top; width: 10%;" align="center"><strong>LEVEL</strong></td>
+							</tr>											
+							<tr t-if="not o.invoice.biaya_per_batch and o.invoice.kegiatan.cat_refreshment != 'full_in_house' and o.invoice.kegiatan.cat_refreshment != 'semi_inhouse'">
+								<td style="padding: 5px 10px;border: 1px solid #00336B;vertical-align: top; width: 5%;" align="center"><strong>NO</strong></td>
+								<td style="padding: 5px 10px;border: 1px solid #00336B;vertical-align: top; width: 11%;" align="center"><strong>NIA</strong></td>
+								<td style="padding: 5px 10px;border: 1px solid #00336B;vertical-align: top; width: 29%;" align="center"><strong>NAMA</strong></td>
+								<td style="padding: 5px 10px;border: 1px solid #00336B;vertical-align: top; width: 18%;" align="center"><strong>NIK</strong></td>
+								<td style="padding: 5px 10px;border: 1px solid #00336B;vertical-align: top; width: 13%;" align="center"><strong>INSTITUSI</strong></td>
+								<td style="padding: 5px 10px;border: 1px solid #00336B;vertical-align: top; width: 10%;" align="center"><strong>LEVEL</strong></td>
+								<td style="padding: 5px 10px;border: 1px solid #00336B;vertical-align: top; width: 14%;" align="center"><strong>BIAYA</strong></td>
+							</tr>	
+						</thead>
+						<tbody>
+							<t t-set="i" t-value="1" />
+							<t t-if="o.invoice.biaya_per_batch or o.invoice.kegiatan.cat_refreshment == 'full_in_house' or o.invoice.kegiatan.cat_refreshment == 'semi_inhouse'">
+								<tr t-foreach="o.invoice.peserta_invoices.sorted(key=lambda x: (x.skema_sertifikasi.level, x.peserta.name))" t-as="p">
+									<td style="padding: 5px 10px;border: 1px solid #00336B;vertical-align: top;" align="center"><span t-esc="i" /></td>
+									<td style="padding: 5px 10px;border: 1px solid #00336B;vertical-align: top;" align="center"><span t-field="p.peserta.nia" /></td>
+									<td style="padding: 5px 10px;border: 1px solid #00336B;vertical-align: top;" align="left"><span t-field="p.peserta.name" /></td>
+									<td style="padding: 5px 10px;border: 1px solid #00336B;vertical-align: top;" align="center"><span t-field="p.peserta.nik" /></td>
+									<td style="padding: 5px 10px;border: 1px solid #00336B;vertical-align: top;" align="center"><span t-field="p.peserta.institusi.alias" /></td>
+									<td style="padding: 5px 10px;border: 1px solid #00336B;vertical-align: top;" align="center"><span t-field="p.skema_sertifikasi.level" /></td>
+									<t t-set="i" t-value="i+1"/>
+								</tr>
+							</t>
+							<t t-if="not o.invoice.biaya_per_batch and o.invoice.kegiatan.cat_refreshment != 'full_in_house' and o.invoice.kegiatan.cat_refreshment != 'semi_inhouse'">
+								<tr t-foreach="o.invoice.peserta_invoices.sorted(key=lambda x: (x.skema_sertifikasi.level, x.peserta.name))" t-as="p">
+									<td style="padding: 5px 10px;border: 1px solid #00336B;vertical-align: top;" align="center"><span t-esc="i" /></td>
+									<td style="padding: 5px 10px;border: 1px solid #00336B;vertical-align: top;" align="center"><span t-field="p.peserta.nia" /></td>
+									<td style="padding: 5px 10px;border: 1px solid #00336B;vertical-align: top;" align="left"><span t-field="p.peserta.name" /></td>
+									<td style="padding: 5px 10px;border: 1px solid #00336B;vertical-align: top;" align="center"><span t-field="p.peserta.nik" /></td>
+									<td style="padding: 5px 10px;border: 1px solid #00336B;vertical-align: top;" align="center"><span t-field="p.peserta.institusi.alias" /></td>
+									<td style="padding: 5px 10px;border: 1px solid #00336B;vertical-align: top;" align="center"><span t-field="p.skema_sertifikasi.level" /></td>
+									<td style="padding: 5px 10px;border: 1px solid #00336B;vertical-align: top;" align="center"><span t-field="p.biaya" /></td>
+									<t t-set="i" t-value="i+1"/>
+								</tr>
+							</t>							
+						</tbody>
+					</table>
+				</div>
+			</t>
+		</t>
+    </t>
+</template>
+
+</odoo>

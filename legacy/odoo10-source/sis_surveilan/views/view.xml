@@ -1,0 +1,162 @@
+<odoo>
+  <data>
+    <!-- Membuat tampilan halaman esurveilan -->
+    <record model="ir.ui.view" id="sis_esurveilan_list_view">
+      <field name="name">sis.esurveilan.list</field>
+      <field name="model">sis.esurveilan</field>
+      <field name="arch" type="xml">
+        <tree default_order="create_date desc">
+          <field name="bidang_uji"/>
+          <field name="peserta"/>
+          <field name="institusi"/>
+          <field name="skema_sertifikasi"/>
+          <field name="sertifikat"/>
+          <field name="tanggal_permohonan"/>
+          <field name="state"/>
+        </tree>
+      </field>
+    </record>
+    <!-- Membuat tampilan search esurveilan -->
+    <record model="ir.ui.view" id="sis_esurveilan_search_view">
+      <field name="name">sis.esurveilan.search</field>
+      <field name="model">sis.esurveilan</field>
+      <field name="arch" type="xml">
+        <search>
+          <field name="bidang_uji"/>
+          <field name="peserta"/>
+          <field name="institusi"/>
+          <field name="skema_sertifikasi"/>
+          <field name="sertifikat"/>
+          <field name="state"/>
+          <group string="Dikelompokkan:">
+            <filter name="by_bidang_uji" string="Bidang Uji" context="{'group_by':'bidang_uji'}"/>
+            <filter name="by_peserta" string="Peserta" context="{'group_by':'peserta'}"/>
+            <filter name="by_institusi" string="Institusi" context="{'group_by':'institusi'}"/>
+            <filter name="by_skema_sertifikasi" string="Skema Sertifikasi" context="{'group_by':'skema_sertifikasi'}"/>
+            <filter name="by_sertifikat" string="sertifikat" context="{'group_by':'sertifikat'}"/>
+            <filter name="by_tanggal_permohonan" string="Tanggal Permohonan" context="{'group_by':'tanggal_permohonan'}"/>
+          </group>
+        </search>
+      </field>
+    </record>
+
+    <!-- Membuat tampilan form esurveilan -->
+    <record model="ir.ui.view" id="sis_esurveilan_form_view">
+      <field name="name">sis.esurveilan.form</field>
+      <field name="model">sis.esurveilan</field>
+      <field name="arch" type="xml">
+        <form string="E-Surveilan">
+          <header>
+            <button type="object" name="set_to_draft" attrs="{'invisible':[('state','in',('draft','completed'))]}"/>
+            <button type="object" name="set_to_cancel" attrs="{'invisible':[('state','!=','cancelled')]}"/>
+            <field name="state" widget="statusbar"/>
+          </header>
+          <sheet>
+            <div class="oe_button_box" name="button_box">
+              <button name="toggle_active" type="object" class="oe_stat_button" icon="fa-archive">
+                <field name="active" widget="boolean_button" options='{"terminology": "archive"}'/>
+              </button>
+              <button name="view_invoice" type="object" string="Tagihan" class="oe_stat_button" icon="fa-list"/>
+            </div>
+            <group string="Data Peserta">
+              <group >
+                <field name="peserta"/>
+                <field name="category" readonly="1"/>
+              </group>
+              <group>
+                <field name="nama_peserta" readonly="1"/>
+                <field name="institusi" readonly="1"/>
+              </group>
+            </group>
+            <group string="Data Surveilan">
+              <group >
+                <field name="bidang_uji"/>
+                <field name="skema_sertifikasi"/>
+                <field name="tanggal_permohonan"/>
+                <field name="sertifikat"/>
+                <field name="certificate_publisher"/>
+                <field name="certificate_file"/>
+              </group>
+              <group>
+                <field name="surveilan_test_price"/>
+                <field name="is_personal_info_completed"/>
+                <field name="is_surveilan_info_completed"/>
+                <field name="is_self_assessment_completed"/>
+                <field name="is_booking_completed"/>
+                <field name="state"/>
+              </group>
+            </group>
+            <notebook>
+              <page string="Bukti Pendukung">
+                <field name="surveilan_support_evidence">
+                  <tree editable="bottom">
+                    <field name="event_name"/>
+                    <field name="event_date"/>
+                    <field name="event_organizer"/>
+                    <field name="event_speaker"/>
+                    <field name="event_supporting_evidence"/>
+                  </tree>
+                </field>
+              </page>
+              <page string="Bukti Pembayaran">
+                <field name="pembayaran_detail">
+                  <tree editable="bottom">
+                    <field name="transaction_id"/>
+                    <field name="payment_category"/>
+                    <field name="payment_method"/>
+                    <field name="nama_bank"/>
+                    <field name="skema_sertifikasi"/>
+                    <field name="biaya_sertifikasi"/>
+                    <field name="tipe_pembayaran"/>
+                    <field name="va_number"/>
+                    <field name="tanggal_pembayaran"/>
+                    <field name="status_pembayaran"/>
+                    <field name="invoice_id" invisible="1"/>
+                    <button type="object" name="create_invoice" string="Create Invoice..." icon="fa-arrow-circle-o-right" attrs="{'invisible':[('invoice_id','!=',False)]}"/>
+                    <button type="object" name="view_invoice_pembayaran" string="View Invoice..." icon="fa-th-list"/>
+                    <button type="object" name="set_to_paid" icon="fa-check" attrs="{'invisible':[('status_pembayaran','=','paid')]}"/>
+                    <button type="object" name="set_to_fail" icon="fa-mail-reply" attrs="{'invisible':[('status_pembayaran','=','fail')]}"/>
+                  </tree>
+                </field>
+              </page>
+              <page string="E-Surveilan">
+                <field name="surveilan_test">
+                  <tree editable="bottom">
+                    <field name="id_surveilan_assessment_category"/>
+                    <field name="id_assessment_question"/>
+                    <field name="id_assessment_question_sub"/>
+                    <field name="type"/>
+                    <field name="jawaban"/>
+                  </tree>
+                </field>
+              </page>
+            </notebook>
+          </sheet>
+          <div class="oe_chatter">
+            <field name="message_follower_ids" widget="mail_followers" groups="base.group_user"/>
+            <field name="message_ids" widget="mail_thread"/>
+          </div>
+        </form>
+      </field>
+    </record>
+
+    <!-- Membuat action/event obyek esurveilan -->
+    <record model="ir.actions.act_window" id="sis_esurveilan_act">
+      <field name="name">E-Surveilan</field>
+      <field name="res_model">sis.esurveilan</field>
+      <field name="view_type">form</field>
+      <field name="view_mode">tree,form</field>
+      <field name="search_view_id" ref="sis_esurveilan_search_view"/>
+      <field name="help" type="html">
+        <p class="oe_view_nocontent_create">Buatlah E-Surveilan...</p>
+      </field>
+    </record>
+
+    <!-- Membuat menu bar -->
+    <menuitem id="main_sis_esurveilan_menu" name="E-Surveilan" web_icon="sis_surveilan,static/description/icon.png"/>
+
+    <!-- Membuat menu title -->
+    <menuitem id="esurveilan_menu" name="E-Surveilan" parent="main_sis_esurveilan_menu" action="sis_esurveilan_act" sequence="1"/>
+
+  </data>
+</odoo>

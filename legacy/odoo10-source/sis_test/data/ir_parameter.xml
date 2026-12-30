@@ -1,0 +1,32 @@
+<odoo>
+    <data noupdate="1">
+        <record id="sis_test_default_qr_code_url" model="ir.config_parameter">
+            <field name="key">sis_test.default_qr_code_url</field>
+            <field name="value">https://lspp.pentasia.co.id/sertifikat/hash_value/preview</field>
+        </record>
+        <record id="sis_test_transkrip_nilai_default_qr_code_url" model="ir.config_parameter">
+            <field name="key">sis_test.hasil_uji.default_qr_code_url</field>
+            <field name="value">https://lspp.pentasia.co.id/sertifikat/hash_value/preview</field>
+        </record>
+        <record id="sis_test_hasil_uji_endpoint" model="ir.config_parameter">
+            <field name="key">sis_test.hasil_uji_endpoint</field>
+            <field name="value">https://lspp.pentasia.co.id/kompetensi/hash_value</field>
+        </record>
+        <record id="sis_test_piagam_signature1_nama" model="ir.config_parameter">
+            <field name="key">sis_test.piagam_signature1_nama</field>
+            <field name="value">Rico Rizal Bidudarmo</field>
+        </record>
+        <record id="sis_test_piagam_signature1_jabatan" model="ir.config_parameter">
+            <field name="key">sis_test.piagam_signature1_jabatan</field>
+            <field name="value">Direktur Eksekutif</field>
+        </record>
+        <record id="sis_test_piagam_signature2_nama" model="ir.config_parameter">
+            <field name="key">sis_test.piagam_signature2_nama</field>
+            <field name="value">Marcus Soeroto Rahardjo</field>
+        </record>
+        <record id="sis_test_piagam_signature2_jabatan" model="ir.config_parameter">
+            <field name="key">sis_test.piagam_signature2_jabatan</field>
+            <field name="value">Direktur Sertifikasi</field>
+        </record>
+    </data>
+</odoo>

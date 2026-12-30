@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+  <record model="ir.ui.view" id="kegiatan_form_view_ext">
+    <field name="name">sis.kegiatan.form.ext</field>
+    <field name="model">sis.kegiatan</field>
+    <field name="inherit_id" ref="sis_kegiatan.kegiatan_form_view" />
+    <field name="arch" type="xml">
+      <xpath expr="//page[4]/field[@name='pengawas_kegiatans']/tree" position="inside">
+        <field name="auth_code_1" readonly="1"/>
+        <field name="auth_code_2" readonly="1"/>
+        <field name="auth_code_3" readonly="1"/>
+      </xpath>
+      <xpath expr="//page[4]/field[@name='pengawas_kegiatans']/form/group" position="inside">
+        <field name="auth_code_1" readonly="1"/>
+        <field name="auth_code_2" readonly="1"/>
+        <field name="auth_code_3" readonly="1"/>
+      </xpath>
+    </field>
+  </record>
+  <record model="ir.ui.view" id="peserta_kegiatan_form_view">
+    <field name="name">sis.kegiatan.peserta.form.ext</field>
+    <field name="model">sis.kegiatan.peserta</field>
+    <field name="inherit_id" ref="sis_kegiatan.peserta_kegiatan_form_view" />
+    <field name="arch" type="xml">
+      <xpath expr="//field[@name='ruang']" position="after">
+        <field name="is_e_test" invisible="1"/>
+        <field name="verified_by" readonly="0" attrs="{'invisible': [('is_e_test', '=', False)]}"/>
+        <field name="is_being_taken" readonly="0" attrs="{'required': [('is_e_test', '=', True)], 'invisible': ['|', ('is_e_test', '=', False),('is_taken', '=', True)]}"/>
+        <field name="ip_address" readonly="0" attrs="{'invisible': [('is_e_test', '=', False)]}"/>
+        <!--<field name="mac_address" readonly="1" attrs="{'required': [('is_e_test', '=', True)], 'invisible': [('is_e_test', '=', False)]}"/>-->
+      </xpath>
+      <xpath expr="//field[@name='pengawas']" position="after">
+        <field name="validated_by" readonly="0" attrs="{'invisible': [('is_e_test', '=', False)]}"/>
+        <field name="is_taken" readonly="0" attrs="{'required': [('is_e_test', '=', True)], 'invisible': [('is_e_test', '=', False)]}"/>
+        <field name="is_valid" readonly="0" attrs="{'required': [('is_e_test', '=', True)], 'invisible': [('is_e_test', '=', False)]}"/>
+      </xpath>
+    </field>
+  </record>  
+</odoo>

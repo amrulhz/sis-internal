@@ -1,0 +1,297 @@
+<odoo>
+  <data>
+
+	<!-- ### Membuat Tampilan Tree/List assessment ### -->
+	<record model="ir.ui.view" id="assessment_tree_view">
+	    <field name="name">sis.assessment.tree</field>
+	    <field name="model">sis.assessment</field>
+	    <field name="arch" type="xml">
+	        <tree string="List Assessment">
+	            <field name="peserta"/>
+	            <field name="kegiatan"/>
+	            <field name="tanggal_uji"/>
+	            <field name="skema_sertifikasi"/>
+	            <field name="is_competent"/>
+				<field name="state"/>
+	        </tree>
+	    </field>
+	</record>
+
+	<!-- ### Membuat Tampilan Tree/List assessment_rule ### -->
+	<record model="ir.ui.view" id="assessment_rule_tree_view">
+	    <field name="name">sis.assessment.rule.tree</field>
+	    <field name="model">sis.assessment.rule</field>
+	    <field name="arch" type="xml">
+	        <tree string="List Assessment Rule">
+	            <field name="name"/>
+	            <field name="active"/>
+	        </tree>
+	    </field>
+	</record>
+
+	<!-- ### Membuat Tampilan Form assessment ### -->
+	<record model="ir.ui.view" id="assessment_form_view">
+	    <field name="name">sis.assessment.form</field>
+	    <field name="model">sis.assessment</field>
+	    <field name="arch" type="xml">
+	        <form string="Form Assessment">
+				<header>
+					<button name="print_report_fr_ia_08" type="object" string="Cetak FR.IA.08" class="btn-primary"/>
+					<button name="print_report_apl_01" type="object" string="Cetak FR.APL.01" class="btn-primary"/>
+					<button name="print_report_apl_02" type="object" string="Cetak FR.APL.02" class="btn-primary"/>
+                    <field name="state" widget="statusbar" statusbar_visible="new,in_progress,pending,done,expired,cancelled"/>
+                </header>
+	            <sheet>
+	                <group>
+						<group>
+							<field name="peserta" options="{'no_create': True}"/>
+							<field name="nama_peserta"/>
+							<field name="tuk_asesi"/>
+							<field name="institusi"/>
+							<field name="kegiatan" options="{'no_create': True}"/>
+							<field name="kegiatan_sesi" options="{'no_create': True}"/>
+							<field name="kegiatan_skema" options="{'no_create': True}"/>
+							<field name="kegiatan_peserta" options="{'no_create': True}"/>
+							<field name="skema_sertifikasi" options="{'no_create': True}"/>
+							<field name="skema_uji" options="{'no_create': True}"/>
+							<field name="tanggal_uji"/>
+							<field name="start_time" widget="float_time"/>
+							<field name="end_time" widget="float_time"/>
+							<field name="actual_start_time"/>
+							<field name="actual_end_time"/>
+							<field name="is_competent"/>
+							<field name="is_consider"/>
+							<field name="consider_message" attrs="{'invisible': [('is_consider', '=', False)]}"/>
+							<field name="cvp_competent_notes"/>
+							<field name="feedback_notes"/>
+							<field name="is_asesi_cvp_competent"/>
+							<field name="is_asesi_interview_questions_competent"/>
+							<field name="is_asesi_portfolio_completed"/>
+							<field name="is_asesi_assessment_completed"/>
+							<field name="is_asesi_recomendation_completed"/>
+							<field name="is_asesi_feedback_completed"/>
+						</group>
+						<group>
+							<field name="asesor_1" options="{'no_create': True}"/>
+							<field name="nama_asesor_1"/>
+							<field name="tuk_asesor_1"/>
+							<field name="asesor_2" options="{'no_create': True}"/>
+							<field name="nama_asesor_2"/>
+							<field name="tuk_asesor_2"/>
+							<field name="expert" options="{'no_create': True}"/>
+							<field name="nama_expert"/>
+							<field name="tuk_expert"/>
+							<field name="is_asesor_data_completed"/>
+							<field name="is_asesor_cvp_completed"/>
+							<field name="is_interview_question_completed"/>
+							<field name="is_asesor_portfolio_completed"/>
+							<field name="is_asesor_assessment_completed"/>
+							<field name="is_asesor_review_completed"/>
+							<field name="is_asesor_recomendation_completed"/>
+							<field name="is_asesor_completed"/>
+							<field name="is_fast_track"/>
+							<field name="state"/>
+							<field name="cancel_message" attrs="{'invisible': [('state', '!=', 'cancelled')]}"/>
+							<field name="final_message"/>
+						</group>
+	                </group>
+					<notebook>
+						<page string="Dokumen">
+							<field name="documents" context="{'assessment_id':active_id}">
+								<tree string="Daftar Dokumen">
+									<field name="name"/>
+									<field name="is_checked"/>
+								</tree>
+								<form>
+									<group string="Informasi">
+										<field name="document" options="{'no_create': True}"/>
+										<field name="name"/>
+										<field name="is_checked"/>
+									</group>
+								</form>
+							</field>
+						</page>
+						<page string="Pertanyaan Dokumen/Portfolio">
+							<field name="document_questions" context="{'assessment_id':active_id}">
+								<tree string="Daftar Pertanyaan Dokumen">
+									<field name="question"/>
+									<field name="is_valid"/>
+									<field name="is_original"/>
+									<field name="is_new"/>
+									<field name="is_mandatory"/>
+								</tree>
+								<form>
+									<group string="Informasi">
+										<field name="question"/>
+										<field name="is_valid"/>
+										<field name="is_original"/>
+										<field name="is_new"/>
+										<field name="is_mandatory"/>
+									</group>
+								</form>
+							</field>
+						</page>
+						<page string="Pertanyaan Wawancara">
+							<field name="preinterview_questions" context="{'assessment_id':active_id}">
+								<tree string="Daftar Pertanyaan Wawancara">
+									<field name="question"/>
+									<field name="answer"/>
+								</tree>
+								<form>
+									<group string="Informasi">
+										<field name="question"/>
+										<field name="answer"/>
+									</group>
+								</form>
+							</field>
+						</page>
+						<page string="Portfolio">
+							<field name="portfolios" context="{'assessment_id':active_id}">
+								<tree string="Daftar Portfolio">
+									<field name="portfolio_category"/>
+									<field name="portfolio_question"/>
+									<field name="is_checked"/>
+									<field name="is_competent"/>
+								</tree>
+								<form>
+									<group string="Informasi">
+										<field name="portfolio_category"/>
+										<field name="portfolio_question" options="{'no_create': True}"/>
+										<field name="is_checked"/>
+										<field name="is_competent"/>
+									</group>
+								</form>
+							</field>
+						</page>
+						<page string="Asesmen">
+							<field name="results" context="{'assessment_id':active_id}">
+								<tree string="Daftar Jawaban">
+									<field name="asesor"/>
+									<field name="nama_asesor"/>
+									<field name="soal"/>
+									<field name="is_answered"/>
+									<field name="is_competent"/>
+								</tree>
+								<form>
+									<group string="Informasi">
+										<field name="asesor" options="{'no_create': True}"/>
+										<field name="nama_asesor"/>
+										<field name="soal" options="{'no_create': True}"/>
+										<field name="is_answered"/>
+										<field name="is_competent"/>
+									</group>
+								</form>
+							</field>
+						</page>
+						<page string="Tambahan Pertanyaan">
+							<field name="additional_questions" context="{'assessment_id':active_id}">
+								<tree string="Daftar Tambahan Pertanyaan">
+									<field name="asesor"/>
+									<field name="nama_asesor"/>
+									<field name="soal"/>
+									<field name="jawaban"/>
+									<field name="is_answered"/>
+									<field name="is_competent"/>
+								</tree>
+								<form>
+									<group string="Informasi">
+										<field name="asesor" options="{'no_create': True}"/>
+										<field name="nama_asesor"/>
+										<field name="soal"/>
+										<field name="jawaban"/>
+										<field name="is_answered"/>
+										<field name="is_competent"/>
+									</group>
+								</form>
+							</field>
+						</page>
+						<page string="Review">
+							<field name="reviews" context="{'assessment_id':active_id}">
+								<tree string="Daftar Review">
+									<field name="asesor"/>
+									<field name="nama_asesor"/>
+									<field name="total_correct"/>
+									<field name="total_wrong"/>
+									<field name="note"/>
+								</tree>
+								<form>
+									<group string="Informasi">
+										<field name="asesor" options="{'no_create': True}"/>
+										<field name="nama_asesor"/>
+										<field name="total_correct"/>
+										<field name="total_wrong"/>
+										<field name="note"/>
+									</group>
+								</form>
+							</field>
+						</page>
+						<page string="Umpan Balik">
+							<field name="feedback_questions" context="{'assessment_id':active_id}">
+								<tree string="Daftar Umpan Balik">
+									<field name="question"/>
+									<field name="answer"/>
+									<field name="note"/>
+								</tree>
+								<form>
+									<group string="Informasi">
+										<field name="question"/>
+										<field name="answer"/>
+										<field name="note"/>
+									</group>
+								</form>
+							</field>
+						</page>
+					</notebook>
+	            </sheet>
+				<div class="oe_chatter">
+					<field name="message_follower_ids" widget="mail_followers" groups="base.group_user"/>
+					<field name="message_ids" widget="mail_thread"/>
+				</div>
+	        </form>
+	    </field>
+	</record>
+
+	<!-- ### Membuat Tampilan Form assessment_rule ### -->
+	<record model="ir.ui.view" id="assessment_rule_form_view">
+	    <field name="name">sis.assessment.rule.form</field>
+	    <field name="model">sis.assessment.rule</field>
+	    <field name="arch" type="xml">
+	        <form string="Form Assessment Rule">
+	            <sheet>
+	                <group>
+						<field name="name"/>
+						<field name="active"/>
+	                </group>
+	            </sheet>
+	        </form>
+	    </field>
+	</record>
+
+	<!-- ### Membuat Action/Event Object assessment ### -->
+	<record model="ir.actions.act_window" id="assessment_list_action">
+	    <field name="name">Asesmen</field>
+	    <field name="res_model">sis.assessment</field>
+	    <field name="view_type">form</field>
+	    <field name="view_mode">tree,form</field>
+	    <field name="help" type="html">
+	        <p class="oe_view_nocontent_create">Create Assessment</p>
+	    </field>
+	</record>
+
+	<!-- ### Membuat Action/Event Object assessment_rule ### -->
+	<record model="ir.actions.act_window" id="assessment_rule_list_action">
+	    <field name="name">Tata Tertib Asesmen</field>
+	    <field name="res_model">sis.assessment.rule</field>
+	    <field name="view_type">form</field>
+	    <field name="view_mode">tree,form</field>
+	    <field name="help" type="html">
+	        <p class="oe_view_nocontent_create">Create Assessment Rule</p>
+	    </field>
+	</record>
+
+  	<menuitem id="main_assessment_sis_menu" name="Assessment" web_icon="sis_assessment,static/description/icon.png"/>
+	<menuitem id="assessment_menu" name="Asesmen" parent="main_assessment_sis_menu" action="assessment_list_action"/>
+	<menuitem id="assessment_rule_menu" name="Tata Tertib Asesmen" parent="main_assessment_sis_menu" action="assessment_rule_list_action"/>
+
+  </data>
+</odoo>

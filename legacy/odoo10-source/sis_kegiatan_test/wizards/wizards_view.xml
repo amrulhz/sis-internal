@@ -1,0 +1,69 @@
+<odoo>
+  <data>
+  	<!-- Membuat form wizard dari button Action -->
+	<record model="ir.ui.view" id="sis_kegiatan_hasil_uji_wizard_form">
+		<field name="name">sis.kegiatan.hasil_uji.wizard.form</field>
+		<field name="model">sis.kegiatan.hasil_uji.wizard</field>
+		<field name="arch" type="xml">
+			<form string="Laporan SK Komite">
+				<group>
+					<field name="kegiatan" domain="[('active','=',True),('state','=','approved')]" options="{'no_create': True}"/>
+					<field name="bidang_uji" options="{'no_create': True}"/>
+					<field name="metode_uji" options="{'no_create': True}"/>
+					<field name="state"/>
+					<field name="asesor1" domain="[('active','=',True),('category','=','asesor')]" options="{'no_create': True}" attrs="{'invisible': [('state', '!=', 'all')]}"/>
+					<field name="asesor2" domain="[('active','=',True),('category','=','asesor')]" options="{'no_create': True}" attrs="{'invisible': [('state', '!=', 'all')]}"/>
+				</group>
+				<footer>
+					<button name="check_report" string="Cetak" type="object" default_focus="1" class="oe_highlight" />
+	                <!--<button name="_send_report" string="Kirim Laporan" type="object" class="oe_highlight" />-->
+					<button special="cancel" class="oe_link" string="Batal"/>
+				</footer>
+			</form>
+		</field>
+	</record>
+  	<!-- Membuat form wizard PIC dari button Action -->
+	<record model="ir.ui.view" id="sis_kegiatan_hasil_uji_pic_wizard_form">
+		<field name="name">sis.kegiatan.hasil_uji_pic.wizard.form</field>
+		<field name="model">sis.kegiatan.hasil_uji_pic.wizard</field>
+		<field name="arch" type="xml">
+			<form string="Cetak Hasil Uji">
+				<group>
+					<field name="kegiatan" domain="[('active','=',True),('state','=','approved')]" options="{'no_create': True}"/>
+					<field name="institusi" options="{'no_create': True}"/>					
+					<field name="bidang_uji" options="{'no_create': True}"/>
+					<field name="penanggung_jawab"/>
+				</group>
+				<footer>
+					<button name="send_report" string="Kirim Hasil Uji PIC" type="object" class="oe_highlight" />
+					<button name="check_report" string="Cetak PDF Hasil Uji" type="object" default_focus="1" class="oe_highlight" />
+	                <button special="cancel" class="oe_link" string="Batal"/>
+				</footer>
+			</form>
+		</field>
+	</record>
+
+	<record id="cetak_sk_komite_act" model="ir.actions.act_window">
+        <field name="name">SK Komite</field>
+        <field name="res_model">sis.kegiatan.hasil_uji.wizard</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="view_type">form</field>
+        <field name="view_mode">form</field>
+        <field name="view_id" ref="sis_kegiatan_hasil_uji_wizard_form"/>
+        <field name="target">new</field>
+    </record>
+	<record id="cetak_hasil_uji_pic_act" model="ir.actions.act_window">
+        <field name="name">Hasil Uji PIC</field>
+        <field name="res_model">sis.kegiatan.hasil_uji_pic.wizard</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="view_type">form</field>
+        <field name="view_mode">form</field>
+        <field name="view_id" ref="sis_kegiatan_hasil_uji_pic_wizard_form"/>
+        <field name="target">new</field>
+    </record>	
+
+	<menuitem id="test_report" name="Laporan" parent="sis_test.main_sis_test_menu" sequence="4"/>
+	<menuitem id="sk_komite_test_report" name="SK Komite" parent="test_report" action="cetak_sk_komite_act" sequence="1"/>
+	<menuitem id="hasil_uji_pic_test_report" name="Hasil Uji PIC" parent="test_report" action="cetak_hasil_uji_pic_act" sequence="2"/>	
+  </data>
+</odoo>

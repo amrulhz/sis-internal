@@ -1,0 +1,190 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="email_invoice_template" model="mail.template">
+          <field name="name">Invoice</field>
+          <field name="email_from">Lembaga Sertifikasi Profesi Perbankan &lt;noreply@lspp.or.id&gt;</field>
+          <field name="subject">[Invoice] Uji Kompetensi/Refreshment - No.${(object.nomor_invoice)} LSPP</field>
+          <field name="email_to">${(object.pic.email)}</field>
+          <field name="lang">${object.lang}</field>
+          <field name="model_id" ref="sis_invoice.model_sis_invoice"/>
+          <field name="auto_delete" eval="True"/>
+          <field name="attachment_ids"></field>
+          <field name="body_html">
+              <![CDATA[
+                <style type="text/css">
+                    body {
+                        width: 100% !important; height: 100%; margin: 0; line-height: 1.4; background-color: #F2F4F6; color: #74787E; -webkit-text-size-adjust: none;
+                    }
+                </style>
+                <div style="-webkit-text-size-adjust: none; box-sizing: border-box; color: #74787E; font-family: Arial, 'Helvetica Neue', Helvetica, sans-serif; height: 100%; line-height: 1.4; margin: 0; width: 100% !important;background: #eee;padding: 15px;">
+                    <div style="padding: 30px;margin: auto;background: #fff;">
+                        <table style="width: 100%;">
+                            <thead>
+                                <tr>
+                                    <td colspan="2">
+                                        <div style="float: left;">
+                                            <img src="https://sis.lspp.or.id/assets/img/logo.png" style="width: 200px;margin-bottom: 10px;" alt="">
+                                        </div>
+                                        <div style="float: right;">
+                                            <div style="float:right; font-size: 12px;line-height: 15px;color: #00336B;text-align: right;">
+                                                Menara IBI <br>
+                                                Jl. Fatmawati Raya No. 2-4, <br>
+                                                Gandaria Selatan, Cilandak <br>
+                                                Jakarta Selatan,12430 <br>
+                                                Tel: +6221 75901547 | Email: sekretariat@lspp.or.id
+                                            </div>
+                                        </div>
+                                        <div style="clear: both;"></div>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td colspan="2">
+                                        <div style="background: #00336B; height: 3px; margin: 10px 0;"></div>
+                                    </td>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td colspan="2">
+                                        <div style="padding: 20px 0;min-height: 200px;font-size: 14px;">
+                                            <table class="email-wrapper" width="100%" cellpadding="0" cellspacing="0" style="box-sizing: border-box; color: #000;font-size: 13px;">
+                                                <tr>
+                                                    <td align="center" style="box-sizing: border-box;">
+                                                        <table class="email-content" width="100%" cellpadding="0" cellspacing="0" style="box-sizing: border-box;">
+                                                            <tr>
+                                                                <td>
+                                                                    <table width="100%">
+                                                                        <tr>
+                                                                            <td class="content-cell" style="box-sizing: border-box;">
+                                                                                <div align="left">Kepada Yth,</div>
+                                                                                % if not object.pic:
+                                                                                    <div align="left">
+                                                                                        ${(object.customer.name)} <br />
+                                                                                        ${(object.customer.institusi.name)}<br />
+                                                                                        ${(object.customer.street)}<br />
+                                                                                        % if object.customer.street2:
+                                                                                            ${(object.customer.street2)}<br />
+                                                                                        % endif
+                                                                                        ${(object.customer.city.name)} ${(object.customer.state.name)}<br />
+                                                                                        ${(object.customer.country.name)} ${(object.customer.zip)}
+                                                                                    </div><br>
+                                                                                % else:
+                                                                                    <div align="left">
+                                                                                        ${(object.pic.name)}<br />
+                                                                                        ${(object.pic.street_invoice)}<br />
+                                                                                        % if object.pic.street2_invoice:
+                                                                                            ${(object.pic.street2_invoice)}<br />
+                                                                                        % endif                                                                                        
+                                                                                        ${(object.pic.city_invoice.name)} ${(object.pic.state_invoice.name)}<br />
+                                                                                        ${(object.pic.country_invoice.name)} ${(object.pic.zip_invoice)}
+                                                                                    </div><br>
+                                                                                % endif
+                                                                                <div align="left">Dengan hormat,</div>
+                                                                                <div align="left">
+                                                                                    % if object.kegiatan.tipe_kegiatan == 'refreshment':
+                                                                                        Sehubungan dengan telah dilangsungkannya Pelaksanaan Proses Refreshment pada,
+                                                                                    % else:
+                                                                                        Sehubungan dengan telah dilangsungkannya Pelaksanaan Proses Uji Kompetensi pada,
+                                                                                    % endif
+                                                                                </div>
+                                                                            </td>
+                                                                        </tr>
+                                                                        <tr>
+                                                                            <td class="content-cell" style="box-sizing: border-box;">
+                                                                                <br>
+                                                                                <table>
+                                                                                    <tr><td>Tanggal Uji</td><td width="10" align="center">:</td><td>${format_tz(object.tanggal_uji, 'Asia/Jakarta', '%d %B %Y')}</td></tr>
+                                                                                    <tr><td>Waktu Uji</td><td width="10" align="center">:</td><td>${(object.sesi.name)}</td></tr>
+                                                                                    <tr><td>Tempat Uji Kompetensi</td><td width="10" align="center">:</td><td>${(object.tuk.name)} <br /> ${(object.tuk.kota.name)}</td></tr>
+                                                                                    <tr><td>Status Tagihan</td><td width="10" align="center">:</td><td>
+                                                                                        % if object.state == 'open':
+                                                                                            <strong>Tagihan Terkirim</strong>
+                                                                                        % elif object.state == 'paid':
+                                                                                            <strong>Lunas</strong>
+                                                                                        % endif
+                                                                                    </td></tr>
+                                                                                    <tr><td>Jatuh Tempo</td><td width="10" align="center">:</td><td>${format_tz(object.tanggal_jatuh_tempo, 'Asia/Jakarta', '%d %B %Y')}</td></tr>
+                                                                                </table>
+                                                                            </td>
+                                                                        </tr>
+                                                                        <tr>
+                                                                            <td class="content-cell" style="box-sizing: border-box;">
+                                                                                <br>
+                                                                                % if object.state == 'open':
+                                                                                <div align="left">Detail tagihan terlampir di bawah, apabila saudara/i telah melakukan pembayaran atas tagihan ini mohon dapat melakukan konfirmasi pembayaran dengan menekan tombol di bawah.</div>
+                                                                                <br><br>
+                                                                                <div style="text-align: center">
+                                                                                    <a href="http://sis.lspp.or.id/payment/confirmation/${(object.id)}" class="btn btn-sm" target="_blank" style="display: inline-block; background: #3fac75;padding: 10px 15px; box-sizing: border-box; color: #FFF;text-decoration: none;">
+                                                                                        KONFIRMASI PEMBAYARAN
+                                                                                    </a>
+                                                                                </div>
+                                                                                % elif object.state == 'paid':
+                                                                                <div align="left">Detail tagihan terlampir di bawah.</div>
+                                                                                % endif
+                                                                                <br><br>
+                                                                                <div align="left">Demikian agar maklum dan atas perhatiannya, kami ucapkan terima kasih.</div><br />
+                                                                            </td>
+                                                                        </tr>
+                                                                        <tr>
+                                                                            <td class="content-cell" style="box-sizing: border-box;">
+                                                                                <div align="left">Hormat kami,</div>
+                                                                                <div align="left">Lembaga Sertifikasi Profesi Perbankan</div>
+                                                                                <div align="left">&nbsp;</div>
+                                                                                <div align="left">&nbsp;</div>
+                                                                                <div align="left">&nbsp;</div>
+                                                                                <div align="left">&nbsp;</div>
+                                                                                <div align="left">&nbsp;</div>
+                                                                                <div align="left">
+                                                                                    % if object.total_setelah_pajak >= 5000000:
+                                                                                        I Nyoman Samkara<br />
+                                                                                        Direktur Operasional dan Keuangan
+                                                                                    % else:
+                                                                                        Neil Febrina <br/>
+														                                TL Keuangan dan SDM
+                                                                                    % endif
+                                                                                </div>
+                                                                                <br><br>
+                                                                                <div align="left" style="box-sizing: border-box; color: #aaa; font-size: 12px; line-height: 1.5em;"><strong>Catatan:</strong></div>
+                                                                                <div align="left" style="box-sizing: border-box; color: #aaa; font-size: 12px; line-height: 1.5em;">1. Tagihan ini tidak membubuhkan tanda tangan basah dan sah karena dicetak secara elektronik oleh Sistem Internal Lembaga Sertifikasi Profesi Perbankan (LSPP)</div>
+                                                                                <div align="left" style="box-sizing: border-box; color: #aaa; font-size: 12px; line-height: 1.5em;">2. Tagihan ini dikenakan bea materai sebesar 
+                                                                                    % if object.total_setelah_pajak >= 1000000:
+                                                                                    Rp.6.000,-.
+                                                                                    % elif object.total_setelah_pajak < 1000000:
+                                                                                    Rp.3.000,-.
+                                                                                    % endif
+                                                                                </div>
+                                                                            </td>
+                                                                        </tr>
+                                                                    </table>
+                                                                </td>
+                                                            </tr>
+                                                        </table>
+                                                    </td>
+                                                </tr>
+                                            </table>
+                                        </div>
+                                    </td>
+                                </tr>
+                            </tbody>
+                            <tfoot>
+                                <tr>
+                                    <td colspan="2" style="font-size: 11px;color: #aaa">
+                                        <div>
+                                            Perhatian: Mohon untuk tidak membalas email ini. Kotak surat ini tidak dipantau dan Anda tidak akan menerima balasan. E-mail ini (termasuk seluruh lampirannya, bila ada) hanya ditujukan kepada penerima yang tercantum di atas. Jika Anda bukan penerima yang dituju, maka Anda tidak diperkenankan untuk memanfaatkan, menyebarkan, mendistribusikan, atau menggandakan e-mail ini beserta seluruh lampirannya. Mohon kerjasamanya untuk segera memberitahukan Lembaga Sertifikasi Profesi Perbankan (LSPP) di alamat email yang tercantum di atas serta menghapus e-mail ini beserta seluruh lampirannya. Semua pendapat yang ada dalam e-mail ini merupakan pendapat pribadi dari pengirim yang bersangkutan dan tidak serta merta mencerminkan pandangan  Lembaga Sertifikasi Profesi Perbankan (LSPP), kecuali telah terdapat kesepakatan antara pengirim dan penerima bahwa email ini termasuk salah satu bentuk komunikasi kedinasan yang dapat diterima oleh kedua pihak.
+                                        </div>
+                                        <br>
+                                        <div>
+                                            Caution: Please do not reply to this email. This mailbox is not monitored and you will not receive a response. The information enclosed in this email (and any attachments) may be legally privileged and/or confidential and is intended only for the use of the addressee(s). No addressee should forward, print, copy, or otherwise reproduce this message in any manner that would allow it to be viewed by any individual not originally listed as a recipient. If the reader of this message is not the intended recipient, you are hereby notified that any unauthorized disclosure, dissemination, distribution, copying or the taking of any action in reliance on the information herein is strictly prohibited. If you have received this communication in error, please immediately notify the sender and delete this message. Unless it is made by the authorized person, any views expressed in this message are those of the individual sender and may not necessarily reflect the views of Lembaga Sertifikasi Profesi Perbankan (LSPP).
+                                        </div>
+                                    </td>
+                                </tr>
+                            </tfoot>
+                        </table>
+                    </div>
+                </div>
+              ]]>
+          </field>
+       </record>
+    </data>
+</odoo>

@@ -1,0 +1,186 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+	<template id="report_fr_ak_03">
+		<t t-call="report.html_container">
+			<t t-foreach="docs" t-as="o">
+				<div class="header">
+					<table style="width: 100%;">
+						<tr>
+							<td width="30%">
+								<img src="/sis_kegiatan/static/src/img/logo.png" width="200" />
+							</td>
+							<td width="40%" style="font-size: 14px; text-align: center;"><strong>FORMULIR FR.AK.03 <br /> UMPAN BALIK DAN CATATAN ASESMEN</strong></td>
+							<td width="30%" style="font-size: 10px;">
+								<table style="width: 100%; padding: 10px;">
+									<tr>
+										<td style="width: 40%;">Kode Dokumen</td>
+										<td style="width: 10%;">:</td>
+										<td style="width: 50%;">FR.AK.03</td>
+									</tr>
+									<tr>
+										<td>Versi</td>
+										<td>:</td>
+										<td><span t-esc="data['rev']"/></td>
+									</tr>
+									<tr>
+										<td>Berlaku Sejak</td>
+										<td>:</td>
+										<td>1 September 2020</td>
+									</tr>
+								</table>
+							</td>
+						</tr>
+					</table>
+					<div class="text-center" style="border-top: 1px solid black;" />
+				</div>
+
+				<div class="page">
+					<style type="text/css">
+						.pagebreak { page-break-before: always; }
+						.table-header-right td {padding: 5px;}
+						.blue-bg {color: #fff; background-color: #191970;}
+
+						.table-border {
+							border: 1px solid black;
+							border-collapse: collapse;
+						}
+						.table-border tr td {
+							border: 1px solid black;
+							padding: 8px;
+						}
+
+						.table-border-outside {
+							border: 1px solid black;
+							border-collapse: collapse;
+						}
+						.table-border-outside tr td {
+							padding: 8px;
+						}
+
+						.table-border-top {
+							border-top: 1px solid black;
+							border-collapse: collapse;
+						}
+					</style>
+					<table style="width: 100%;" class="table-border">
+						<tr>
+							<td colspan="5" style="color: #fff; background-color: #191970;"><strong>FR.AK.03 - UMPAN BALIK DAN CATATAN ASESMEN</strong></td>
+						</tr>
+						<tr>
+							<td width="15%">Nama Peserta Uji</td>
+							<td width="1%">:</td>
+							<td width="86%" colspan="3"><t t-esc="data['asesi']"/></td>
+						</tr>
+						<tr>
+							<td width="15%">Nama Asesor</td>
+							<td width="1%">:</td>
+							<td width="86%" colspan="3"><t t-esc="data['asesor1']"/></td>
+						</tr>
+						<tr>
+							<td width="15%">Waktu Uji</td>
+							<td width="1%">:</td>
+							<td width="86%" colspan="3"><t t-esc="data['activity_date']"/></td>
+						</tr>
+					</table>
+
+					<br />
+					Umpan balik dari Peserta uji (diisi oleh Peserta uji setelah pengambilan keputusan) :
+					<table style="width: 100%;" class="table-border">
+						<tr>
+							<td width="70%" rowspan="2" style="text-align:center;"><strong>KOMPONEN</strong></td>
+							<td width="10%" colspan="2" style="text-align:center;"><strong>Hasil</strong></td>
+							<td width="20%" rowspan="2" style="text-align:center;"><strong>Catatan/Komentar Peserta uji</strong></td>
+						</tr>
+						<tr>
+							<td style="text-align:center;"><strong>Ya</strong></td>
+							<td style="text-align:center;"><strong>Tidak</strong></td>
+						</tr>
+						<tr>
+							<td width="70%">Saya mendapatkan penjelasan yang cukup memadai mengenai proses asesmen/uji kompetensi</td>
+							<td width="5%" style="text-align:center;">✓</td>
+							<td width="5%" style="text-align:center;"></td>
+							<td width="20%" style="text-align:center;"></td>
+						</tr>
+						<tr>
+							<td width="70%">Saya diberikan kesempatan untuk mempelajari standar kompetensi yang akan diujikan dan menilai diri sendiri terhadap pencapaiannya</td>
+							<td width="5%" style="text-align:center;">✓</td>
+							<td width="5%" style="text-align:center;"></td>
+							<td width="20%" style="text-align:center;"></td>
+						</tr>
+						<tr>
+							<td width="70%">Asesor memberikan kesempatan untuk mendiskusikan/menegosiasikan metoda, instrumen dan sumber asesmen serta jadwal asesmen</td>
+							<td width="5%" style="text-align:center;">✓</td>
+							<td width="5%" style="text-align:center;"></td>
+							<td width="20%" style="text-align:center;"></td>
+						</tr>
+						<tr>
+							<td width="70%">Asesor berusaha menggali seluruh bukti pendukung yang sesuai dengan latar belakang pelatihan dan pengalaman yang saya miliki</td>
+							<td width="5%" style="text-align:center;">✓</td>
+							<td width="5%" style="text-align:center;"></td>
+							<td width="20%" style="text-align:center;"></td>
+						</tr>
+						<tr>
+							<td width="70%">Saya sepenuhnya diberikan kesempatan untuk mendemonstrasikan kompetensi yang saya miliki selama asesmen</td>
+							<td width="5%" style="text-align:center;">✓</td>
+							<td width="5%" style="text-align:center;"></td>
+							<td width="20%" style="text-align:center;"></td>
+						</tr>
+						<tr>
+							<td width="70%">Saya mendapatkan penjelasan yang memadai mengenai keputusan asesmen</td>
+							<td width="5%" style="text-align:center;">✓</td>
+							<td width="5%" style="text-align:center;"></td>
+							<td width="20%" style="text-align:center;"></td>
+						</tr>
+						<tr>
+							<td width="70%">Asesor memberikan umpan balik yang mendukung setelah asesmen serta tindak lanjutnya</td>
+							<td width="5%" style="text-align:center;">✓</td>
+							<td width="5%" style="text-align:center;"></td>
+							<td width="20%" style="text-align:center;"></td>
+						</tr>
+						<tr>
+							<td width="70%">Asesor bersama saya mempelajari semua dokumen asesmen serta menandatanganinya </td>
+							<td width="5%" style="text-align:center;">✓</td>
+							<td width="5%" style="text-align:center;"></td>
+							<td width="20%" style="text-align:center;"></td>
+						</tr>
+						<tr>
+							<td width="70%">Saya mendapatkan jaminan kerahasiaan hasil asesmen serta penjelasan penanganan dokumen asesmen</td>
+							<td width="5%" style="text-align:center;">✓</td>
+							<td width="5%" style="text-align:center;"></td>
+							<td width="20%" style="text-align:center;"></td>
+						</tr>
+						<tr>
+							<td width="70%">Asesor menggunakan keterampilan komunikasi yang efektif selama asesmen</td>
+							<td width="5%" style="text-align:center;">✓</td>
+							<td width="5%" style="text-align:center;"></td>
+							<td width="20%" style="text-align:center;"></td>
+						</tr>
+					</table>
+
+					<table class="table-border-outside" style="width: 100%;">
+						<tr>
+							<td>
+								Catatan/komentar lainnya (apabila ada) :
+								<br /><br /><br /><br /><br />
+							</td>
+						</tr>
+					</table>
+					<span style="color: blue; font-size: 14px;">
+						<strong><i>Form ini cetakan komputer pada tanggal: <t t-esc="data['today']"/>, Tidak Ada Tanda Tangan</i></strong>
+					</span>
+				</div>
+
+				<div class="footer">
+					<table style="width: 100%; border-top: 1px solid black; border-collapse: collapse;">
+						<tr>
+							<td width="90%" style="font-size: 10px; text-align: center;">
+								FORMULIR FR.AK.03 <br /> LEMBAGA SERTIFIKASI PROFESI PERBANKAN 2021
+							</td>
+							<td width="10%" style="background-color: brown; text-align: center;"><strong><span class="page" /></strong></td>
+						</tr>
+					</table>
+				</div>
+			</t>
+		</t>
+	</template>
+</odoo>

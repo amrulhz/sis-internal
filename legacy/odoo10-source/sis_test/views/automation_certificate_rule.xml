@@ -1,0 +1,69 @@
+<odoo>
+    <data noupdate="1">
+	    <!-- Membuat action server untuk kirim email notifikasi -->
+	    <record model="ir.actions.server" id="act_server_email_notifikasi_sertifikat_asesi">
+	        <field name="name">Kirim Email Notifikasi Sertifikat</field>
+	        <field name="model_id" ref="model_sis_test_sertifikat"/>
+	        <field name="state">email</field>
+	        <field name="sequence">1</field>
+	        <field name="template_id" ref="email_notifikasi_sertifikat_asesi_template"/>
+	    </record> 
+	       	
+    	<!-- Start of Filters -->    	
+    	<record id="filter_email_notification_certificate_3m" model="ir.filters">
+    		<field name="name">Filter Email Notification 3 Months Before Certificate Expired</field>
+    		<field name="model_id">sis.test.sertifikat</field>
+			<field name="domain">[('state','=','released'),('active','=',True),('kadaluarsa','&lt;=',(context_today()+relativedelta(months=3)).strftime('%Y-%m-01')),('kadaluarsa','&gt;',datetime.date.today().strftime('%Y-%m-%d'))]</field>
+    	</record>
+    	<record id="filter_email_notification_certificate_2m" model="ir.filters">
+    		<field name="name">Filter Email Notification 2 Months Before Certificate Expired</field>
+    		<field name="model_id">sis.test.sertifikat</field>
+    		<field name="domain">[('state','=','released'),('active','=',True),('kadaluarsa','&lt;=',(context_today()+relativedelta(months=2)).strftime('%Y-%m-01')),('kadaluarsa','&gt;',datetime.date.today().strftime('%Y-%m-%d'))]</field>
+    	</record>
+    	<record id="filter_email_notification_certificate_1m" model="ir.filters">
+    		<field name="name">Filter Email Notification 1 Months Before Certificate Expired</field>
+    		<field name="model_id">sis.test.sertifikat</field>
+    		<field name="domain">[('state','=','released'),('active','=',True),('kadaluarsa','&lt;=',(context_today()+relativedelta(months=1)).strftime('%Y-%m-01')),('kadaluarsa','&gt;',datetime.date.today().strftime('%Y-%m-%d'))]</field>
+    	</record>
+    	<!-- End of Filters -->
+
+    	<!-- Start of Automation -->    	
+        <record id="cron_email_notification_certificate_3m" model="base.action.rule">
+            <field name="name">Email Notification 3 Months Before Certificate Expired</field>
+            <field name="active" eval="True" />
+            <field name="model_id" ref="sis_test.model_sis_test_sertifikat"/>
+            <field name="filter_id" ref="sis_test.filter_email_notification_certificate_3m"/>
+            <field name="kind">on_time</field>
+           	<field name="trg_date_id" ref="sis_test.field_sis_test_sertifikat_kadaluarsa"/>
+            <field name="trg_date_range">-3</field>
+            <field name="trg_date_range_type">month</field>
+            <field name="sequence">1</field> 
+            <field name="server_action_ids" eval="[(6,0,[ref('act_server_email_notifikasi_sertifikat_asesi')])]" />
+        </record>
+        <record id="cron_email_notification_certificate_2m" model="base.action.rule">
+            <field name="name">Email Notification 2 Months Before Certificate Expired</field>
+            <field name="active" eval="True" />
+            <field name="model_id" ref="sis_test.model_sis_test_sertifikat"/>
+            <field name="filter_id" ref="sis_test.filter_email_notification_certificate_2m"/>
+            <field name="kind">on_time</field>
+           	<field name="trg_date_id" ref="sis_test.field_sis_test_sertifikat_kadaluarsa"/>
+            <field name="trg_date_range">-2</field>
+            <field name="trg_date_range_type">month</field>
+            <field name="sequence">2</field> 
+            <field name="server_action_ids" eval="[(6,0,[ref('act_server_email_notifikasi_sertifikat_asesi')])]" />
+        </record>
+        <record id="cron_email_notification_certificate_1m" model="base.action.rule">
+            <field name="name">Email Notification 1 Month Before Certificate Expired</field>
+            <field name="active" eval="True" />
+            <field name="model_id" ref="sis_test.model_sis_test_sertifikat"/>
+            <field name="filter_id" ref="sis_test.filter_email_notification_certificate_1m"/>
+            <field name="kind">on_time</field>
+           	<field name="trg_date_id" ref="sis_test.field_sis_test_sertifikat_kadaluarsa"/>
+            <field name="trg_date_range">-1</field>
+            <field name="trg_date_range_type">month</field>
+            <field name="sequence">3</field> 
+            <field name="server_action_ids" eval="[(6,0,[ref('act_server_email_notifikasi_sertifikat_asesi')])]" />
+        </record> 
+    	<!-- End of Automation -->                         
+    </data>
+</odoo>

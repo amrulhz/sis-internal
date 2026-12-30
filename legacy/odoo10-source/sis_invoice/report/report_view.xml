@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <report
+            id="print_invoice"
+            string="Print Invoice"
+            model="sis.invoice"
+            report_type="qweb-pdf"
+            file="sis_invoice.laporan_invoice"
+            name="sis_invoice.laporan_invoice"
+        />
+
+        <report
+            id="print_konfirmasi_pembayaran"
+            string="Print Konfirmasi Pembayaran"
+            model="sis.invoice.konfirmasi"
+            report_type="qweb-pdf"
+            file="sis_invoice.laporan_konfirmasi_pembayaran"
+            name="sis_invoice.laporan_konfirmasi_pembayaran"
+        />
+    </data>
+</odoo>

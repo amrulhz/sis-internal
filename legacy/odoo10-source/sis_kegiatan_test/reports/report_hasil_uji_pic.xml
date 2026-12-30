@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+<template id="report_hasil_uji_pic">
+    <t t-call="report.html_container">
+    	<t t-foreach="docs" t-as="o">
+	        <t t-call="report.external_layout">
+		        <div class="page">
+		            <style type="text/css">
+						.pagebreak { page-break-before: always; }
+					</style>
+					<table border="0" width="100%">
+						<tr>
+							<td>
+								<img src="/sis_kegiatan_test/static/src/img/logo.png" width="150" alt="" />
+							</td>
+						</tr>
+						<tr align="center">
+							<td align="center">
+								<strong>
+									Daftar <br />
+									<span>Hasil Uji Kompetensi</span><br/>
+									<span t-field="o.kegiatan.kota" />, <span t-field="o.kegiatan.tuk.name" /> <br />
+									<!-- <span t-field=" o.kegiatan.tanggal_uji" t-options='{"widget": "date"}' /> -->
+								</strong>
+							</td>
+						</tr>
+					</table>
+					<br />
+					<table border="1" width="100%" style="border-collapse: collapse;margin-top: 10px;border: 1px solid #00336B;">
+						<thead>						
+							<tr>
+								<td style="padding: 5px 10px;border: 1px solid #00336B;vertical-align: top; width: 3%;" align="center"><strong>NO</strong></td>
+								<td style="padding: 5px 10px;border: 1px solid #00336B;vertical-align: top; width: 12%;" align="center"><strong>TGL UJI</strong></td>
+								<td style="padding: 5px 10px;border: 1px solid #00336B;vertical-align: top; width: 15%;" align="center"><strong>BIDANG</strong></td>
+								<td style="padding: 5px 10px;border: 1px solid #00336B;vertical-align: top; width: 7%;" align="center"><strong>NIA</strong></td>
+								<td style="padding: 5px 10px;border: 1px solid #00336B;vertical-align: top; width: 20%;" align="center"><strong>NAMA</strong></td>
+								<td style="padding: 5px 10px;border: 1px solid #00336B;vertical-align: top; width: 11%;" align="center"><strong>UNIT KERJA</strong></td>
+								<td style="padding: 5px 10px;border: 1px solid #00336B;vertical-align: top; width: 13%;" align="center"><strong>NIK</strong></td>
+								<td style="padding: 5px 10px;border: 1px solid #00336B;vertical-align: top; width: 9%;" align="center"><strong>LEVEL</strong></td>
+								<td style="padding: 5px 10px;border: 1px solid #00336B;vertical-align: top; width: 10%;" align="center"><strong>HASIL</strong></td>
+							</tr>
+						</thead>
+						<tbody>
+							<t t-set="i" t-value="1" />
+							<tr t-foreach="data" t-as="p">
+								<td style="padding: 5px 10px;border: 1px solid #00336B;vertical-align: top;" align="center"><span t-esc="i" /></td>
+								<td style="padding: 5px 10px;border: 1px solid #00336B;vertical-align: top;" align="center"><span t-field="p.start_time" t-options="{'widget': 'date'}"/></td>
+								<td style="padding: 5px 10px;border: 1px solid #00336B;vertical-align: top;" align="center"><span t-field="p.skema_sertifikasi.bidang_uji.name" /></td>
+								<td style="padding: 5px 10px;border: 1px solid #00336B;vertical-align: top;" align="center"><span t-field="p.peserta_uji.nia" /></td>
+								<td style="padding: 5px 10px;border: 1px solid #00336B;vertical-align: top;" align="left"><span t-field="p.peserta_uji.name" /></td>
+								<td style="padding: 5px 10px;border: 1px solid #00336B;vertical-align: top;" align="center"><span t-field="p.peserta_uji.institusi.alias" /></td>
+								<td style="padding: 5px 10px;border: 1px solid #00336B;vertical-align: top;" align="center"><span t-field="p.peserta_uji.nik" /></td>
+								<td style="padding: 5px 10px;border: 1px solid #00336B;vertical-align: top;" align="center"><span t-field="p.skema_sertifikasi.level"/></td>
+								<td style="padding: 5px 10px;border: 1px solid #00336B;vertical-align: top;" align="center"><span t-field="p.state" /></td>
+								<t t-set="i" t-value="i+1"/>
+							</tr>						
+						</tbody>
+					</table>
+					<div class="pagebreak"> </div>
+		        </div>
+			</t>
+		</t>
+    </t>
+</template>
+</odoo>

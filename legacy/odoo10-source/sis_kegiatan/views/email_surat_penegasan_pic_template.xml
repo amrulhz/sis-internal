@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="email_surat_penegasan_pic_template" model="mail.template">
+          <field name="name">Surat Penegasan PIC</field>
+          <field name="email_from">Lembaga Sertifikasi Profesi Perbankan &lt;noreply@lspp.or.id&gt;</field>
+          <field name="subject">[Surat Penegasan] Peserta Uji Kompetensi/Refreshment di ${ctx['tuk']}</field>
+          <field name="email_to">${ctx['pic_email']},${(user.email or '')|safe}</field>
+          <field name="lang">${object.lang}</field>
+          <field name="model_id" ref="sis_kegiatan.model_sis_kegiatan"/>
+          <field name="auto_delete" eval="True"/>
+	  <field name="body_html">
+          <![CDATA[
+          <div style="margin: auto;background: #fff;">
+            <table style="width: 100%;">
+                <tr>
+                    <td><img src="https://sis.lspp.or.id/assets/img/logo.png" width="250" alt=""></td>
+                    <td>
+                        <div style="float:right; font-size: 12px;line-height: 15px;color: #00336B;text-align: right;">
+                            Menara IBI <br>
+                            Jl. Fatmawati Raya No. 2-4, <br>
+                            Gandaria Selatan, Cilandak <br>
+                            Jakarta Selatan,12430 <br>
+                            Tel: +6221 75901547 | Email: sekretariat@lspp.or.id
+                        </div>
+                    </td>
+                </tr>
+                <tr>
+                    <td colspan="2">
+                        <div style="background: #00336B; height: 3px; margin: 10px 0;"></div>
+                    </td>
+                </tr>
+            </table>
+            <table width="100%" style="margin-top: 30px;">
+                <tr>
+                    <td style="vertical-align: top;width: 50%">
+                        Nomor: ${ctx['no_surat']}<br>
+                        Jakarta, ${ctx['current_date']}<br><br>
+                        <strong>${ctx['institusi']}</strong><br>
+                        % if ctx['penegasan_street']:
+                            ${ctx['penegasan_street']} <br>
+                            % if ctx['penegasan_street2']:
+                                ${ctx['penegasan_street2']} <br>
+                            % endif
+                            ${ctx['penegasan_city']}, ${ctx['penegasan_state']}<br><br>
+                        % endif
+                        <strong>Up. Yth. ${ctx['pic']}</strong> <br>
+                    </td>
+                    <td style="vertical-align: top;width: 50%">
+                    </td>
+                </tr>
+            </table>
+            <div style="margin-top: 30px;">
+                Perihal: Surat Penegasan Peserta dan Biaya Uji Kompetensi/Refreshment <br><br><br><br>
+                Dengan hormat, <br><br>
+                Menunjuk permohonan saudara/i untuk Pelaksanaan Uji Kompetensi/Refreshment Bidang ${ctx['bidang_uji']},
+                dapat kami sampaikan hal-hal sebagai berikut: <br><br>
+                <ol type="I">
+                    <li>
+                        Pelaksanaan Uji Kompetensi:
+                        <ol type="A">
+                            <li>
+                                Sesuai pendaftaran yang kami terima untuk jadwal uji ${format_tz(ctx['tanggal_uji'], 'Asia/Jakarta', '%d %B %Y')},
+                                jumlah Peserta Uji Kompetensi/Refreshment Bidang ${ctx['bidang_uji']} dari ${ctx['institusi']} sesuai daftar nama terlampir (lampiran 1).
+                            </li>
+                            <li>
+                                Sebagai pedoman dalam pelaksanaan uji,
+                                bersama ini kami sampaikan hal-hal yang harus disampaikan kepada peserta uji untuk diperhatikan:
+                                <ol>
+                                    <li>Tempat Uji Kompetensi: ${ctx['tuk']}</li>
+                                    <li>Registrasi di tempat mulai jam ${ctx['waktu_registrasi_onsite']} ${ctx['tuk_tz']} dan waktu uji dimulai jam ${ctx['waktu_uji_mulai']} - ${ctx['waktu_uji_akhir']} ${ctx['tuk_tz']}.</li>
+                                    <li>${ctx['petunjuk_ujian']}</li>
+                                    <li>Peserta  agar  datang tepat  pada  waktunya dan  bagi peserta  yang terlambat  maka  waktu keterlambatan tidak dapat diperhitungkan dengan waktu ujian.</li>
+                                    <li>Pada waktu mengikuti uji,peserta diharapkan membawa bukti diri berupa KTP (WNI) atau Paspor asli (WNA) yang masih berlaku.</li>
+                                    <li>Peserta diwajibkan berpakaian sopan, rapi dan dilarang memakai celana pendek, sandal dan kaos oblong (kaos tidak berkerah).</li>
+                                    <li>Selama pelaksanaan uji berlangsung, peserta diwajibkan mematuhi tata tertib yang berlaku.</li>
+                                </ol>
+                            </li>
+                        </ol>
+                    </li>
+                    <li style="margin-top: 10px;">
+                        Biaya Uji Kompetensi: <br>
+                        Mengenai biaya uji kompetensi akan kami sampaikan terpisah melalui tagihan (invoice).
+                    </li>
+                </ol>
+                <br><br>
+                Demikian agar maklum dan atas perhatiannya, kami ucapkan terima kasih. <br><br>
+                Hormat kami, <br>
+                Lembaga Sertifikasi Profesi Perbankan <br><br><br><br><br>
+                Marcus Soeroto Rahardjo <br>
+                Direktur Sertifikasi
+            </div>
+            <br><br><br>
+            <div style="font-size:12px;color:#aaa">Catatan:<br>
+                Surat Penegasan ini tidak membubuhkan tanda tangan basah dan sah karena dicetak secara elektronik oleh Sistem Internal Lembaga Sertifikasi Profesi Perbankan (LSPP).
+            </div>
+        </div>
+	      ]]>
+	  </field>
+       </record>
+    </data>
+</odoo>

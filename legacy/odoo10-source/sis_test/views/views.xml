@@ -1,0 +1,473 @@
+<odoo>
+  <data>
+    <!-- Membuat tampilan halaman hasil uji -->
+    <record model="ir.ui.view" id="sis_hasil_uji_list_view">
+      <field name="name">sis.test.hasil_uji.list</field>
+      <field name="model">sis.test.hasil_uji</field>
+      <field name="arch" type="xml">
+        <tree default_order="create_date desc">
+          <field name="peserta_uji"/>
+          <field name="nama_peserta_uji"/>
+          <field name="skema_sertifikasi"/>
+          <field name="start_time"/>
+          <field name="kegiatan"/>
+          <field name="keterangan"/>
+          <field name="state"/>
+        </tree>
+      </field>
+    </record>
+    <!-- Membuat tampilan halaman hasil uji jawaban-->
+    <record model="ir.ui.view" id="sis_hasil_uji_jawaban_list_view">
+      <field name="name">sis.test.hasil_uji_jawaban.list</field>
+      <field name="model">sis.test.hasil_uji_jawaban</field>
+      <field name="arch" type="xml">
+        <tree default_order="create_date desc">
+          <field name="hasil_uji"/>
+          <field name="soal"/>
+          <field name="jawaban"/>
+          <field name="correct"/>
+        </tree>
+      </field>
+    </record>         
+    <!-- Membuat tampilan halaman sertifikat -->
+    <record model="ir.ui.view" id="sis_sertifikat_list_view">
+      <field name="name">sis.test.sertifikat.list</field>
+      <field name="model">sis.test.sertifikat</field>
+      <field name="arch" type="xml">
+        <tree decoration-muted="state=='cancelled'" decoration-danger="state=='expired'" default_order="waktu_ujian desc">
+          <field name="code"/>
+          <field name="no_blanko"/>
+          <field name="no_reg_sertifikat"/>
+          <field name="peserta_uji"/>
+          <field name="nama_peserta_uji" string="Nama Peserta Uji"/>
+          <field name="skema_sertifikasi"/>
+          <field name="waktu_ujian"/>
+          <field name="kadaluarsa"/>
+          <field name="state"/>
+        </tree>
+      </field>
+    </record>
+    <!-- ### Membuat Tampilan Tree/List sequence sertifikat ### -->
+    <record model="ir.ui.view" id="sertifikat_sequence_tree_view">
+        <field name="name">sis.test.sertifikat_sequence.tree</field>
+        <field name="model">sis.test.sertifikat_sequence</field>
+        <field name="arch" type="xml">
+            <tree string="Sequence Sertifikat">
+              <field name="jenis_sertifikat"/>
+              <field name="tahun"/>
+              <field name="no_urut"/>
+            </tree>
+        </field>
+    </record>
+    <!-- Membuat tampilan halaman hasil uji temp-->
+    <record model="ir.ui.view" id="sis_hasil_uji_temp_list_view">
+      <field name="name">sis.test.hasil_uji_temp.list</field>
+      <field name="model">sis.test.hasil_uji_temp</field>
+      <field name="arch" type="xml">
+        <tree default_order="create_date desc">
+          <field name="user_id"/>
+          <field name="user_name"/>
+          <field name="time_left"/>
+          <field name="ip"/>
+          <field name="timezone"/>
+          <field name="end_time"/>
+          <field name="user_start_time"/>
+          <field name="server_start_time"/>
+          <field name="schema"/>
+          <field name="last_updated"/>
+        </tree>
+      </field>
+    </record>
+    <!-- Membuat tampilan search hasil uji -->
+    <record model="ir.ui.view" id="sis_hasil_uji_search_view">
+      <field name="name">sis.test.hasil_uji.search</field>
+      <field name="model">sis.test.hasil_uji</field>
+      <field name="arch" type="xml">
+        <search>
+          <field name="peserta_uji"/>
+          <field name="score"/>
+          <field name="skema_uji"/>          
+          <filter name="is_active" string="Aktif" domain="[('active','=',True)]"/> 
+          <separator/>
+          <filter name="is_approved" string="Sudah disetujui" domain="[('is_approved','=',True)]"/> 
+          <separator/>          
+          <filter name="is_competent" string="Kompeten" domain="[('state','=','competent')]"/>
+          <filter name="is_not_competent" string="Belum Kompeten" domain="[('state','=','not_competent')]"/>
+          <group string="Dikelompokkan:">
+            <filter name="by_peserta_uji" string="Peserta Uji" context="{'group_by':'peserta_uji'}"/>
+            <filter name="by_institusi" string="Institusi" context="{'group_by':'institusi'}"/>
+            <filter name="by_kegiatan" string="Kegiatan Uji" context="{'group_by':'kegiatan'}"/>
+            <filter name="by_skema_uji" string="Skema Uji" context="{'group_by':'skema_uji'}"/>
+          </group>
+        </search>
+      </field>
+    </record>
+    <!-- Membuat tampilan search hasil uji jawaban -->
+    <record model="ir.ui.view" id="sis_hasil_uji_jawaban_search_view">
+      <field name="name">sis.test.hasil_uji_jawaban.search</field>
+      <field name="model">sis.test.hasil_uji_jawaban</field>
+      <field name="arch" type="xml">
+        <search>
+          <field name="soal"/>
+          <field name="jawaban"/>
+          <filter name="is_active" string="Aktif" domain="[('active','=',True)]"/>           
+          <separator/>
+          <filter name="is_correct" string="Jawaban Benar?" domain="[('correct','=',True)]"/> 
+          <group string="Dikelompokkan:">
+            <filter name="by_hasil_uji" string="Hasil Uji" context="{'group_by':'hasil_uji'}"/>
+            <filter name="by_soal" string="Pertanyaan" context="{'group_by':'soal'}"/>
+            <filter name="by_jawaban" string="Jawaban" context="{'group_by':'jawaban'}"/>
+          </group>
+        </search>
+      </field>
+    </record>        
+    <!-- Membuat tampilan search sertifikat -->
+    <record model="ir.ui.view" id="sis_sertifikat_search_view">
+      <field name="name">sis.test.sertifikat.search</field>
+      <field name="model">sis.test.sertifikat</field>
+      <field name="arch" type="xml">
+        <search>
+          <field name="code"/>
+          <field name="peserta_uji"/>
+          <field name="no_blanko"/>
+          <field name="skema_sertifikasi"/>     
+          <filter name="is_active" string="Aktif" domain="[('active','=',True)]"/>          
+          <separator/>
+          <filter name="is_uji_kompetensi" string="Uji Kompetensi" domain="[('jenis_sertifikat','=','kompetensi')]"/>          
+          <filter name="is_refreshment" string="Refreshment" domain="[('jenis_sertifikat','=','refreshment')]"/>          
+          <filter name="is_perpanjangan" string="Perpanjangan" domain="[('jenis_sertifikat','=','perpanjangan')]"/>          
+          <separator/>
+          <filter name="is_draft" string="Draf" domain="[('state','=','draft')]"/>
+          <filter name="is_released" string="Diterbitkan" domain="[('state','=','released')]"/>
+          <filter name="is_expired" string="Kadaluarsa" domain="[('state','=','expired')]"/>
+          <filter name="is_cancelled" string="Dibatalkan" domain="[('state','=','cancelled')]"/>
+          <separator/>
+          <filter name="we_this_month" string="Kadaluarsa Hari ini" separator="1" domain="[('kadaluarsa','&gt;=', ((context_today()+datetime.timedelta(days=0)).strftime('%Y-%m-%d'))), ('kadaluarsa','&lt;=', ((context_today()+datetime.timedelta(days=0)).strftime('%Y-%m-%d')))]" />
+          <filter name="we_this_month" string="Kadaluarsa Minggu ini" separator="1" domain="[('kadaluarsa','&gt;=', ((context_today()).strftime('%Y-%m-%d'))), ('kadaluarsa','&lt;=', ((context_today()+datetime.timedelta(days=7)).strftime('%Y-%m-%d')))]" />
+          <filter name="we_this_month" string="Kadaluarsa Bulan ini" domain="[('kadaluarsa','&lt;=',(datetime.date.today()+relativedelta(day=31)).strftime('%Y-%m-%d')),('kadaluarsa','&gt;=',(datetime.date.today()-relativedelta(day=1)).strftime('%Y-%m-%d'))]" />
+          <filter name="we_this_month" string="Kadaluarsa 3 Bulan kedepan" domain="[('kadaluarsa','&lt;=',(context_today()+relativedelta(months=3)).strftime('%Y-%m-01')),('kadaluarsa','&gt;',datetime.date.today().strftime('%Y-%m-%d'))]" />
+          <filter name="we_this_year" string="Kadaluarsa Tahun ini" domain="[('kadaluarsa','&lt;=', time.strftime('%%Y-12-31')),('kadaluarsa','&gt;=',time.strftime('%%Y-01-01'))]"/>
+          <group string="Dikelompokkan:">
+            <filter name="by_peserta_uji" string="Peserta Uji" context="{'group_by':'peserta_uji'}"/>
+            <filter name="by_institusi" string="Institusi" context="{'group_by':'institusi'}"/>
+            <filter name="by_skema_sertifikasi" string="Skema Sertifikasi" context="{'group_by':'skema_sertifikasi'}"/>
+          </group>
+        </search>
+      </field>
+    </record>
+    <!-- Membuat tampilan search hasil uji temp -->
+    <record model="ir.ui.view" id="sis_hasil_uji_temp_search_view">
+      <field name="name">sis.test.hasil_uji_temp.search</field>
+      <field name="model">sis.test.hasil_uji_temp</field>
+      <field name="arch" type="xml">
+        <search>
+          <field name="user_id"/>
+          <field name="time_left"/>
+          <field name="ip"/>
+          <separator/>
+        </search>
+      </field>
+    </record>
+
+    <!-- Membuat tampilan form hasil uji -->
+    <record model="ir.ui.view" id="sis_hasil_uji_form_view">
+      <field name="name">sis.test.hasil_uji.form</field>
+      <field name="model">sis.test.hasil_uji</field>
+      <field name="arch" type="xml">
+        <form string="Hasil Uji">
+          <header>
+            <field name="state" widget="statusbar" statusbar_visible="absen,rescheduled,not_continued,abort,not_competent,competent"/>
+          </header>
+          <sheet>
+            <div class="oe_button_box" name="button_box">
+              <button name="toggle_active" type="object" class="oe_stat_button" icon="fa-archive">
+                <field name="active" widget="boolean_button" options='{"terminology": "archive"}'/>
+              </button>
+            </div>
+            <group>
+              <group>
+                <field name="peserta_uji"/>
+                <field name="kegiatan"/>
+                <field name="skema_sertifikasi"/>
+                <field name="score"/>
+                <field name="total_correct"/>
+                <field name="total_wrong"/>
+                <field name="keterangan"/>
+                <field name="assessment"/>
+                <field name="is_fast_track"/>
+                <field name="bidang_uji_code"/>
+              </group>
+              <group>
+                <field name="nama_peserta_uji"/>
+                <field name="asesor1"/>
+                <field name="asesor2"/>
+                <field name="peninjau"/>
+                <field name="skema_uji"/>
+                <field name="start_time"/>
+                <field name="end_time"/>
+                <field name="is_approved"/>
+                <field name="standard_score"/>
+                <field name="standard_score_config"/>
+                <field name="is_show"/>
+              </group>
+            </group>
+            <group>
+              <group>
+                <field name="qr_code" widget="image" readonly="1"/>
+                <field name="hash" invisible="1"/>
+              </group>
+            </group>
+            <notebook>
+              <page string="Daftar Jawaban">
+                <field name="hasil_uji_jawaban">
+                  <tree>
+                    <field name="soal"/>
+                    <field name="jawaban"/>
+                    <field name="correct"/>
+                  </tree>
+                </field>
+              </page>
+              <page string="Feedback">
+                <field name="hasil_uji_feedback">
+                  <tree>
+                    <field name="question"/>
+                    <field name="answer"/>
+                    <field name="note"/>
+                  </tree>
+                </field>
+              </page>
+            </notebook>  
+          </sheet>
+          <div class="oe_chatter">
+            <field name="message_follower_ids" widget="mail_followers" groups="base.group_user"/>
+            <field name="message_ids" widget="mail_thread"/>
+          </div>
+        </form>
+      </field>
+    </record>
+    <!-- Membuat tampilan form hasil uji jawaban -->
+    <record model="ir.ui.view" id="sis_hasil_uji_jawaban_form_view">
+      <field name="name">sis.test.hasil_uji_jawaban.form</field>
+      <field name="model">sis.test.hasil_uji_jawaban</field>
+      <field name="arch" type="xml">
+        <form string="Hasil Uji Jawaban">
+          <sheet>
+            <div class="oe_button_box" name="button_box">
+              <button name="toggle_active" type="object" class="oe_stat_button" icon="fa-archive">
+                <field name="active" widget="boolean_button" options='{"terminology": "archive"}'/>
+              </button>
+            </div>
+            <group>
+              <group>
+                <field name="soal"/>
+                <field name="correct"/>
+              </group>
+              <group>
+                <field name="jawaban"/>
+                <field name="hasil_uji"/>
+              </group>
+            </group>
+          </sheet>
+          <div class="oe_chatter">
+            <field name="message_follower_ids" widget="mail_followers" groups="base.group_user"/>
+            <field name="message_ids" widget="mail_thread"/>
+          </div>
+        </form>
+      </field>
+    </record>          
+    <!-- Membuat tampilan form sertifikat -->
+    <record model="ir.ui.view" id="sis_sertifikat_form_view">
+      <field name="name">sis.test.sertifikat.form</field>
+      <field name="model">sis.test.sertifikat</field>
+      <field name="arch" type="xml">
+        <form string="Sertifikat">
+          <header>
+            <field name="state" widget="statusbar" statusbar_visible="draft,released,expired,cancelled"/>
+            <button name="generate_qr_code" type="object" string="Generate QR Code"/>
+            <button name="generate_hash" type="object" string="Generate Hash"/>
+          </header>
+          <sheet>
+            <div class="oe_button_box" name="button_box">
+              <button name="toggle_active" type="object" class="oe_stat_button" icon="fa-archive">
+                <field name="active" widget="boolean_button" options='{"terminology": "archive"}'/>
+                <button name="button_list_sertifikat" string="Sertifikat" type="object" class="oe_stat_button" icon="fa-list" attrs="{'invisible':[('jenis_sertifikat','!=','gelar_profesi')]}"/>
+              </button>
+            </div>
+            <group>
+              <group>
+                <field name="code"/>
+                <field name="no_blanko"/>
+                <field name="jenis_sertifikat"/>
+                <field name="category"/>
+                <field name="peserta_uji" string="Nomor Identitas"/>
+                <field name="nama_peserta_uji" string="Nama"/>
+                <field name="kode_lap_usaha"/>
+                <field name="waktu_ujian"/>
+              </group>
+              <group>
+                <field name="no_reg_sertifikat"/>
+                <field name="skema_sertifikasi"/>
+                <field name="kode_kkni"/>
+                <field name="kode_bid_pekerjaan"/>
+                <field name="kadaluarsa"/>
+                <field name="tanggal_sk"/>
+              </group>
+              <group>
+                <group>
+                  <field name="qr_code" widget='image' readonly="1"/>
+                  <field name="hash" invisible="1"/>
+                </group>
+              </group>
+              <field name="gelar_profesi" attrs="{'invisible': [('jenis_sertifikat', '=', 'gelar_profesi')]}"/>
+            </group>
+          </sheet>
+          <div class="oe_chatter">
+            <field name="message_follower_ids" widget="mail_followers" groups="base.group_user"/>
+            <field name="message_ids" widget="mail_thread"/>
+          </div>
+        </form>
+      </field>
+    </record>
+    <!-- ### Membuat Tampilan Form sequence sertifikat ### -->
+    <record model="ir.ui.view" id="sertifikat_sequence_form_view">
+        <field name="name">sis.test.sertifikat_sequence.form</field>
+        <field name="model">sis.test.sertifikat_sequence</field>
+        <field name="arch" type="xml">
+          <form string="Sequence Sertifikat">
+            <sheet>
+              <group string="Informasi">
+                <field name="jenis_sertifikat"/>
+                <field name="tahun"/>
+                <field name="no_urut"/>
+              </group>
+            </sheet>
+          </form>
+        </field>
+    </record>
+    <!-- Membuat tampilan form hasil uji temp -->
+    <record model="ir.ui.view" id="sis_hasil_uji_temp_form_view">
+      <field name="name">sis.test.hasil_uji_temp.form</field>
+      <field name="model">sis.test.hasil_uji_temp</field>
+      <field name="arch" type="xml">
+        <form string="Hasil Uji Jawaban">
+          <sheet>
+            <group>
+              <field name="user_id"/>
+              <field name="user_name"/>
+              <field name="time_left"/>
+              <field name="ip"/>
+              <field name="form"/>
+              <field name="timezone"/>
+              <field name="end_time"/>
+              <field name="user_start_time"/>
+              <field name="server_start_time"/>
+              <field name="schema"/>
+              <field name="last_updated"/>
+            </group>
+          </sheet>
+          <div class="oe_chatter">
+            <field name="message_follower_ids" widget="mail_followers" groups="base.group_user"/>
+            <field name="message_ids" widget="mail_thread"/>
+          </div>
+        </form>
+      </field>
+    </record>
+    <!-- Membuat tampilan form hasil uji feedback -->
+    <record model="ir.ui.view" id="sis_test_feedback_form_view">
+      <field name="name">sis.test.feedback.form</field>
+      <field name="model">sis.test.feedback</field>
+      <field name="arch" type="xml">
+        <form string="Feedback">
+          <sheet>
+            <div class="oe_button_box" name="button_box">
+              <button name="toggle_active" type="object" class="oe_stat_button" icon="fa-archive">
+                <field name="active" widget="boolean_button" options='{"terminology": "archive"}'/>
+              </button>
+            </div>
+            <group>
+              <group>
+                <field name="question"/>
+                <field name="answer"/>
+              </group>
+              <group>
+                <field name="note"/>
+                <field name="hasil_uji"/>
+              </group>
+            </group>
+          </sheet>
+          <div class="oe_chatter">
+            <field name="message_follower_ids" widget="mail_followers" groups="base.group_user"/>
+            <field name="message_ids" widget="mail_thread"/>
+          </div>
+        </form>
+      </field>
+    </record>
+
+    <!-- Membuat action/event obyek hasil uji -->
+    <record model="ir.actions.act_window" id="sis_hasil_uji_act">
+      <field name="name">Hasil Uji</field>
+      <field name="res_model">sis.test.hasil_uji</field>
+      <field name="view_type">form</field>
+      <field name="view_mode">tree,form</field>
+      <field name="context">{"search_default_is_competent":'competent',"search_default_is_active":True}</field>
+      <field name="search_view_id" ref="sis_hasil_uji_search_view"/> 
+      <field name="help" type="html">
+        <p class="oe_view_nocontent_create">Buatlah hasil uji...</p>
+      </field>
+    </record>
+    <!-- Membuat action/event obyek hasil uji jawaban-->
+    <record model="ir.actions.act_window" id="sis_hasil_uji_jawaban_act">
+      <field name="name">Hasil Uji Jawaban</field>
+      <field name="res_model">sis.test.hasil_uji_jawaban</field>
+      <field name="view_type">form</field>
+      <field name="view_mode">tree,form</field>
+      <field name="context">{"search_default_is_active":True}</field>
+      <field name="search_view_id" ref="sis_hasil_uji_jawaban_search_view"/> 
+      <field name="help" type="html">
+        <p class="oe_view_nocontent_create">Buatlah hasil uji jawaban...</p>
+      </field>
+    </record>          
+    <!-- Membuat action/event obyek sertifikat -->
+    <record model="ir.actions.act_window" id="sis_sertifikat_act">
+      <field name="name">Sertifikat</field>
+      <field name="res_model">sis.test.sertifikat</field>
+      <field name="view_type">form</field>
+      <field name="view_mode">tree,form</field>
+      <field name="context">{"search_default_is_released":'released',"search_default_is_active":True}</field>
+      <field name="search_view_id" ref="sis_sertifikat_search_view"/> 
+      <field name="help" type="html">
+        <p class="oe_view_nocontent_create">Buatlah sertifikat...</p>
+      </field>
+    </record>
+    <!-- Membuat action/event obyek hasil uji temp-->
+    <record model="ir.actions.act_window" id="sis_hasil_uji_temp_act">
+      <field name="name">Hasil Uji Jawaban</field>
+      <field name="res_model">sis.test.hasil_uji_temp</field>
+      <field name="view_type">form</field>
+      <field name="view_mode">tree,form</field>
+      <field name="context">{"search_default_is_active":True}</field>
+      <field name="search_view_id" ref="sis_hasil_uji_temp_search_view"/>
+    </record>
+  	<!-- ### Membuat Action/Event Object sequence sertifikat ### -->
+  	<record model="ir.actions.act_window" id="sis_sertifikat_sequence_act">
+  		<field name="name">Sequence Sertifikat</field>
+  		<field name="res_model">sis.test.sertifikat_sequence</field>
+  		<field name="view_type">form</field>
+  		<field name="view_mode">tree,form</field>
+  		<field name="help" type="html">
+  			<p class="oe_view_nocontent_create">Buatlah sequence sertifikat...</p>
+  		</field>
+  	</record>
+
+    <!-- Membuat menu bar -->
+    <menuitem id="main_sis_test_menu" name="Test" web_icon="sis_test,static/description/icon.png"/>
+
+    <!-- Membuat menu title -->
+    <menuitem id="hasil_uji_sis_test_menu" name="Hasil Uji" parent="main_sis_test_menu" action="sis_hasil_uji_act" sequence="1"/>
+    <menuitem id="hasil_uji_jawaban_sis_test_menu" name="Jawaban" parent="main_sis_test_menu" action="sis_hasil_uji_jawaban_act" sequence="2"/>
+    <menuitem id="sertifikat_sis_test_menu" name="Sertifikat" parent="main_sis_test_menu" action="sis_sertifikat_act" sequence="3"/>
+    <menuitem id="sertifikat_sequence_sis_test_menu" name="Sequence Sertifikat" parent="main_sis_test_menu" action="sis_sertifikat_sequence_act" sequence="4"/>
+    <menuitem id="hasil_uji_temp_sis_test_menu" name="Hasil Uji Temp" parent="main_sis_test_menu" action="sis_hasil_uji_temp_act" sequence="5"/>
+        
+  </data>
+</odoo>

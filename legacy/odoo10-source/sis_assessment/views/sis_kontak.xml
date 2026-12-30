@@ -1,0 +1,28 @@
+<odoo>
+    <data>
+        <record model="ir.ui.view" id="view_partner_sis_assessment_form">
+          <field name="name">sis.kontak.partner.sis.assessment.form</field>
+          <field name="model">sis.kontak.partner</field>
+          <field name="inherit_id" ref="sis_kontak.sis_kontak_partner_form_view"/>
+          <field name="arch" type="xml">
+              <button name="document_view" position="before">
+                <button class="oe_stat_button" name="assessment_view" type="object" icon="fa-certificate" attrs="{'invisible':[('category','not in',['asesor','expert'])]}">
+                    <field string="Assessment" name="temp_assessment_count" widget="statinfo"/>
+                </button>
+              </button>
+          </field>
+        </record>
+
+        <record model="ir.ui.view" id="view_partner_sis_assessment_list">
+          <field name="name">sis.kontak.partner.sis.assessment.list</field>
+          <field name="model">sis.kontak.partner</field>
+          <field name="inherit_id" ref="sis_kontak.sis_kontak_partner_list_view"/>
+          <field name="arch" type="xml">
+            <field name="personal_mobile" position="after">
+                <field name="temp_assessment_count" invisible="1"/>
+                <field name="assessment_count" string="Total Asesmen" invisible="context.get('assessment_count_invisible',False)"/>
+            </field>
+          </field>
+        </record>
+    </data>
+</odoo>

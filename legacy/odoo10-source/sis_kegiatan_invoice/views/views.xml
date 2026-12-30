@@ -1,0 +1,19 @@
+<odoo>
+  <data>
+    <record model="ir.ui.view" id="view_kegiatan_form3">
+      <field name="name">sis.kegiatan.invoice.form</field>
+      <field name="model">sis.kegiatan</field>
+      <field name="inherit_id" ref="sis_kegiatan.kegiatan_form_view"/>
+      <field name="arch" type="xml">
+          <button name="peserta_view" position="before">
+            <button class="oe_stat_button" name="tagihan_view" type="object" icon="fa-money">
+              <div class="o_form_field o_stat_info">
+                <field name="tagihan_count" widget="monetary" class="o_stat_value"/>
+                <span class="o_stat_text">Tagihan</span>
+              </div>
+            </button>
+          </button>
+      </field>
+    </record>
+  </data>
+</odoo>

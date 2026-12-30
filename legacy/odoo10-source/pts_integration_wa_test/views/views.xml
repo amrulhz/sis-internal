@@ -1,0 +1,83 @@
+<odoo>
+    <data>
+        <!--        <record model="ir.ui.view" id="pts_integration_wa_test.list_view">-->
+        <!--          <field name="name">pts_integration_wa_test.list</field>-->
+        <!--          <field name="model">pts_integration_wa_test.pts_integration_wa_test</field>-->
+        <!--          <field name="arch" type="xml">-->
+        <!--            <tree>-->
+        <!--              <field name="name"/>-->
+        <!--            </tree>-->
+        <!--          </field>-->
+        <!--        </record>-->
+
+        <record model="ir.ui.view" id="pts_integration_wa_test.form_view">
+            <field name="name">pts_integration_wa_test.form</field>
+            <field name="model">pts_integration_wa_test.pts_integration_wa_test</field>
+            <field name="arch" type="xml">
+                <form string="Whatsapp Integration Test">
+                    <sheet>
+                        <div class="oe_button_box" name="button_box">
+                            <button name="test_send_otp"
+                                    class="oe_stat_button" type="object" icon="fa-wifi" string="Test OTP">
+                            </button>
+                            <button name="test_send_wa"
+                                    class="oe_stat_button" type="object" icon="fa-wifi" string="Test Send Message">
+                            </button>
+                            <button name="test_save_history"
+                                    class="oe_stat_button" type="object" icon="fa-wifi" string="Save Message History">
+                            </button>
+                        </div>
+
+                        <group>
+                            <field name="msisdn"/>
+                            <field name="variabel1"/>
+                            <field name="variabel2"/>
+                            <field name="challenge"/>
+                            <field name="time_limit"/>
+                            <field name="mode"/>
+
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+        <!-- actions opening views on models -->
+        <record model="ir.actions.act_window" id="pts_integration_wa_test.action_window">
+            <field name="name">pts_integration_wa_test window</field>
+            <field name="res_model">pts_integration_wa_test.pts_integration_wa_test</field>
+            <field name="view_type">form</field>
+            <field name="view_mode">form</field>
+        </record>
+
+        <!-- server action to the one above -->
+        <!--
+        <record model="ir.actions.server" id="pts_integration_wa_test.action_server">
+          <field name="name">pts_integration_wa_test server</field>
+          <field name="model_id" ref="model_pts_integration_wa_test_pts_integration_wa_test"/>
+          <field name="code">
+            action = {
+              "type": "ir.actions.act_window",
+              "view_mode": "tree,form",
+              "res_model": self._name,
+            }
+          </field>
+        </record>
+        -->
+
+        <!-- Top menu item -->
+        <menuitem name="Whatsapp Integration Test" id="pts_integration_wa_test.menu_root" parent="pts_integration_wa.whatsapp_integration_menu_header"
+                  action="pts_integration_wa_test.action_window" sequence="3" />
+        <!-- menu categories -->
+        <!--
+        <menuitem name="Menu 1" id="pts_integration_wa_test.menu_1" parent="pts_integration_wa_test.menu_root"/>
+        <menuitem name="Menu 2" id="pts_integration_wa_test.menu_2" parent="pts_integration_wa_test.menu_root"/>
+        -->
+        <!-- actions -->
+        <!--
+        <menuitem name="List" id="pts_integration_wa_test.menu_1_list" parent="pts_integration_wa_test.menu_1"
+                  action="pts_integration_wa_test.action_window"/>
+        <menuitem name="Server to list" id="pts_integration_wa_test" parent="pts_integration_wa_test.menu_2"
+                  action="pts_integration_wa_test.action_server"/>
+        -->
+    </data>
+</odoo>

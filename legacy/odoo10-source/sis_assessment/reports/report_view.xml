@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <report
+            id="print_report_fr_ia_08"
+            string="Formulir FR.IA.08"
+            model="report.sis_assessment.report_fr_ia_08"
+            report_type="qweb-html"
+            file="sis_assessment.report_fr_ia_08"
+            name="sis_assessment.report_fr_ia_08"
+        />
+        <report
+            id="print_report_apl_01"
+            string="Formulir APL 01"
+            model="report.sis_assessment.report_apl_01"
+            report_type="qweb-html"
+            file="sis_assessment.report_apl_01"
+            name="sis_assessment.report_apl_01"
+        />
+        <report
+            id="print_report_apl_02"
+            string="Formulir APL 02"
+            model="report.sis_assessment.report_apl_02"
+            report_type="qweb-html"
+            file="sis_assessment.report_apl_02"
+            name="sis_assessment.report_apl_02"
+        />
+    </data>
+</odoo>

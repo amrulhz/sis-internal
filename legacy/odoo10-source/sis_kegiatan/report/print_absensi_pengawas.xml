@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+<template id="laporan_absensi_pengawas">
+    <t t-call="report.html_container">
+    	<t t-foreach="docs" t-as="o">
+	        <t t-call="report.external_layout">
+		        <div class="page">
+		            <style type="text/css">
+						.pagebreak { page-break-before: always; }
+					</style>
+
+					<t t-foreach="o.pengawas_kegiatans.sorted(key=lambda b: b.ruang.skema_sertifikasi.skema_sertifikasi.priority)" t-as="l">
+						<table border="0" width="100%">
+							<tr>
+								<td>
+									<img src="/sis_kegiatan/static/src/img/logo.png" width="150" alt="" />
+								</td>
+							</tr>
+							<tr align="center">
+								<td align="center" style="font-size:14px;">
+									<strong>
+										Absensi <span t-field="o.tipe_kegiatan" /> <br />
+										Pengawas <span t-field="l.name" /><br />
+										Bidang <span t-field="l.ruang.skema_sertifikasi.skema_sertifikasi.name" /> <br />
+										<span t-field="o.kota" /> - <span t-field="o.tuk" /> <br />
+										Ruang: <span t-field="l.ruang" /> <br />
+										<span t-field="o.tanggal_uji" t-options='{"widget": "date"}'/>
+									</strong>
+								</td>
+							</tr>
+						</table>
+						<br />
+						<table border="1" width="100%" style="border-collapse: collapse;margin-top: 10px;border: 1px solid #00336B;">
+							<tr>
+								<td style="padding: 5px 10px;border: 1px solid #00336B;vertical-align: top; width: 5%;" align="center"><strong>No</strong></td>
+								<td style="padding: 5px 10px;border: 1px solid #00336B;vertical-align: top; width: 8%;" align="center"><strong>No Kursi</strong></td>
+								<td style="padding: 5px 10px;border: 1px solid #00336B;vertical-align: top; width: 20%;" align="center"><strong>Nama Peserta</strong></td>
+								<td style="padding: 5px 10px;border: 1px solid #00336B;vertical-align: top; width: 10%;" align="center"><strong>NIA</strong></td>
+								<td style="padding: 5px 10px;border: 1px solid #00336B;vertical-align: top; width: 17%;" align="center"><strong>No Identitas</strong></td>
+								<td style="padding: 5px 10px;border: 1px solid #00336B;vertical-align: top; width: 10%;" align="center"><strong>Bank</strong></td>
+								<td style="padding: 5px 10px;border: 1px solid #00336B;vertical-align: top; width: 15%;" align="center"><strong>Tanda Tangan</strong></td>
+							</tr>
+							<t t-set="i" t-value="1" />
+							<t t-foreach="l.pengawas_peserta_kegiatans.sorted(key=lambda b: b.nomor_kursi)" t-as="p">
+								<tr>
+									<td style="padding: 5px 10px;border: 1px solid #00336B;vertical-align: top;" height="80" align="center"><span t-esc="i" /></td>
+									<td style="padding: 5px 10px;border: 1px solid #00336B;vertical-align: top;" height="80" align="center"><span t-field="p.nomor_kursi" /></td>
+									<td style="padding: 5px 10px;border: 1px solid #00336B;vertical-align: top;" height="80" align="left"><span t-field="p.peserta.name" /></td>
+									<td style="padding: 5px 10px;border: 1px solid #00336B;vertical-align: top;" height="80" align="center"><span t-field="p.nia" /></td>
+									<td style="padding: 5px 10px;border: 1px solid #00336B;vertical-align: top;" height="80" align="center"><span t-field="p.nik" /></td>
+									<td style="padding: 5px 10px;border: 1px solid #00336B;vertical-align: top;" height="80" align="center"><span t-field="p.peserta.institusi.alias" /></td>
+									<td style="padding: 5px 10px;border: 1px solid #00336B;vertical-align: top;" height="80"></td>
+								</tr>
+								<t t-set="i" t-value="i+1"/>
+							</t>
+						</table>
+						<div class="pagebreak"> </div>
+					</t>
+		        </div>
+			</t>
+		</t>
+    </t>
+</template>
+
+</odoo>

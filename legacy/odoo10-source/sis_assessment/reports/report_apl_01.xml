@@ -1,0 +1,311 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+	<template id="report_apl_01">
+		<t t-call="report.html_container">
+			<t t-foreach="docs" t-as="o">
+				<div class="header">
+					<table style="width: 100%;">
+						<tr>
+							<td width="30%">
+								<img src="https://sis.lspp.or.id/assets/img/logo-white.png" />
+							</td>
+							<td width="40%" style="font-size: 14px; text-align: center;"><strong>FORMULIR <br /> PERMOHONAN SERTIFIKASI</strong></td>
+							<td width="30%" style="font-size: 10px;">
+								<table style="width: 100%; padding: 10px;">
+									<tr>
+										<td style="width: 40%;">Kode Dokumen</td>
+										<td style="width: 10%;">:</td>
+										<td style="width: 50%;">FR.APL.01</td>
+									</tr>
+									<tr>
+										<td>Versi</td>
+										<td>:</td>
+										<td>01</td>
+									</tr>
+									<tr>
+										<td>Berlaku Sejak</td>
+										<td>:</td>
+										<td>1 September 2020</td>
+									</tr>
+								</table>
+							</td>
+						</tr>
+					</table>
+					<div class="text-center" style="border-top: 1px solid black;" />
+				</div>
+
+				<div class="page">
+					<style type="text/css">
+						.pagebreak { page-break-before: always; }
+						.table-header-right td {padding: 5px;}
+						.blue-bg {color: #fff; background-color: #191970;}
+
+						.table-border {
+							border: 1px solid black;
+							border-collapse: collapse;
+						}
+						.table-border tr td {
+							border: 1px solid black;
+							padding: 8px;
+						}
+
+						.table-border-outside {
+							border: 1px solid black;
+							border-collapse: collapse;
+						}
+						.table-border-outside tr td {
+							padding: 8px;
+						}
+
+						.table-border-top {
+							border-top: 1px solid black;
+							border-collapse: collapse;
+						}
+					</style>
+					<table style="width: 100%;" class="table-border">
+						<tr>
+							<td colspan="4" style="color: #fff; background-color: #191970;"><strong>FR.APL.01 - FORMULIR PERMOHONAN SERTIFIKASI</strong></td>
+						</tr>
+						<tr>
+							<td width="24%" rowspan="2">Skema Sertifikasi</td>
+							<td width="24%">Judul</td>
+							<td width="2%">:</td>
+							<td width="50%"><strong>Manajemen Risiko Perbankan Level 4 – Kualifikasi 7 KKNI</strong></td>
+						</tr>
+						<tr>
+							<td>Nomor</td>
+							<td>:</td>
+							<td><strong>SS.004.04.REV.06</strong></td>
+						</tr>
+					</table>
+					<br />
+
+					<table style="width: 100%;" class="table-border-outside">
+						<tr><td style="color: #fff; background-color: #191970;" colspan="3"><strong>1. DATA PEMOHON SERTFIKASI</strong></td></tr>
+						<tr>
+							<td colspan="3"><strong>Data Pribadi Pemohon Sertifikasi</strong></td>
+						</tr>
+						<tr>
+							<td width="30%">Nama Lengkap</td>
+							<td width="1%"> : </td>
+							<td width="69%"></td>
+						</tr>
+						<tr>
+							<td width="30%">Tempat / Tanggal Lahir</td>
+							<td width="1%"> : </td>
+							<td width="69%"></td>
+						</tr>
+						<tr>
+							<td width="30%">No KTP/Paspor (WNA)</td>
+							<td width="1%"> : </td>
+							<td width="69%"></td>
+						</tr>
+						<tr>
+							<td width="30%">Jenis Kelamin</td>
+							<td width="1%"> : </td>
+							<td width="69%"></td>
+						</tr>
+						<tr>
+							<td width="30%">Nama Ibu Kandung</td>
+							<td width="1%"> : </td>
+							<td width="69%"></td>
+						</tr>
+						<tr>
+							<td width="30%">Kebangsaan</td>
+							<td width="1%"> : </td>
+							<td width="69%"></td>
+						</tr>
+						<tr>
+							<td width="30%">Alamat Rumah</td>
+							<td width="1%"> : </td>
+							<td width="69%"></td>
+						</tr>
+						<tr>
+							<td width="30%">No Telepon/HP, Email</td>
+							<td width="1%"> : </td>
+							<td width="69%"></td>
+						</tr>
+						<tr>
+							<td width="30%">Pendidikan Terakhir</td>
+							<td width="1%"> : </td>
+							<td width="69%"></td>
+						</tr>
+						<tr>
+							<td colspan=""><strong>Data Pekerjaan Pemohon Sertifikasi</strong></td>
+						</tr>
+						<tr>
+							<td width="30%">Nama Institusi</td>
+							<td width="1%"> : </td>
+							<td width="69%"></td>
+						</tr>
+						<tr>
+							<td width="30%">Jabatan</td>
+							<td width="1%"> : </td>
+							<td width="69%"></td>
+						</tr>
+						<tr>
+							<td width="30%">Alamat Kantor</td>
+							<td width="1%"> : </td>
+							<td width="69%"></td>
+						</tr>
+						<tr>
+							<td width="30%">No Telepon</td>
+							<td width="1%"> : </td>
+							<td width="69%"></td>
+						</tr>
+					</table>
+					<br />
+
+					<table style="width: 100%;" class="table-border-outside">
+						<tr><td style="color: #fff; background-color: #191970;" colspan="3"><strong>2. DATA SERTIFIKASI</strong></td></tr>
+						<tr>
+							<td width="30%">Jenis Standar</td>
+							<td width="1%"> : </td>
+							<td width="69%">SKKNI Manajemen Risiko Perbankan No.234/MEN/VI/2006 Tanggal 7 Juni 2006</td>
+						</tr>
+						<tr>
+							<td width="30%">Tujuan Asesmen</td>
+							<td width="1%"> : </td>
+							<td width="69%">Sertifikasi</td>
+						</tr>
+						<tr>
+							<td colspan="3"><strong>Kode - Judul Unit Kompetensi</strong></td>
+						</tr>
+						<tr>
+							<td colspan="3">KEU.MR02.004.01 - Mengendalikan risiko kredit</td>
+						</tr>
+						<tr>
+							<td colspan="3">KEU.MR02.008.01 - Mengendalikan risiko pasar</td>
+						</tr>
+						<tr>
+							<td colspan="3">KEU.MR02.012.01 - Mengendalikan risiko operasional</td>
+						</tr>
+						<tr>
+							<td colspan="3">KEU.MR02.014.01 - Mengukur risiko likuiditas</td>
+						</tr>
+					</table>
+					<br />
+
+					<table class="table-border" width="100%">
+						<tr><td style="color: #fff; background-color: #191970;" colspan="5"><strong>3. BUKTI PERSYARATAN DASAR</strong></td></tr>
+						<tr>
+							<td rowspan="2" width="2%"><strong>No</strong></td>
+							<td rowspan="2" width="50%"><strong>Bukti Persyaratan Dasar</strong></td>
+							<td colspan="2" align="center"><strong>Ada</strong></td>
+							<td rowspan="2" align="center"><strong>Tidak Ada</strong></td>
+						</tr>
+						<tr>
+							<td><strong>Memenuhi syarat</strong></td>
+							<td><strong>Tidak Memenuhi syarat</strong></td>
+						</tr>
+						<tr>
+							<td><strong>A.</strong></td>
+							<td><strong>Dokumen Mandatory</strong></td>
+							<td></td>
+							<td></td>
+							<td></td>
+						</tr>
+						<tr>
+							<td>1.</td>
+							<td>Kartu Identitas (KTP)</td>
+							<td></td>
+							<td></td>
+							<td></td>
+						</tr>
+						<tr>
+							<td>2.</td>
+							<td>SK Penempatan/Pengangkatan/Jabatan</td>
+							<td></td>
+							<td></td>
+							<td></td>
+						</tr>
+						<tr>
+							<td>3.</td>
+							<td>Curriculum Vitae</td>
+							<td></td>
+							<td></td>
+							<td></td>
+						</tr>
+						<tr>
+							<td>4.</td>
+							<td>Sertifikat Kompetensi Manajemen Risiko Perbankan Level 4 (berjenjang) atau  Surat pernyataan Fast Track dilengkapi dengan surat pencalonan Direksi atau hasil RUPS terkait pengangkatan Direksi
+		</td>
+							<td></td>
+							<td></td>
+							<td></td>
+						</tr>
+						<tr>
+							<td><strong>B.</strong></td>
+							<td><strong>Dokumen Non Mandatory</strong></td>
+							<td></td>
+							<td></td>
+							<td></td>
+						</tr>
+						<tr>
+							<td>1.</td>
+							<td>Sertifikat pendukung lain yang relevan</td>
+							<td></td>
+							<td></td>
+							<td></td>
+						</tr>
+						<tr>
+							<td>2.</td>
+							<td>Bukti hasil kerja lain yang relevan</td>
+							<td></td>
+							<td></td>
+							<td></td>
+						</tr>
+					</table>
+					<br />
+
+					<table class="table-border" width="100%">
+						<tr><td style="color: #fff; background-color: #191970;" colspan="5"><strong>4. REKOMENDASI</strong></td></tr>
+						<tr>
+							<td rowspan="4" width="30%">
+								<strong>
+								Rekomendasi (diisi oleh LSPP):<br />
+								Diterima/ Tidak diterima<br />
+								sebagai peserta uji
+								<br /><br />
+								*) Coret yang tidak perlu
+								</strong>
+							</td>
+							<td colspan="2"><strong>Petugas Administrasi LSPP</strong></td>
+							<td colspan="2"><strong>Pemohon  Sertifikasi</strong></td>
+						</tr>
+						<tr>
+							<td width="10%"><strong>Name</strong></td>
+							<td></td>
+							<td width="10%"><strong>Name</strong></td>
+							<td></td>
+						</tr>
+						<tr>
+							<td width="10%"><strong>Tanggal</strong></td>
+							<td></td>
+							<td width="10%"><strong>Tanggal</strong></td>
+							<td></td>
+						</tr>
+						<tr>
+							<td width="10%"><strong>Tanda<br />Tangan</strong></td>
+							<td></td>
+							<td width="10%"><strong>Tanda<br />Tangan</strong></td>
+							<td></td>
+						</tr>
+					</table>
+					<br /><br />
+				</div>
+
+				<div class="footer">
+					<table style="width: 100%; border-top: 1px solid black; border-collapse: collapse;">
+						<tr>
+							<td width="90%" style="font-size: 10px; text-align: center;">
+								FORMULIR FR.APL.01 <br /> LEMBAGA SERTIFIKASI PROFESI PERBANKAN 2021
+							</td>
+							<td width="10%" style="background-color: brown; text-align: center;"><strong><span class="page" /></strong></td>
+						</tr>
+					</table>
+				</div>
+			</t>
+		</t>
+	</template>
+</odoo>

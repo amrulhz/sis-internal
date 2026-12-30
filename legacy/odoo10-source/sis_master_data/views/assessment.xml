@@ -1,0 +1,108 @@
+<odoo>
+  <data>
+
+	<!-- ### Membuat Tampilan Tree/List Surveilan Assessment Question Sub ### -->
+	<record model="ir.ui.view" id="surveilan_assessment_feedback_question_tree_view">
+	    <field name="name">sis.md.assessment_feedback_question.tree</field>
+	    <field name="model">sis.md.assessment_feedback_question</field>
+	    <field name="arch" type="xml">
+	        <tree string="Pertanyaan Umpan Balik">
+				<field name="sequence" widget="handle"/>
+	            <field name="name"/>
+				<field name="code"/>
+	            <field name="active"/>
+	        </tree>
+	    </field>
+	</record>
+
+	<!-- ### Membuat Tampilan Tree/List Surveilan Tujuan Asesmen ### -->
+	<record model="ir.ui.view" id="sis_md_tujuan_asesmen_tree_view">
+	    <field name="name">sis.md.tujuan_asesmen.tree</field>
+	    <field name="model">sis.md.tujuan_asesmen</field>
+	    <field name="arch" type="xml">
+	        <tree string="Tujuan Asesmen">
+				<field name="sequence" widget="handle"/>
+	            <field name="code"/>
+				<field name="name"/>
+	            <field name="active"/>
+	        </tree>
+	    </field>
+	</record>
+
+	<!-- ### Membuat Tampilan Form Surveilan Assessment Question Sub ### -->
+	<record model="ir.ui.view" id="surveilan_assessment_question_sub_form_view">
+	    <field name="name">sis.md.assessment_feedback_question.form</field>
+	    <field name="model">sis.md.assessment_feedback_question</field>
+	    <field name="arch" type="xml">
+	        <form string="Pertanyaan Umpan Balik">
+	            <sheet>
+		            <div class="oe_button_box" name="button_box">
+						<button name="toggle_active" type="object" class="oe_stat_button" icon="fa-archive">
+							<field name="active" widget="boolean_button" options='{"terminology": "archive"}'/>
+						</button>
+					</div>
+	                <group>
+						<field name="code"/>
+						<field name="name"/>
+	                </group>
+	            </sheet>
+				<div class="oe_chatter">
+					<field name="message_follower_ids" widget="mail_followers" groups="base.group_user"/>
+					<field name="message_ids" widget="mail_thread"/>
+				</div>
+	        </form>
+	    </field>
+	</record>
+
+	<!-- ### Membuat Tampilan Form Tujuan Asesmen Sub ### -->
+	<record model="ir.ui.view" id="sis_md_tujuan_asesmen_sub_form_view">
+	    <field name="name">sis.md.tujuan_asesmen.form</field>
+	    <field name="model">sis.md.tujuan_asesmen</field>
+	    <field name="arch" type="xml">
+	        <form string="Tujuan Asesmen">
+	            <sheet>
+		            <div class="oe_button_box" name="button_box">
+						<button name="toggle_active" type="object" class="oe_stat_button" icon="fa-archive">
+							<field name="active" widget="boolean_button" options='{"terminology": "archive"}'/>
+						</button>
+					</div>
+	                <group>
+						<field name="code"/>
+						<field name="name"/>
+	                </group>
+	            </sheet>
+				<div class="oe_chatter">
+					<field name="message_follower_ids" widget="mail_followers" groups="base.group_user"/>
+					<field name="message_ids" widget="mail_thread"/>
+				</div>
+	        </form>
+	    </field>
+	</record>
+
+	<!-- ### Membuat Action/Event Object surveilan assessment question ### -->
+	<record model="ir.actions.act_window" id="assessment_feedback_question_list_action">
+	    <field name="name">Pertanyaan Umpan Balik</field>
+	    <field name="res_model">sis.md.assessment_feedback_question</field>
+	    <field name="view_type">form</field>
+	    <field name="view_mode">tree,form</field>
+	    <field name="help" type="html">
+	        <p class="oe_view_nocontent_create">Buatlah Pertanyaan Umpan Balik...</p>
+	    </field>
+	</record>
+	<!-- ### Membuat Action/Event Object tujuan asesmen ### -->
+	<record model="ir.actions.act_window" id="tujuan_asesmen_list_action">
+	    <field name="name">Tujuan Asesmen</field>
+	    <field name="res_model">sis.md.tujuan_asesmen</field>
+	    <field name="view_type">form</field>
+	    <field name="view_mode">tree,form</field>
+	    <field name="help" type="html">
+	        <p class="oe_view_nocontent_create">Buatlah Tujuan Asesmen...</p>
+	    </field>
+	</record>
+
+    <menuitem id="assessment_sis_menu" name="Assessment" parent="konfigurasi_sis_menu" action="assessment_feedback_question_list_action" sequence="14"/>
+    <menuitem id="assessment_feedback_question_sis_menu" name="Pertanyaan Umpan Balik" parent="assessment_sis_menu" action="assessment_feedback_question_list_action" sequence="14"/>
+    <menuitem id="tujuan_asesmen_sis_menu" name="Tujuan Asesmen" parent="assessment_sis_menu" action="tujuan_asesmen_list_action" sequence="15"/>
+
+  </data>
+</odoo>

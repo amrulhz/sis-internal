@@ -1,0 +1,242 @@
+<odoo>
+  <data>
+    <function model="ir.module.module" name="update_list"/>
+
+    <!-- Membuat tampilan halaman daftar skema uji -->
+    <record model="ir.ui.view" id="sis_skema_uji_list_view">
+      <field name="name">sis.bs.skema_uji.list</field>
+      <field name="model">sis.bs.skema_uji</field>
+      <field name="arch" type="xml">
+        <tree>
+          <field name="skema_sertifikasi"/>
+          <field name="code"/>
+          <field name="duration"/>
+          <field name="is_random_questions"/>
+          <field name="is_random_answers"/>
+          <field name="total_questions"/>
+          <field name="active"/>
+        </tree>
+      </field>
+    </record>  
+
+    <!-- Membuat tampilan halaman daftar pertanyaan -->
+    <record model="ir.ui.view" id="sis_pertanyaan_list_view">
+      <field name="name">sis.bs.pertanyaan.list</field>
+      <field name="model">sis.bs.pertanyaan</field>
+      <field name="arch" type="xml">
+        <tree>
+          <field name="skema_uji"/>
+          <field name="code"/>
+          <field name="question"/>
+          <field name="type"/>
+          <field name="total_options"/>
+          <field name="correct"/>
+          <field name="active"/>
+        </tree>
+      </field>
+    </record>
+
+    <!-- Membuat tampilan halaman daftar opsi jawaban -->
+    <record model="ir.ui.view" id="sis_opsi_jawaban_list_view">
+      <field name="name">sis.bs.opsi_jawaban.list</field>
+      <field name="model">sis.bs.opsi_jawaban</field>
+      <field name="arch" type="xml">
+        <tree>
+          <field name="pertanyaan"/>
+          <field name="answer"/>
+          <field name="is_correct"/>
+          <field name="active"/>
+        </tree>
+      </field>
+    </record>
+
+    <!-- Membuat tampilan form daftar pertanyaan -->
+    <record model="ir.ui.view" id="sis_pertanyaan_form_view">
+      <field name="name">sis.bs.pertanyaan.form</field>
+      <field name="model">sis.bs.pertanyaan</field>
+      <field name="arch" type="xml">
+        <form string="Pertanyaan">
+          <sheet>
+            <div class="oe_button_box" name="button_box">
+              <button name="toggle_active" type="object" class="oe_stat_button" icon="fa-archive">
+                <field name="active" widget="boolean_button" options='{"terminology": "archive"}'/>
+              </button>
+            </div>
+            <group>
+              <group colspan="2">
+                <field name="question"/>
+              </group>
+              <group>
+                <field name="image" widget="image" class="oe_avatar"/>
+                <field name="code"/>
+                <field name="type"/>
+              </group>
+              <group>
+                <field name="skema_uji" readonly="1" />
+                <field name="total_options"/>
+                <field name="correct"/>
+              </group>
+            </group>
+            <notebook>
+              <page string="Opsi Jawaban">
+                <field name="opsi_jawaban">
+                  <tree>
+                    <field name="answer"/>
+                    <field name="is_correct"/>
+                    <field name="active"/>
+                  </tree>
+                  <form>
+                    <group>
+                      <group colspan="2">
+                        <field name="answer"/>
+                      </group>
+                      <group>
+                        <field name="is_correct"/>
+                      </group>
+                      <group>
+                        <field name="active"/>
+                      </group>
+                    </group>
+                  </form>
+                </field>
+              </page>
+            </notebook>            
+          </sheet>
+          <div class="oe_chatter">
+            <field name="message_follower_ids" widget="mail_followers" groups="base.group_user"/>
+            <field name="message_ids" widget="mail_thread"/>
+          </div>
+        </form>
+      </field>
+    </record>
+
+    <!-- Membuat tampilan form daftar skema uji -->
+    <record model="ir.ui.view" id="sis_skema_uji_form_view">
+      <field name="name">sis.bs.skema_uji.form</field>
+      <field name="model">sis.bs.skema_uji</field>
+      <field name="arch" type="xml">
+        <form string="Skema Uji">
+          <sheet>
+            <div class="oe_button_box" name="button_box">
+              <button name="toggle_active" type="object" class="oe_stat_button" icon="fa-archive">
+                <field name="active" widget="boolean_button" options='{"terminology": "archive"}'/>
+              </button>
+            </div>
+            <group>
+              <group>
+                <field name="code"/>
+                <field name="duration" widget="float_time"/>
+                <field name="total_questions"/>
+              </group>
+              <group>
+                <field name="skema_sertifikasi"/>
+                <field name="is_random_questions"/>
+                <field name="is_random_answers"/>
+              </group>
+            </group>
+            <notebook>
+              <page string="Daftar Pertanyaan">
+              <!--<group string="Daftar Pertanyaan" colspan="2">
+                <field name="pertanyaan" no-label="1">-->
+                  <tree editable="top">
+                    <field name="pertanyaan"/>
+                    <field name="type"/>
+                    <!--<field name="total_options"/>-->
+                    <field name="correct"/>
+                    <field name="active"/>
+                  </tree>
+                  <!--<form>
+                    <group>
+                      <group>
+                        <field name="code"/>
+                        <field name="question"/>
+                      </group>
+                      <group>
+                        <field name="type"/>
+                        <field name="active"/>
+                      </group>
+                    </group>
+                  </form>
+                </field>-->
+              <!--</group>--> 
+              </page>
+            <!--</group>--> 
+            </notebook>         
+          </sheet>
+          <div class="oe_chatter">
+            <field name="message_follower_ids" widget="mail_followers" groups="base.group_user"/>
+            <field name="message_ids" widget="mail_thread"/>
+          </div>
+        </form>
+      </field>
+    </record>
+
+    <!-- Membuat tampilan form daftar opsi jawaban -->
+    <record model="ir.ui.view" id="sis_opsi_jawaban_form_view">
+      <field name="name">sis.bs.opsi_jawaban.form</field>
+      <field name="model">sis.bs.opsi_jawaban</field>
+      <field name="arch" type="xml">
+        <form string="Opsi Jawaban">
+          <sheet>
+            <group>
+              <group>
+                <field name="pertanyaan"/>
+                <field name="answer"/>
+              </group>
+              <group>
+                <field name="is_correct"/>
+                <field name="active"/>
+              </group>
+            </group>       
+          </sheet>
+          <div class="oe_chatter">
+            <field name="message_follower_ids" widget="mail_followers" groups="base.group_user"/>
+            <field name="message_ids" widget="mail_thread"/>
+          </div>
+        </form>
+      </field>
+    </record>     
+
+    <!-- Membuat action/event obyek Skema Uji -->
+    <record model="ir.actions.act_window" id="sis_bs_skema_uji_act">
+      <field name="name">Skema Uji</field>
+      <field name="res_model">sis.bs.skema_uji</field>
+      <field name="view_type">form</field>
+      <field name="view_mode">tree,form</field>
+      <field name="help" type="html">
+        <p class="oe_view_nocontent_create">Buatlah skema uji...</p>
+      </field>
+    </record>
+
+    <!-- Membuat action/event obyek Pertanyaan -->
+    <record model="ir.actions.act_window" id="sis_bs_pertanyaan_act">
+      <field name="name">Pertanyaan</field>
+      <field name="res_model">sis.bs.pertanyaan</field>
+      <field name="view_type">form</field>
+      <field name="view_mode">tree,form</field>
+      <field name="help" type="html">
+        <p class="oe_view_nocontent_create">Buatlah daftar pertanyaan...</p>
+      </field>
+    </record>
+
+    <!-- Membuat action/event obyek Opsi Jawaban -->
+    <record model="ir.actions.act_window" id="sis_bs_opsi_jawaban_act">
+      <field name="name">Opsi Jawaban</field>
+      <field name="res_model">sis.bs.opsi_jawaban</field>
+      <field name="view_type">form</field>
+      <field name="view_mode">tree,form</field>
+      <field name="help" type="html">
+        <p class="oe_view_nocontent_create">Buatlah daftar opsi jawaban...</p>
+      </field>
+    </record>    
+
+    <!-- Membuat menu bar -->
+    <menuitem id="main_sis_bank_soal_menu" name="Bank Soal" web_icon="sis_bank_soal,static/description/icon.png"/>
+
+    <!-- Membuat menu title -->
+    <menuitem id="skema_uji_sis_menu" name="Skema Uji" parent="main_sis_bank_soal_menu" action="sis_bs_skema_uji_act"/>
+    <menuitem id="pertanyaan_sis_menu" name="Pertanyaan" parent="main_sis_bank_soal_menu" action="sis_bs_pertanyaan_act"/>
+    <menuitem id="opsi_jawaban_sis_menu" name="Opsi Jawaban" parent="main_sis_bank_soal_menu" action="sis_bs_opsi_jawaban_act"/>
+            
+  </data>
+</odoo>

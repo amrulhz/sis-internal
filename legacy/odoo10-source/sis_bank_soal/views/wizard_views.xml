@@ -1,0 +1,35 @@
+<odoo>
+    <data>
+        <record model="ir.ui.view" id="sis_skema_uji_wizard_view">
+            <field name="name">sis.bs.skema_uji.wizard</field>
+            <field name="model">sis.bs.wizard_skema_uji</field>
+            <field name="arch" type="xml">
+                <form string="Tambah Pertanyaan">
+                    <group>
+                        <field name="skema_uji"/>
+                        <field name="pertanyaan">
+                            <tree>
+                    		    <field name="code"/>
+                    		    <field name="question"/>
+                                <field name="total_options"/>
+                                <field name="correct"/>
+                    	    </tree>
+                        </field>
+                    </group>
+                    <footer>
+                        <button name="tambah_pertanyaan" type="object" string="Tambah" class="oe_highlight"/>
+                        <button special="cancel" string="Batal"/>
+                    </footer>
+                </form>
+            </field>
+        </record>
+
+        <act_window id="launch_skema_uji_wizard"
+                    name="Tambah Pertanyaan"
+                    src_model="sis.bs.skema_uji"
+                    res_model="sis.bs.wizard_skema_uji"
+                    view_mode="form"
+                    target="new"
+                    key2="client_action_multi"/>
+    </data>
+</odoo>

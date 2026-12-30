@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+<template id="report_penegasan_list_peserta">
+    <t t-call="report.html_container">
+    	<t t-foreach="docs" t-as="o">
+	        <t t-call="report.external_layout">
+		        <div class="page">
+		            <style type="text/css">
+						.pagebreak { page-break-before: always; }
+					</style>
+					<table border="0" width="100%">
+						<t t-set="i" t-value="1" />
+						<tr t-foreach="data" t-as="p">
+							<td style="padding: 5px 10px;border: 1px solid #00336B;vertical-align: top;" align="center"><span t-esc="i" /></td>
+							<td style="padding: 5px 10px;border: 1px solid #00336B;vertical-align: top;" align="center"><span t-field="p.nama_peserta" /></td>
+							<t t-set="i" t-value="i+1"/>
+						</tr>
+					</table>
+					<div style="margin: auto;background: #fff;">
+					<table border="0" width="100%">
+						<tr>
+							<td>
+								<img src="/sis_kegiatan/static/src/img/logo.png" width="150" alt="" />
+							</td>
+						</tr>
+						<tr align="center">
+							<td align="center" t-foreach="kegiatan" t-as="k">
+								<strong>
+									Daftar Nama Peserta Uji Kompetensi <br />
+									<span align="center" t-foreach="skema" t-as="s"><span t-field="s.bidang_uji.name" /> </span><br />
+									<span t-field="k.kota" />, <span t-field="k.tuk" /> <br />
+									<span t-field="k.tanggal_uji" t-options='{"widget": "date"}'/>
+									<!-- <span t-field="k.tanggal_uji" t-field-options='{"format": "d/M/Y"}' /> -->
+								</strong>
+							</td>
+						</tr>
+					</table>
+					<br /><br />
+					<table border="1" width="100%" style="border-collapse: collapse;margin-top: 10px;border: 1px solid #00336B;">
+						<tr>
+							<td style="padding: 5px 10px;border: 1px solid #00336B;vertical-align: top; width: 5%;" align="center"><strong>No</strong></td>
+							<td style="padding: 5px 10px;border: 1px solid #00336B;vertical-align: top; width: 15%;" align="center"><strong>NIA</strong></td>
+							<td style="padding: 5px 10px;border: 1px solid #00336B;vertical-align: top; width: 30%;" align="center"><strong>Nama</strong></td>
+							<td style="padding: 5px 10px;border: 1px solid #00336B;vertical-align: top; width: 20%;" align="center"><strong>No Identitas</strong></td>
+							<td style="padding: 5px 10px;border: 1px solid #00336B;vertical-align: top; width: 20%;" align="center"><strong>Bank</strong></td>
+							<td style="padding: 5px 10px;border: 1px solid #00336B;vertical-align: top; width: 10%;" align="center"><strong>Level</strong></td>
+						</tr>
+						<t t-set="i" t-value="1" />
+						<tr t-foreach="peserta" t-as="p">
+							<td style="padding: 5px 10px;border: 1px solid #00336B;vertical-align: top;" align="center"><span t-esc="i" /></td>
+							<td style="padding: 5px 10px;border: 1px solid #00336B;vertical-align: top;" align="center"><span t-field="p.nia" /></td>
+							<td style="padding: 5px 10px;border: 1px solid #00336B;vertical-align: top;" align="center"><span t-field="p.nama_peserta" /></td>
+							<td style="padding: 5px 10px;border: 1px solid #00336B;vertical-align: top;" align="center"><span t-field="p.nik" /></td>
+							<td style="padding: 5px 10px;border: 1px solid #00336B;vertical-align: top;" align="center"><span t-field="p.institusi2.alias" /></td>
+							<td style="padding: 5px 10px;border: 1px solid #00336B;vertical-align: top;" align="center"><span t-field="p.level" /></td>
+							<t t-set="i" t-value="i+1"/>
+						</tr>
+					</table>
+				</div>
+		        </div>
+			</t>
+		</t>
+    </t>
+</template>
+</odoo>

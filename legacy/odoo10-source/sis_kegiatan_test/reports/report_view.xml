@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <report
+            id="action_report_sk_komite"
+            string="Laporan SK Komite"
+            model="report.sis_kegiatan_test.report_sk_komite"
+            report_type="qweb-pdf"
+            file="sis_kegiatan_test.report_sk_komite"
+            name="sis_kegiatan_test.report_sk_komite"
+        />
+        <report
+            id="action_report_hasil_uji_pic"
+            string="Laporan Hasil Uji PIC"
+            model="report.sis_kegiatan_test.report_hasil_uji_pic"
+            report_type="qweb-pdf"
+            file="sis_kegiatan_test.report_hasil_uji_pic"
+            name="sis_kegiatan_test.report_hasil_uji_pic"
+        />        
+    </data>
+</odoo>

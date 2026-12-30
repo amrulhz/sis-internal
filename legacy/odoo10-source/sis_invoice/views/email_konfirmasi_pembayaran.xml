@@ -1,0 +1,131 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="email_konfirmasi_pembayaran" model="mail.template">
+          <field name="name">Invoice</field>
+          <field name="email_from">Lembaga Sertifikasi Profesi Perbankan &lt;noreply@lspp.or.id&gt;</field>
+          <field name="subject">[Konfirmas Pembayaran] Uji Kompetensi/Refreshment - No.${ctx['no_invoice']} LSPP</field>
+          <field name="email_to">${ctx['send_to']}</field>
+          <field name="lang">${object.lang}</field>
+          <field name="model_id" ref="sis_invoice.model_sis_invoice"/>
+          <field name="auto_delete" eval="True"/>
+          <field name="attachment_ids"></field>
+          <field name="body_html">
+              <![CDATA[
+                <div class="page">
+					<style type="text/css">
+						.pagebreak { page-break-before: always; }
+					</style>
+					<div style="margin: auto;background: #fff;">
+						<table style="width: 100%;">
+							<tr> <!-- Bagian Logo Header -->
+								<td style="vertical-align: middle;"><img src="/sis_kegiatan/static/src/img/logo.png" width="250" alt="" /></td>
+								<td>
+									<div style="font-size: 12px;line-height: 15px;color: #00336B;text-align: right;vertical-align: middle;">
+										Menara IBI <br />
+										Jl. Fatmawati Raya No. 2-4, <br />
+										Gandaria Selatan, Cilandak <br />
+										Jakarta Selatan,12430 <br />
+										Tel: +6221 75901547 | Email: sekretariat@lspp.or.id
+									</div>
+								</td>
+							</tr> <!-- Akhir Bagian Logo Header -->
+							<tr>
+								<td colspan="2">
+									<div style="background: #00336B; height: 3px; margin: 10px 0;"></div>
+								</td>
+							</tr>
+							<tr> <!-- Bagian Kepada Yth. -->
+								<td colspan="2">
+									<table width="100%" style="box-sizing: border-box; color: #000;font-size: 14px;margin-top: 20px;">
+										<tr>
+											<td style="vertical-align: top;width: 55%">
+												<strong>Nomor: </strong> ${ctx['no_invoice']}<br /><br />
+												<strong>Kepada Yth.</strong><br />
+												% if ctx['tipe_pembayaran'] == 'perusahaan':
+                                                    ${ctx['institusi']}
+                                                % endif
+                                                % if ctx['tipe_pembayaran'] == 'pribadi':
+                                                    ${ctx['customer_name']}<br />
+                                                    ${ctx['institusi']}
+                                                % endif
+                                                % if ctx['street_invoice'] != '':
+                                                    <br /><br />
+                                                    ${ctx['street_invoice']}<br />
+                                                    ${ctx['street2_invoice']}<br />
+                                                    ${ctx['city_invoice']} ${ctx['state_invoice']} ${ctx['zip_invoice']}<br />
+                                                    ${ctx['country_invoice']}<br /><br />
+                                                % endif
+                                                % if ctx['tipe_pembayaran'] == 'perusahaan':
+                                                    <strong>Up: Yth. Bpk/Ibu </strong>${ctx['pic_name']}
+													<br /><br />
+                                                % endif
+											</td>
+											<td style="vertical-align: top;width: 45%">
+												<div style="font-size: 14px; line-height: 1.5em; text-align: right;">Jakarta, ${ctx['current_time']}</div>
+											</td>
+										</tr>
+									</table>
+								</td>
+							</tr> <!-- Akhir Bagian Kepada Yth. -->
+							<tr> <!-- Bagian Isi -->
+								<td colspan="2">
+									<table width="100%" style="margin-top: 10px;">
+										<tr>
+											<td><div><strong>Perihal: </strong>Konfirmasi Pembayaran atas Biaya ${ctx['tipe_kegiatan']}
+											Bidang ${ctx['bidang_uji']}
+											tanggal ${format_tz(ctx['tanggal_uji'], 'Asia/Jakarta', '%d %B %Y')}</div></td>
+										</tr>
+										<tr>
+											<td>
+												<div style="line-height: 1.5em;">
+													<br />
+													Dengan hormat,<br /><br />
+													Sehubungan dengan Pelaksanaan ${ctx['tipe_kegiatan']} Bidang ${ctx['bidang_uji']} seperti tersebut pada
+													perihal di atas, dengan ini dapat kami sampaikan hal sebagai berikut:<br /><br />
+													<ol type="1" style="margin: 0 0 0 30px;">
+														<li>Terlampir kami sampaikan invoice dan daftar peserta  ${ctx['tipe_kegiatan']}
+														Bidang ${ctx['bidang_uji']} tanggal ${format_tz(ctx['tanggal_uji'], 'Asia/Jakarta', '%d %B %Y')}
+														sebanyak ${ctx['total_orang']} peserta sebesar ${ctx['total_setelah_pajak']} (${ctx['terbilang']}).</li>
+														<li>Jumlah tersebut sudah kami terima pembayarannya tanggal ${format_tz(ctx['tanggal_pembayaran'], 'Asia/Jakarta', '%d %B %Y')} pada rekening kami atas nama
+															% if ctx['tipe_pembayaran'] == 'pribadi':
+															 	Lembaga Sertifikasi Profesi Perbankan, Bank Mandiri Cabang Jakarta Sudirman,
+																No. Rekening 07-000-0000-777-8
+                                                			% endif
+															% if ctx['tipe_pembayaran'] == 'perusahaan':
+																${ctx['nama_pemilik_bank_tujuan']}, ${ctx['nama_bank_tujuan']}  ${ctx['cabang_bank_tujuan']},
+																No. Rekening ${ctx['norek_bank_tujuan']}
+															% endif
+														</li>
+														<li>Invoice ini kami kirimkan sebagai syarat administratif kami.</li>
+													</ol>
+												</div>
+											</td>
+										</tr>
+										<tr>
+											<td>
+												<div><br /><br />
+													Demikian agar maklum dan atas perhatiannya, kami ucapkan terima kasih.<br /><br /><br />
+													Hormat kami,<br />
+													Lembaga Sertifikasi Profesi Perbankan<br /><br /><br /><br /><br /><br />
+													% if ctx['total_setelah_pajak'] > 5000000:
+                                                        I Nyoman Samkara<br />
+                                                        Direktur Operasional dan Keuangan
+													% else:
+													    Neil Febrina <br/>
+														TL Keuangan dan SDM
+													% endif
+												</div>
+											</td>
+										</tr>
+									</table>
+								</td>
+							</tr> <!-- Akhir Bagian Isi -->
+						</table>
+					</div>
+				</div>
+              ]]>
+          </field>
+       </record>
+    </data>
+</odoo>

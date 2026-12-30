@@ -1,0 +1,353 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+<template id="laporan_lampiran_peserta_uji">
+    <t t-call="report.html_container">
+    	<t t-foreach="docs" t-as="o">
+	        <t t-call="report.external_layout">
+		        <div class="page">
+		            <style type="text/css">
+		            	body {
+				            background: #ffffff;
+				            font-size: 12px;
+				        }
+				        span.page {
+				            background: white;
+				            display: block;
+				            margin: 0 auto;
+				            margin-bottom: 0.5cm;
+				            /*box-shadow: 0 0 0.5cm rgba(0, 0, 0, 0.5);*/
+				            box-sizing: border-box;
+				            width: 21cm;
+				            height: 29.7cm;
+				            padding: 1cm;
+				        }
+				        page[size="A4"] {
+				            width: 21cm;
+				            height: 29.7cm;
+				            padding: 1cm;
+				        }
+				        table {
+				            width: 100%;
+				            border-collapse: collapse;
+				        }
+				        table td {
+				            padding: 0.1cm;
+            				padding-right: 0.35cm;
+            				padding-left: 0.35cm;
+				        }
+				        .border {
+				            border: 1px solid #000 !important;
+				        }
+				        .no-border {
+				            border: none;
+				        }
+				        .no-border-left {
+				            border-left: none;
+				        }
+				        .no-border-right {
+				            border-right: none;
+				        }
+				        .no-padding {
+				            padding: 0;
+				        }
+				        .td-padding {
+				            padding: 0.5cm 0.4cm;
+				        }
+				        img {
+				            width: 4cm;
+				            max-width: 100%;
+				        }
+				        .relative {
+				            position: relative;
+				            overflow: hidden;
+				        }
+				        .page-back {
+				            position: absolute;
+				            z-index: 1;
+				            left: 0;
+				            top: 0;
+				            height: 100%;
+				            background: #fff;
+				            text-align: center;
+				            padding: 0.3cm 0.4cm;
+				        }
+				        .uppercase {
+				            text-transform: uppercase;
+				        }
+				        .mt {
+				            margin-top: 0.15cm;
+				        }
+				        .hidden {
+				            display: none;
+				        }
+				        .column_height {
+				        	height: 6.5cm;
+				        }
+				        @media print {
+				            body, span.page {
+				                margin: 0;
+				                box-shadow: none;
+				            }
+				        }
+					</style>
+					<span>
+		    		<t t-set="jumlah_peserta" t-value="o.jumlah_peserta" />
+		    		<t t-set="per_halaman" t-value="6" />
+		    		<t t-set="per_baris_per_halaman" t-value="3" />
+			    	<t t-set="j" t-value="1" /> <!-- counter total data -->
+			    	<t t-set="ctr_peserta_per_pengawas" t-value="1" /> <!-- counter jumlah peserta per pengawas -->
+					<t t-foreach="o.pengawas_kegiatans.sorted(key=lambda b: b.ruang.skema_sertifikasi.skema_sertifikasi.priority)" t-as="l">
+						<page size="A4">
+						    <table>
+						        <tr>
+						        	<t t-set="i" t-value="1" /> <!-- counter baris -->
+			    					<t t-set="k" t-value="1" /> <!-- counter halaman -->
+						        	<t t-set="peserta_per_pengawas" t-value="len(l.pengawas_peserta_kegiatans)" />
+					    			<t t-foreach="l.pengawas_peserta_kegiatans.sorted(key=lambda b: b.nama_peserta)" t-as="p">
+							            <td width="50%" class="column_height">
+							                <div class="relative border">
+							                    <table>
+							                        <tr>
+							                            <td colspan="3" class="td-padding">
+							                                <table style="font-size: 15px;">
+							                                    <tr>
+							                                        <td width="30%">
+							                                        	<img src="/sis_kegiatan/static/src/img/logo.png" width="150" alt="" />
+							                                        </td>
+							                                        <td>
+							                                            <strong>LEMBAGA SERTIFIKASI PROFESI PERBANKAN</strong><br />
+							                                            Meja: <span t-field="p.pengawas.name" />
+							                                        </td>
+							                                    </tr>
+							                                </table>
+							                            </td>
+							                        </tr>
+							                        <tr class="border no-border-left no-border-right">
+							                            <td colspan="3" align="center">
+							                                <strong>KARTU PESERTA UJI KOMPETENSI</strong>
+							                            </td>
+							                        </tr>
+							                        <tr>
+							                            <td colspan="3" align="center">
+							                                <table>
+							                                    <tr><td width="25%">Nama</td><td width="8" align="center">:</td><td><span t-field="p.nama_peserta" /></td></tr>
+							                                    <tr><td width="25%">NIA</td><td width="8" align="center">:</td><td><span t-field="p.nia" /></td></tr>
+							                                    <tr><td width="25%">Ruang</td><td width="8" align="center">:</td><td><span t-field="p.nama_ruang" /></td></tr>
+							                                    <tr><td width="25%">No Kursi</td><td width="8" align="center">:</td><td><span t-field="p.nomor_kursi" /></td></tr>
+							                                    <tr><td width="25%">KD BANK</td><td width="8" align="center">:</td><td><span t-field="p.peserta.institusi.code" /></td></tr>
+							                                </table>
+							                            </td>
+							                        </tr>
+							                    </table>
+							                    <div class="page-back hidden">
+							                        <strong class="uppercase">Lembaga Sertifikasi Profesi Perbankan (LSPP)</strong><br />
+							                        Menara IBI
+
+							                        <div class="mt"></div>
+							                        JI. RS Fatmawati No. 2,3 &amp; 4 Gandaria Selatan <br />
+							                        Cilandak - Jakarta 12430 <br />
+							                        Telp : (021) 75901547, 27828688, 27828689 <br />
+							                        email : sekretariat@lspp.or.id <br />
+							                        Website : www.lspp.or.id
+							                        <div class="mt"></div>
+
+							                        Untuk akses hasil uji, silahkan kunjungi website LSPP
+							                        www.lspp.or.id kemudian cari menu hasil uji dan masukan : <br />
+							                        Username : No NIA yg sudah diperoleh pada saat registrasi uji
+							                        Password : Tgl lahir atau tanggal uji (8 digit) contoh 01012001
+							                    </div>
+							                </div>
+							            </td>
+
+							            <!-- <t t-if="jumlah_peserta == j">
+						            		<t t-if="not (j % 2) == 0">
+							            		<![CDATA[
+							            			<td width="50%" class="column_height">&nbsp;</td>
+												]]>
+											</t>
+						            	</t> -->
+
+						            	<t t-if="ctr_peserta_per_pengawas == peserta_per_pengawas">
+						            		<t t-if="not (peserta_per_pengawas % 2) == 0">
+							            		<![CDATA[
+							            			<td width="50%" class="column_height">&nbsp;</td>
+												]]>
+											</t>
+											<t t-set="k" t-value="per_halaman" />
+						            	</t>
+
+							            <t t-if="per_halaman == k">	
+											<![CDATA[
+													</tr>
+													<tr><td colspan='2'>&nbsp;</td></tr>
+											    </table>
+											</page>
+											<p style="page-break-after: always;"></p>
+											<page size="A4">
+											    <table>
+											]]>
+
+											<t t-foreach="per_baris_per_halaman" t-as="back_page">
+												<![CDATA[
+											        	<tr>
+												            <td width="50%" class="column_height">
+												                <div class="relative border">
+												                    <table>
+												                        <tr>
+												                            <td colspan="3" class="td-padding">
+												                                <table style="font-size: 15px;">
+												                                    <tr>
+												                                        <td width="30%">
+												                                            <img src="/sis_kegiatan/static/src/img/logo.png" width="150" alt="" />
+												                                        </td>
+												                                        <td>
+												                                            <strong>LEMBAGA SERTIFIKASI PROFESI PERBANKAN</strong><br />
+												                                            Meja: 1
+												                                        </td>
+												                                    </tr>
+												                                </table>
+												                            </td>
+												                        </tr>
+												                        <tr class="border no-border-left no-border-right">
+												                            <td colspan="3" align="center">
+												                                <strong>KARTU PESERTA UJI KOMPETENSI</strong>
+												                            </td>
+												                        </tr>
+												                        <tr>
+												                            <td colspan="3" align="center">
+												                                <table>
+												                                    <tr><td width="25%">Nama</td><td width="8" align="center">:</td><td></td></tr>
+												                                    <tr><td width="25%">NIA</td><td width="8" align="center">:</td><td></td></tr>
+												                                    <tr><td width="25%">Ruang</td><td width="8" align="center">:</td><td></td></tr>
+												                                    <tr><td width="25%"></td><td width="8" align="center">:</td><td>009</td></tr>
+												                                    <tr><td width="25%"></td><td width="8" align="center">:</td><td>451</td></tr>
+												                                </table>
+												                            </td>
+												                        </tr>
+												                    </table>
+												                    <div class="page-back">
+												                        <strong class="uppercase">Lembaga Sertifikasi Profesi Perbankan (LSPP)</strong><br />
+												                        Menara IBI
+
+												                        <div class="mt"></div>
+												                        JI. RS Fatmawati No. 2,3 &amp; 4 Gandaria Selatan <br />
+												                        Cilandak - Jakarta 12430 <br />
+												                        Telp : (021) 75901547, 27828688, 27828689 <br />
+												                        email : sekretariat@lspp.or.id <br />
+												                        Website : www.lspp.or.id
+												                        <div class="mt"></div>
+
+												                        Untuk akses hasil uji, silahkan kunjungi website LSPP
+												                        www.lspp.or.id kemudian cari menu hasil uji dan masukan : <br />
+												                        Username : No NIA yg sudah diperoleh pada saat registrasi uji
+												                        Password : Tgl lahir atau tanggal uji (8 digit) contoh 01012001
+												                    </div>
+												                </div>
+												            </td>
+												            <td width="50%" class="column_height">
+												                <div class="relative border">
+												                    <table>
+												                        <tr>
+												                            <td colspan="3" class="td-padding">
+												                                <table style="font-size: 15px;">
+												                                    <tr>
+												                                        <td width="30%">
+												                                            <img src="/sis_kegiatan/static/src/img/logo.png" width="150" alt="" />
+												                                        </td>
+												                                        <td>
+												                                            <strong>LEMBAGA SERTIFIKASI PROFESI PERBANKAN</strong><br />
+												                                            Meja: 1
+												                                        </td>
+												                                    </tr>
+												                                </table>
+												                            </td>
+												                        </tr>
+												                        <tr class="border no-border-left no-border-right">
+												                            <td colspan="3" align="center">
+												                                <strong>KARTU PESERTA UJI KOMPETENSI</strong>
+												                            </td>
+												                        </tr>
+												                        <tr>
+												                            <td colspan="3" align="center">
+												                                <table>
+												                                    <tr><td width="25%">Nama</td><td width="8" align="center">:</td><td></td></tr>
+												                                    <tr><td width="25%">NIA</td><td width="8" align="center">:</td><td></td></tr>
+												                                    <tr><td width="25%">Ruang</td><td width="8" align="center">:</td><td></td></tr>
+												                                    <tr><td width="25%"></td><td width="8" align="center">:</td><td>009</td></tr>
+												                                    <tr><td width="25%"></td><td width="8" align="center">:</td><td>451</td></tr>
+												                                </table>
+												                            </td>
+												                        </tr>
+												                    </table>
+												                    <div class="page-back">
+												                        <strong class="uppercase">Lembaga Sertifikasi Profesi Perbankan (LSPP)</strong><br />
+												                        Menara IBI
+
+												                        <div class="mt"></div>
+												                        JI. RS Fatmawati No. 2,3 &amp; 4 Gandaria Selatan <br />
+												                        Cilandak - Jakarta 12430 <br />
+												                        Telp : (021) 75901547, 27828688, 27828689 <br />
+												                        email : sekretariat@lspp.or.id <br />
+												                        Website : www.lspp.or.id
+												                        <div class="mt"></div>
+
+												                        Untuk akses hasil uji, silahkan kunjungi website LSPP
+												                        www.lspp.or.id kemudian cari menu hasil uji dan masukan : <br />
+												                        Username : No NIA yg sudah diperoleh pada saat registrasi uji
+												                        Password : Tgl lahir atau tanggal uji (8 digit) contoh 01012001
+												                    </div>
+												                </div>
+												            </td>
+											        	</tr>
+											        	<tr><td colspan='2'>&nbsp;</td></tr>
+												]]>
+											</t>
+
+											<![CDATA[
+											    </table>
+											</page>
+											]]>
+
+											<t t-if="not jumlah_peserta == j">
+												<![CDATA[
+												<p style="page-break-after: always;"></p>
+												<page size="A4">
+												    <table>
+												        <tr>
+												]]>
+											</t>
+						    				<t t-set="k" t-value="1" />
+						    				<t t-set="i" t-value="1" />
+							            </t>
+							            <t t-else="">
+								            <t t-if="(i % 2) == 0">
+								        		<t t-set="i" t-value="1" />
+												<![CDATA[
+													</tr>
+													<tr><td colspan='2'>&nbsp;</td></tr>
+													<tr>
+												]]>
+											</t>
+											<t t-else="">
+								        		<t t-set="i" t-value="i+1" />
+											</t>
+											<t t-set="k" t-value="k+1" />
+										</t>
+										<t t-set="j" t-value="j+1" />
+										<t t-set="ctr_peserta_per_pengawas" t-value="ctr_peserta_per_pengawas+1" />
+					    			</t>
+
+						        </tr>
+						    </table>
+						</page>
+						<t t-set="ctr_peserta_per_pengawas" t-value="1" />
+					</t>
+					</span>
+		        </div>
+			</t>
+		</t>
+    </t>
+</template>
+
+</odoo>

@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+	<data noupdate="0">
+		<record id="category_test" model="ir.module.category">
+			<field name="name">Test (Uji Sertifikasi/Refreshment)</field>
+			<field name="description">Akses untuk modul e-Test atau proses uji sertifikasi</field>
+			<field name="sequence">2</field>
+		</record>
+		<record id="group_admin_it" model="res.groups">
+			<field name="name">Admin IT</field>
+			<field name="comment">Admin IT Permission</field>
+			<field name="category_id" ref="sis_test.category_test"/>
+			<field name="implied_ids" eval="[(4, ref('base.group_user'))]"/>
+		</record>
+		<record id="group_super_admin" model="res.groups">
+			<field name="name">Super Admin</field>
+			<field name="comment">Super Admin Permission</field>
+			<field name="category_id" ref="sis_test.category_test"/>
+			<field name="implied_ids" eval="[(4, ref('sis_test.group_admin_it'))]"/>
+		</record>
+		<record id="group_asesi" model="res.groups">
+			<field name="name">Asesi</field>
+			<field name="comment">Asesi Permission</field>
+			<field name="category_id" ref="sis_test.category_test"/>
+			<field name="implied_ids" eval="[(4, ref('base.group_portal'))]"/>
+		</record>
+		<record id="group_admin_pic" model="res.groups">
+			<field name="name">Admin PIC</field>
+			<field name="comment">Admin PIC</field>
+			<field name="category_id" ref="sis_test.category_test"/>
+			<field name="implied_ids" eval="[(4, ref('base.group_portal'))]"/>
+		</record>
+		<record id="group_staff_finance" model="res.groups">
+			<field name="name">Staff Finance</field>
+			<field name="comment">Staff Finance Permission</field>
+			<field name="category_id" ref="sis_test.category_test"/>
+			<field name="implied_ids" eval="[(4, ref('base.group_user'))]"/>
+		</record>     
+		<record id="group_lead_finance" model="res.groups">
+			<field name="name">Lead Finance</field>
+			<field name="comment">Lead Finance Permission</field>
+			<field name="category_id" ref="sis_test.category_test"/>
+			<field name="implied_ids" eval="[(4, ref('sis_test.group_staff_finance'))]"/>
+		</record>
+		<record id="group_staff_operational" model="res.groups">
+			<field name="name">Staff Operational</field>
+			<field name="comment">Staff Operational Permission</field>
+			<field name="category_id" ref="sis_test.category_test"/>
+			<field name="implied_ids" eval="[(4, ref('base.group_user'))]"/>
+		</record>
+		<record id="group_lead_operational" model="res.groups">
+			<field name="name">Lead Operational</field>
+			<field name="comment">Lead Operational Permission</field>
+			<field name="category_id" ref="sis_test.category_test"/>
+			<field name="implied_ids" eval="[(4, ref('sis_test.group_staff_operational'))]"/>
+		</record>   
+		<record id="group_direksi" model="res.groups">
+			<field name="name">Direksi</field>
+			<field name="comment">Direksi Permission</field>
+			<field name="category_id" ref="sis_test.category_test"/>
+			<field name="implied_ids" eval="[(4, ref('base.group_user'))]"/>
+		</record>
+		<record id="group_public" model="res.groups">
+			<field name="name">Public</field>
+			<field name="comment">Public Permission</field>
+			<field name="category_id" ref="sis_test.category_test"/>
+			<field name="implied_ids" eval="[(4, ref('base.group_public'))]"/>
+		</record>
+	</data>
+</odoo>

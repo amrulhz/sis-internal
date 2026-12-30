@@ -1,0 +1,590 @@
+<odoo>
+  <data>
+
+	<!-- ### Membuat Tampilan Tree/List asesmen ### -->
+	<record model="ir.ui.view" id="asesmen_tree_view">
+	    <field name="name">sis.asesmen.tree</field>
+	    <field name="model">sis.asesmen</field>
+	    <field name="arch" type="xml">
+	        <tree string="List Asesmen">
+	            <field name="peserta"/>
+	            <field name="nama_peserta"/>
+	            <field name="institusi"/>
+	            <field name="kegiatan"/>
+	            <field name="tanggal_uji"/>
+	            <field name="skema_sertifikasi"/>
+				<field name="state"/>
+	        </tree>
+	    </field>
+	</record>
+
+	<!-- ### Membuat Tampilan Form asesmen ### -->
+	<record model="ir.ui.view" id="asesmen_form_view">
+	    <field name="name">sis.asesmen.form</field>
+	    <field name="model">sis.asesmen</field>
+	    <field name="arch" type="xml">
+	        <form string="Form Asesmen">
+				<header>
+					<button name="action_notif_asesor" type="object" string="Confirm Asesor"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,submitted,approved,pic_approval,rejected,rescheduled,cancelled,completed"/>
+                </header>
+	            <sheet>
+	                <group>
+						<group>
+							<field name="peserta" options="{'no_create': True}"/>
+							<field name="nama_peserta"/>
+							<field name="institusi"/>
+							<field name="pic_institusi"/>
+							<field name="skema_sertifikasi" options="{'no_create': True}"/>
+							<field name="bidang_uji" options="{'no_create': True}"/>
+							<field name="current_asesi_step"/>
+							<field name="current_asesor_step"/>
+						</group>
+						<group>
+							<field name="kegiatan" options="{'no_create': True}"/>
+							<field name="kegiatan_sesi" options="{'no_create': True}"/>
+							<field name="kegiatan_skema" options="{'no_create': True}"/>
+							<field name="kegiatan_peserta" options="{'no_create': True}"/>
+							<field name="requested_date"/>
+							<field name="approved_date"/>
+							<field name="asesi_completed"/>
+						</group>
+	                </group>
+					<notebook>
+						<page string="LSPP ADMIN">
+							<group>
+								<group>
+									<field name="admin_lsp"/>
+									<field name="nama_admin_lsp"/>
+									<field name="asesor_1" options="{'no_create': True}"/>
+									<field name="nama_asesor_1"/>
+								</group>
+								<group>
+									<field name="tuk"/>
+									<field name="tanggal_uji"/>
+									<field name="waktu_uji" widget="float_time"/>
+									<field name="signature_admin" widget="image" readonly="1"/>
+								</group>
+							</group>
+						</page>
+					</notebook>
+					<notebook>
+						<page string="Tujuan Asesmen (1)">
+							<group>
+								<group>
+									<field name="tipe_pembayaran"/>
+									<field name="tujuan_asesmen2"/>
+									<field name="sector"/>
+								</group>
+							</group>
+						</page>
+						<page string="Permohonan Asesmen (2A)">
+							<group>
+								<group>
+									<field name="signature_asesi_2a" widget="url" readonly="1"/>
+									<field name="signature_asesi_2a_date"/>
+									<field name="admin_recommendation"/>
+									<field name="admin_notes"/>
+								</group>
+							</group>
+							<field name="documents" context="{'asesmen_id':active_id}">
+								<tree string="Daftar Dokumen">
+									<field name="name"/>
+									<field name="is_exist"/>
+									<field name="is_competent"/>
+									<field name="is_mandatory"/>
+									<field name="document_file" widget="url"/>
+								</tree>
+								<form>
+									<group string="Informasi">
+										<field name="document" options="{'no_create': True}"/>
+										<field name="name"/>
+										<field name="is_exist"/>
+										<field name="is_competent"/>
+										<field name="is_mandatory"/>
+										<field name="document_file" widget="url"/>
+									</group>
+								</form>
+							</field>
+						</page>
+						<page string="Asesmen Mandiri (2B)">
+							<group>
+								<group>
+									<field name="invoice"/>
+									<field name="payment_token"/>
+									<field name="payment_unique"/>
+									<field name="asesor_recommendation_2b"/>
+									<field name="asesor_recommendation_note_2b"/>
+									<field name="signature_asesi_2b" widget="url" readonly="1"/>
+									<field name="signature_asesi_2b_date"/>
+									<field name="signature_asesor_2b" widget="url" readonly="1"/>
+									<field name="signature_asesor_2b_date"/>
+								</group>
+							</group>
+							<field name="unit_competencies" context="{'asesmen_id':active_id}">
+								<tree string="Daftar Unit Kompetensi">
+									<field name="name"/>
+									<field name="element"/>
+									<field name="is_competent"/>
+									<field name="bukti_relevan"/>
+									<field name="bukti_relevan_link" widget="url"/>
+								</tree>
+								<form>
+									<group string="Informasi">
+										<field name="name"/>
+										<field name="element"/>
+										<field name="is_competent"/>
+										<field name="bukti_relevan"/>
+										<field name="bukti_relevan_link" widget="url"/>
+									</group>
+								</form>
+							</field>
+						</page>
+						<page string="Kegiatan Asesmen (4A)">
+							<group>
+								<group>
+									<field name="signature_asesi_3a" widget="url" readonly="1"/>
+									<field name="signature_asesi_3a_date"/>
+									<field name="signature_asesor_3a" widget="url" readonly="1"/>
+									<field name="signature_asesor_3a_date"/>
+									<field name="asesor_note_4a"/>
+								</group>
+							</group>
+							<field name="asesmen_activities" context="{'asesmen_id':active_id}">
+								<tree string="Daftar Kegiatan">
+									<field name="name"/>
+									<field name="is_checked"/>
+									<field name="notes"/>
+								</tree>
+								<form>
+									<group string="Informasi">
+										<field name="name"/>
+										<field name="is_checked"/>
+										<field name="notes"/>
+									</group>
+								</form>
+							</field>
+						</page>
+						<page string="Pra-Asesmen (4B)">
+							<group>
+								<group>
+									<field name="evident1"/>
+									<field name="evident_write"/>
+									<field name="evident_oral"/>
+									<field name="evident_interview"/>
+									<field name="reschedule_date"/>
+									<field name="reschedule_time"/>
+									<field name="reschedule_reason"/>
+									<field name="signature_asesi_3b" widget="url" readonly="1"/>
+									<field name="signature_asesi_3b_date"/>
+									<field name="signature_asesor_3b" widget="url" readonly="1"/>
+									<field name="signature_asesor_3b_date"/>
+								</group>
+							</group>
+						</page>
+					</notebook>
+					<notebook>
+						<page string="Bukti Tambahan (5)">
+							<group>
+								<group>
+									<field name="signature_asesi_4" widget="url" readonly="1"/>
+									<field name="signature_asesi_4_date"/>
+									<field name="signature_asesor_4" widget="url" readonly="1"/>
+									<field name="signature_asesor_4_date"/>
+								</group>
+							</group>
+							<field name="etests" context="{'asesmen_id':active_id}">
+								<tree string="Daftar Jawaban">
+									<field name="jawaban"/>
+									<field name="is_competent"/>
+								</tree>
+								<form>
+									<group string="Informasi">
+										<field name="jawaban"/>
+										<field name="is_competent"/>
+									</group>
+								</form>
+							</field>
+						</page>
+						<page string="CVP (6A)">
+							<group>
+								<group>
+									<field name="asesor_recommendation"/>
+									<field name="additional_evident_note"/>
+									<field name="signature_asesi_5a" widget="url" readonly="1"/>
+									<field name="signature_asesi_5a_date"/>
+									<field name="signature_asesor_5a" widget="url" readonly="1"/>
+									<field name="signature_asesor_5a_date"/>
+								</group>
+							</group>
+							<field name="cvp" context="{'asesmen_id':active_id}">
+								<tree string="Daftar Dokumen">
+									<field name="document"/>
+									<field name="is_valid"/>
+									<field name="is_original"/>
+									<field name="is_new"/>
+									<field name="is_competent"/>
+									<field name="bukti_relevan_link" widget="url" readonly="1"/>
+								</tree>
+								<form>
+									<group string="Informasi">
+										<field name="document"/>
+										<field name="is_valid"/>
+										<field name="is_original"/>
+										<field name="is_new"/>
+										<field name="is_competent"/>
+										<field name="bukti_relevan_link" widget="url" readonly="1"/>
+									</group>
+								</form>
+							</field>
+							<field name="cvp_elements" context="{'asesmen_id':active_id}">
+								<tree string="Daftar Elemen">
+									<field name="element"/>
+									<field name="materi"/>
+									<field name="is_competent"/>
+								</tree>
+								<form>
+									<group string="Informasi">
+										<field name="element"/>
+										<field name="materi"/>
+										<field name="is_competent"/>
+									</group>
+								</form>
+							</field>
+						</page>
+						<page string="Wawancara (6B)">
+							<group>
+								<group>
+									<field name="signature_asesi_5b" widget="url" readonly="1"/>
+									<field name="signature_asesi_5b_date"/>
+									<field name="signature_asesor_5b" widget="url" readonly="1"/>
+									<field name="signature_asesor_5b_date"/>
+								</group>
+							</group>
+							<field name="competency_evidences" context="{'asesmen_id':active_id}">
+								<tree string="Daftar Bukti Kompetensi">
+									<field name="name"/>
+									<field name="is_competent"/>
+									<field name="bukti_relevan_link" widget="url" readonly="1"/>
+								</tree>
+								<form>
+									<group string="Informasi">
+										<field name="name"/>
+										<field name="is_competent"/>
+										<field name="bukti_relevan_link" widget="url" readonly="1"/>
+									</group>
+								</form>
+							</field>
+							<field name="interview_questions" context="{'asesmen_id':active_id}">
+								<tree string="Daftar Pertanyaan Wawancara">
+									<field name="question"/>
+									<field name="answer"/>
+									<field name="is_competent"/>
+								</tree>
+								<form>
+									<group string="Informasi">
+										<field name="question"/>
+										<field name="answer"/>
+										<field name="is_competent"/>
+									</group>
+								</form>
+							</field>
+						</page>
+					</notebook>
+					<notebook>
+						<page string="Keputusan (7A)">
+							<group>
+								<group>
+									<field name="is_competent"/>
+									<field name="follow_action"/>
+									<field name="asesor_comment"/>
+									<field name="tanggal_uji_selesai"/>
+									<field name="asesmen_method1"/>
+									<field name="asesmen_method2"/>
+									<field name="asesmen_method3"/>
+									<field name="asesmen_method4"/>
+								</group>
+								<group>
+									<field name="asesmen_method5"/>
+									<field name="asesmen_method6"/>
+									<field name="asesmen_method7"/>
+									<field name="asesmen_method8"/>
+									<field name="signature_asesi_6a" widget="url" readonly="1"/>
+									<field name="signature_asesi_6a_date"/>
+									<field name="signature_asesor_6a" widget="url" readonly="1"/>
+									<field name="signature_asesor_6a_date"/>
+								</group>
+							</group>
+						</page>
+						<page string="Umpan Balik (7B)">
+							<group>
+								<group>
+									<field name="feedback_comment"/>
+								</group>
+							</group>
+							<field name="feedbacks" context="{'asesmen_id':active_id}">
+								<tree string="Daftar Umpan Balik">
+									<field name="component"/>
+									<field name="note"/>
+									<field name="is_competent"/>
+								</tree>
+								<form>
+									<group string="Informasi">
+										<field name="component"/>
+										<field name="note"/>
+										<field name="is_competent"/>
+									</group>
+								</form>
+							</field>
+						</page>
+						<page string="Banding 7C">
+							<group>
+								<group>
+									<field name="is_objection"/>
+									<field name="objective_reason"/>
+									<field name="signature_asesi_6c" widget="url" readonly="1"/>
+									<field name="signature_asesi_6c_date"/>
+								</group>
+							</group>
+							<field name="objections" context="{'asesmen_id':active_id}">
+								<tree string="Daftar Banding">
+									<field name="question"/>
+									<field name="option"/>
+								</tree>
+								<form>
+									<group string="Informasi">
+										<field name="question"/>
+										<field name="option"/>
+									</group>
+								</form>
+							</field>
+						</page>
+					</notebook>
+					<notebook>
+						<page string="Laporan (8)">
+							<group>
+								<group>
+									<field name="asesmen_aspect"/>
+									<field name="rejection_note"/>
+									<field name="improvement_advise"/>
+									<field name="asesor_note"/>
+									<field name="signature_asesor_7" widget="url" readonly="1"/>
+									<field name="signature_asesor_7_date"/>
+								</group>
+							</group>
+							<field name="asesi_reports" context="{'asesmen_id':active_id}">
+								<tree string="Daftar Asesi" create="false" delete="false">
+									<field name="peserta" readonly="True"/>
+									<field name="peserta_name" readonly="True"/>
+									<field name="unit_ids"/>
+								</tree>
+								<form>
+									<group string="Informasi">
+										<field name="peserta" readonly="True"/>
+										<field name="peserta_name" readonly="True"/>
+										<field name="is_competent"/>
+										<field name="unit_ids">
+											<tree string="Unit Kompetensi Yang Belum Memenuhi Kriteria " create="false" unlink="false">
+												<field name="competency_name" />
+												<field name="is_checked" />
+											</tree>
+										</field>
+									</group>
+								</form>
+							</field>
+						</page>
+						<page string="Meninjau Proses (9)">
+							<field name="asesmen_principles" context="{'asesmen_id':active_id}">
+								<tree string="Kesesuaian dengan Prinsip Asesmen">
+									<field name="aspect"/>
+									<field name="is_valid"/>
+									<field name="is_reliable"/>
+									<field name="is_flexible"/>
+									<field name="is_fair"/>
+								</tree>
+								<form>
+									<group string="Informasi">
+										<field name="aspect"/>
+										<field name="is_valid"/>
+										<field name="is_reliable"/>
+										<field name="is_flexible"/>
+										<field name="is_fair"/>
+									</group>
+								</form>
+							</field>
+							<group>
+									<field name="asesmen_principle_note"/>
+							</group>
+
+							<field name="competency_dimensions" context="{'asesmen_id':active_id}">
+								<tree string="Pemenuhan Dimensi Kompetensi">
+									<field name="dimension"/>
+									<field name="is_task_skills"/>
+									<field name="is_task_management_skills"/>
+									<field name="is_contingency_management_skills"/>
+									<field name="is_environment_skills"/>
+									<field name="is_transfer_skills"/>
+								</tree>
+								<form>
+									<group string="Informasi">
+										<field name="dimension"/>
+										<field name="is_task_skills"/>
+										<field name="is_task_management_skills"/>
+										<field name="is_contingency_management_skills"/>
+										<field name="is_environment_skills"/>
+										<field name="is_transfer_skills"/>
+									</group>
+								</form>
+							</field>
+							<group>
+									<field name="competency_dimension_note"/>
+									<field name="reviewer_note"/>
+									<field name="signature_asesor_9" widget="url" readonly="1"/>
+									<field name="signature_asesor_9_date"/>
+							</group>
+						</page>
+						<page string="Validasi (10)">
+							<field name="prepare_validation_process" context="{'asesmen_id':active_id}">
+								<tree string="Asesmen Menyiapkan proses validasi">
+									<field name="name"/>
+									<field name="group"/>
+									<field name="is_checked"/>
+								</tree>
+								<form>
+									<group string="Informasi">
+										<field name="name"/>
+										<field name="group"/>
+										<field name="is_checked"/>
+
+									</group>
+								</form>
+							</field>
+
+
+							<field name="relevan_person" context="{'asesmen_id':active_id}">
+								<tree string="Orang yang relevan">
+										<field name="name"/>
+										<field name="member"/>
+										<field name="is_checked"/>
+										<field name="discussion_result"/>
+								</tree>
+								<form>
+									<group string="Informasi">
+										<field name="name"/>
+										<field name="member"/>
+										<field name="is_checked"/>
+										<field name="discussion_result"/>
+									</group>
+								</form>
+							</field>
+
+							<field name="comparative_reference" context="{'asesmen_id':active_id}">
+								<tree string="Menyiapkan Proses Validasi">
+										<field name="name"/>
+										<field name="is_checked"/>
+								</tree>
+								<form>
+									<group string="Informasi">
+										<field name="name"/>
+										<field name="is_checked"/>
+									</group>
+								</form>
+							</field>
+
+							<group>
+									<field name="comparative_reference_other"/>
+							</group>
+
+							<field name="related_documents" context="{'asesmen_id':active_id}">
+								<tree string="Dokument Terkait">
+										<field name="name"/>
+										<field name="is_checked"/>
+								</tree>
+								<form>
+									<group string="Informasi">
+										<field name="name"/>
+										<field name="is_checked"/>
+									</group>
+								</form>
+							</field>
+
+							<field name="validation_aspects" context="{'asesmen_id':active_id}">
+								<tree string="Dokument Terkait">
+										<field name="name"/>
+										<field name="is_proof_rules_v_checked"/>
+										<field name="is_proof_rules_a_checked"/>
+										<field name="is_proof_rules_t_checked"/>
+										<field name="is_proof_rules_m_checked"/>
+										<field name="is_assessment_principle_v_checked"/>
+										<field name="is_assessment_principle_r_checked"/>
+										<field name="is_assessment_principle_f1_checked"/>
+										<field name="is_assessment_principle_f2_checked"/>
+								</tree>
+								<form>
+									<group string="Informasi">
+										<field name="name"/>
+										<field name="is_proof_rules_v_checked"/>
+										<field name="is_proof_rules_a_checked"/>
+										<field name="is_proof_rules_t_checked"/>
+										<field name="is_proof_rules_m_checked"/>
+										<field name="is_assessment_principle_v_checked"/>
+										<field name="is_assessment_principle_r_checked"/>
+										<field name="is_assessment_principle_f1_checked"/>
+										<field name="is_assessment_principle_f2_checked"/>
+									</group>
+								</form>
+							</field>
+
+							<field name="validation_finding_and_recommendations" context="{'asesmen_id':active_id}">
+								<tree string="Dokument Terkait">
+									<field name="finding"/>
+									<field name="recomendation"/>
+								</tree>
+								<form>
+									<group string="Informasi">
+										<field name="finding"/>
+										<field name="recomendation"/>
+									</group>
+								</form>
+							</field>
+
+							<field name="assessment_improvements" context="{'asesmen_id':active_id}">
+								<tree string="Dokument Terkait">
+									<field name="fixing_activity"/>
+									<field name="fixing_date"/>
+									<field name="responsible_person"/>
+								</tree>
+								<form>
+									<group string="Informasi">
+										<field name="fixing_activity"/>
+										<field name="fixing_date"/>
+										<field name="responsible_person"/>
+									</group>
+								</form>
+							</field>
+						</page>
+					</notebook>
+	            </sheet>
+				<div class="oe_chatter">
+					<field name="message_follower_ids" widget="mail_followers" groups="base.group_user"/>
+					<field name="message_ids" widget="mail_thread"/>
+				</div>
+	        </form>
+	    </field>
+	</record>
+
+	<!-- ### Membuat Action/Event Object asesmen ### -->
+	<record model="ir.actions.act_window" id="asesmen_list_action">
+	    <field name="name">Asesmen</field>
+	    <field name="res_model">sis.asesmen</field>
+	    <field name="view_type">form</field>
+	    <field name="view_mode">tree,form</field>
+	    <field name="help" type="html">
+	        <p class="oe_view_nocontent_create">Create Asesmen</p>
+	    </field>
+	</record>
+
+  	<menuitem id="main_asesmen_sis_menu" name="Asesmen" action="asesmen_list_action" web_icon="sis_asesmen,static/description/icon.png"/>
+
+  </data>
+</odoo>

@@ -1,0 +1,18 @@
+# Legacy DB dumps (PII, credentials, >100MB files) & Excel recovery files
+legacy/db-dump/
+legacy/excel-recovery/
+
+# Odoo 10 local backups & Python bytecode
+odoo10/backups/
+*.dump
+*.pyc
+__pycache__/
+
+# Laravel local sqlite DB
+app/database/database.sqlite
+
+# OS & environment
+.DS_Store
+.env
+.env.*
+!.env.example

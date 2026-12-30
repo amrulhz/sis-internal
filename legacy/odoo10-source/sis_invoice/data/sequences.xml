@@ -1,0 +1,9 @@
+<odoo>
+    <data noupdate="0">    
+        <record model="ir.sequence" id="sis_invoice_no_seq">
+        <field name="name">invoice_sequence</field>
+        <field name="code">sis.invoice.no_seq</field>
+        <field name="padding">4</field>
+        </record>
+    </data>
+</odoo>

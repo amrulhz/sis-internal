@@ -1,0 +1,163 @@
+<odoo>
+  <data>
+      <record model="ir.ui.view" id="sis_test_transkrip_nilai_act_search_view">
+          <field name="name">sis.test.transkrip.nilai.search</field>
+          <field name="model">sis.test.transkrip_nilai</field>
+          <field name="arch" type="xml">
+            <search>
+              <field name="hasil_uji"/>
+              <field name="predikat"/>
+            </search>
+          </field>
+        </record>
+
+      <record model="ir.ui.view" id="sis_test_transkrip_nilai_list_view">
+          <field name="name">sis.test.transkrip.nilai.list.view</field>
+          <field name="model">sis.test.transkrip_nilai</field>
+          <field name="arch" type="xml">
+            <tree>
+                <field name="hasil_uji"/>
+                <field name="overall_score"/>
+                <field name="predikat"/>
+            </tree>
+          </field>
+      </record>
+
+      <record model="ir.ui.view" id="sis_test_transkrip_nilai_form_view">
+          <field name="name">sis.test.transkrip.nilai.form.view</field>
+          <field name="model">sis.test.transkrip_nilai</field>
+          <field name="arch" type="xml">
+            <form string="Transkrip Nilai">
+              <sheet>
+                <group>
+                  <group>
+                    <field name="hasil_uji"/>
+                  </group>
+                  <group>
+                    <field name="overall_score"/>
+                    <field name="predikat"/>
+                  </group>
+                </group>
+                <notebook>
+                  <page string="Detail Nilai Uji Kompetensi">
+                    <field name="detail_hasil_uji_kompetensi">
+                      <tree editable="bottom">
+                        <field name="unit_kompetensi"/>
+                        <field name="score"/>
+                        <field name="grade"/>
+                      </tree>
+                    </field>
+                  </page>
+                  <page string="Detail Nilai Jenis Soal">
+                      <field name="detail_hasil_jenis_soal">
+                          <tree editable="bottom">
+                            <field name="jenis_soal"/>
+                            <field name="score"/>
+                            <field name="grade"/>
+                          </tree>
+                      </field>
+                  </page>
+                </notebook>
+              </sheet>
+              <div class="oe_chatter">
+                <field name="message_follower_ids" widget="mail_followers" groups="base.group_user"/>
+                <field name="message_ids" widget="mail_thread"/>
+              </div>
+            </form>
+          </field>
+        </record>
+
+      <record model="ir.ui.view" id="sis_test_matrix_search_view">
+          <field name="name">sis.test.transkrip.nilai.matrix.search</field>
+          <field name="model">sis.test.transkrip_nilai_matrix</field>
+          <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="state"/>
+            </search>
+          </field>
+        </record>
+
+      <record model="ir.ui.view" id="sis_test_matrix_list_view">
+          <field name="name">sis.test.transkrip.nilai.matrix.list.view</field>
+          <field name="model">sis.test.transkrip_nilai_matrix</field>
+          <field name="arch" type="xml">
+            <tree>
+                <field name="name"/>
+                <field name="state"/>
+            </tree>
+          </field>
+      </record>
+
+      <record model="ir.ui.view" id="sis_test_matrix_form_view">
+          <field name="name">sis.test.transkrip.nilai.matrix.form.view</field>
+          <field name="model">sis.test.transkrip_nilai_matrix</field>
+          <field name="arch" type="xml">
+            <form string="Matrix">
+              <header>
+                  <button name="action_confirmed" type="object" string="Confirm" states="draft" class="btn-primary" groups="sis_test.group_lead_operational,sis_test.group_super_admin"/>
+                  <button name="action_approved" type="object" string="Approve" states="confirmed" groups="sis_test.group_direksi,sis_test.group_super_admin"/>
+                  <button name="action_draft" type="object" string="Set as Draft" states="confirmed,approved" groups="sis_test.group_direksi,sis_test.group_lead_operational,sis_test.group_super_admin"/>
+                  <field name="state" widget="statusbar" statusbar_visible="draft,confirmed,approved"/>
+              </header>
+              <sheet>
+                <group>
+                  <group>
+                    <field name="name"/>
+                  </group>
+                </group>
+                <notebook>
+                  <page string="Konfigurasi Matrix Grade">
+                    <field name="matrix_grade">
+                      <tree editable="bottom">
+                        <field name="range_score_high"/>
+                        <field name="range_score_low"/>
+                        <field name="grade"/>
+                      </tree>
+                    </field>
+                  </page>
+                  <page string="Konfigurasi Matrix Predikat">
+                    <field name="matrix_predikat">
+                      <tree editable="bottom">
+                        <field name="range_score_high"/>
+                        <field name="range_score_low"/>
+                        <field name="predikat"/>
+                      </tree>
+                    </field>
+                  </page>
+                </notebook>
+              </sheet>
+              <div class="oe_chatter">
+                <field name="message_follower_ids" widget="mail_followers" groups="base.group_user"/>
+                <field name="message_ids" widget="mail_thread"/>
+              </div>
+            </form>
+          </field>
+        </record>
+
+      <record model="ir.actions.act_window" id="sis_test_transkrip_nilai_act">
+          <field name="name">Transkrip Nilai</field>
+          <field name="res_model">sis.test.transkrip_nilai</field>
+          <field name="view_type">form</field>
+          <field name="view_mode">tree,form</field>
+          <field name="search_view_id" ref="sis_test_transkrip_nilai_act_search_view"/>
+          <field name="help" type="html">
+            <p class="oe_view_nocontent_create">Transkrip Nilai Belum Terbuat ...</p>
+          </field>
+      </record>
+
+      <record model="ir.actions.act_window" id="sis_test_matrix_act">
+          <field name="name">Konfigurasi Matrix Predikat</field>
+          <field name="res_model">sis.test.transkrip_nilai_matrix</field>
+          <field name="view_type">form</field>
+          <field name="view_mode">tree,form</field>
+          <field name="search_view_id" ref="sis_test_matrix_search_view"/>
+          <field name="help" type="html">
+            <p class="oe_view_nocontent_create">Buatlah Konfigurasi Matrix Predikat ...</p>
+          </field>
+      </record>
+
+      <menuitem id="transkrip_nilai_menu" name="Transkrip Nilai" parent="main_sis_test_menu" action="sis_test_transkrip_nilai_act" sequence="6"/>
+      <menuitem id="matrix_menu" name="Konfigurasi Matrix" parent="main_sis_test_menu" action="sis_test_matrix_act" sequence="7"/>
+  </data>
+</odoo>
